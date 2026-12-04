@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://usnv6aaeohen"]
+
+[ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://Game Objects/player.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://Game Objects/basic_platform.tscn" id="2_qxrlw"]
+
+[node name="Game" type="Node2D" unique_id=1076043116]
+
+[node name="Player" parent="." unique_id=1153999061 instance=ExtResource("1_ebmjs")]
+position = Vector2(-2, -118)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=474188240]
+zoom = Vector2(0.5, 0.5)
+
+[node name="Basic Platform" parent="." unique_id=1586460933 instance=ExtResource("2_qxrlw")]
+position = Vector2(-21, 119)
+scale = Vector2(7.7182794, -1.5178584)
+
+[node name="Basic Platform2" parent="." unique_id=3857910 instance=ExtResource("2_qxrlw")]
+position = Vector2(1066, -127)
+scale = Vector2(7.7182794, -1.5178584)
