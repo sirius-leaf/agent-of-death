@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cx7tpbll6d8xk"]
+
+[ext_resource type="Script" uid="uid://cwutk5ncdlw7r" path="res://Scenes/main_menu_control.gd" id="1_28flt"]
+[ext_resource type="PackedScene" uid="uid://usnv6aaeohen" path="res://Scenes/game.tscn" id="2_48xlc"]
+
+[node name="Main Menu" type="CanvasLayer" unique_id=940280090]
+
+[node name="Control" type="Control" parent="." unique_id=38997075]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_28flt")
+game_scene = ExtResource("2_48xlc")
+
+[node name="Play Button" type="Button" parent="Control" unique_id=1290074627]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 283.0
+offset_right = 619.0
+offset_bottom = 364.0
+theme_override_font_sizes/font_size = 53
+text = "Play"
+
+[node name="Quit Button" type="Button" parent="Control" unique_id=480457511]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 391.0
+offset_right = 624.0
+offset_bottom = 472.0
+theme_override_font_sizes/font_size = 53
+text = "Quit"
