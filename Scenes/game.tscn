@@ -18,3 +18,11 @@ scale = Vector2(7.7182794, -1.5178584)
 [node name="Basic Platform2" parent="." unique_id=3857910 instance=ExtResource("2_qxrlw")]
 position = Vector2(1066, -127)
 scale = Vector2(7.7182794, -1.5178584)
+
+[node name="Label" type="Label" parent="." unique_id=1239677008]
+offset_left = -61.0
+offset_top = -255.0
+offset_right = 42.0
+offset_bottom = -210.0
+theme_override_font_sizes/font_size = 32
+text = "Agent Of Death"
