@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://clwdmpmemv37h"]
+
+[ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_syyot"]
+[ext_resource type="Script" uid="uid://d0fkejpk46iuw" path="res://scripts/enemy/enemy_projectile.gd" id="1_yy4oh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uocra"]
+size = Vector2(56, 6)
+
+[node name="EnemyArrow" type="Area2D" unique_id=53318656]
+script = ExtResource("1_yy4oh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2086306665]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.5, 0.0625)
+texture = ExtResource("1_syyot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2133524672]
+shape = SubResource("RectangleShape2D_uocra")

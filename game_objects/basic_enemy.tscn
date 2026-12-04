@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ce6wlv8ihqadf"]
+
+[ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_bilg3"]
+[ext_resource type="Script" uid="uid://c6qm6m4d17skr" path="res://scripts/enemy/enemy_shoot_module.gd" id="2_1qnra"]
+[ext_resource type="PackedScene" uid="uid://clwdmpmemv37h" path="res://game_objects/hazards/enemy_arrow.tscn" id="3_ifec0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6glp"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
+radius = 1163.0
+
+[node name="BasicEnemy" type="Area2D" unique_id=357707152]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1053462828]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_bilg3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1666733190]
+shape = SubResource("RectangleShape2D_t6glp")
+
+[node name="EnemyShootModule" type="Node2D" parent="." unique_id=1044221752]
+script = ExtResource("2_1qnra")
+_projectile_scene = ExtResource("3_ifec0")
+
+[node name="AttackArea" type="Area2D" parent="EnemyShootModule" unique_id=1496087022]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyShootModule/AttackArea" unique_id=1417997885]
+shape = SubResource("CircleShape2D_t6glp")

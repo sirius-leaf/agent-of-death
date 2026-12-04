@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://usnv6aaeohen"]
+
+[ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="3_lnu2h"]
+
+[node name="Game" type="Node2D" unique_id=1076043116]
+
+[node name="Player" parent="." unique_id=1153999061 groups=["player"] instance=ExtResource("1_yqjtg")]
+position = Vector2(-2, -118)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=474188240]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="BasicPlatform" parent="." unique_id=1586460933 instance=ExtResource("2_lnu2h")]
+position = Vector2(-21, 119)
+scale = Vector2(7.7182794, -1.5178584)
+
+[node name="BasicPlatform2" parent="." unique_id=3857910 instance=ExtResource("2_lnu2h")]
+position = Vector2(1066, -127)
+scale = Vector2(7.7182794, -1.5178584)
+
+[node name="BasicEnemy" parent="." unique_id=357707152 instance=ExtResource("3_lnu2h")]
+position = Vector2(1439, -299)
