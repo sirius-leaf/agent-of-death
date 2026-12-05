@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxn7cfr40w0n3"]
 
-[ext_resource type="Script" uid="uid://b8h2e2rjy0to2" path="res://scripts/level/placeholder_enemy.gd" id="1_eg3fb"]
+[ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_eg3fb"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_fm1po"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]

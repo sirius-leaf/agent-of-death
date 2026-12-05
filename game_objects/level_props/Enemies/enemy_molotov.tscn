@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cie3dgmu74ra4"]
+
+[ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_tda08"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_p27dw"]
+[ext_resource type="AudioStream" uid="uid://bui84gx1d40u3" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-2.wav" id="3_qpg21"]
+[ext_resource type="AudioStream" uid="uid://cbh1h1fi3raxa" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-3.wav" id="4_3hdru"]
+[ext_resource type="AudioStream" uid="uid://bkmad6xmww401" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-4.wav" id="5_lvguu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
+size = Vector2(128, 128)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ccvka"]
+streams_count = 3
+stream_0/stream = ExtResource("3_qpg21")
+stream_1/stream = ExtResource("4_3hdru")
+stream_2/stream = ExtResource("5_lvguu")
+
+[node name="EnemyMolotov" type="Area2D" unique_id=384579046 groups=["enemy"]]
+script = ExtResource("1_tda08")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202080205]
+shape = SubResource("RectangleShape2D_eowl5")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=920755902]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="InfoLabel" type="Label" parent="." unique_id=618411579]
+offset_left = -150.0
+offset_top = -135.0
+offset_right = 150.0
+offset_bottom = -67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_p27dw")
+theme_override_font_sizes/font_size = 28
+text = "[ENEMY]"
+horizontal_alignment = 1
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=214112092]
+stream = SubResource("AudioStreamRandomizer_ccvka")
+volume_db = -14.971

@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dh327ide1y8m0" path="res://game_objects/hazards/fire.tscn" id="7_eo0wm"]
 [ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/Levels/kill_zone.tscn" id="8_gfjxa"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="9_q1ugn"]
-[ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/Enemies/placeholder_enemy.tscn" id="10_0mrvi"]
+[ext_resource type="PackedScene" uid="uid://cie3dgmu74ra4" path="res://game_objects/level_props/Enemies/enemy_molotov.tscn" id="10_6f43n"]
 [ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/Environments/destructible_cover.tscn" id="11_4bxfy"]
 [ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/Environments/security_door.tscn" id="12_aa05g"]
 [ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/Environments/lever.tscn" id="13_0qj6g"]
@@ -179,15 +179,11 @@ position = Vector2(11392, -64)
 [node name="BasicEnemy1D_Balcony" parent="Enemies" unique_id=921923976 instance=ExtResource("9_q1ugn")]
 position = Vector2(12224, -384)
 
-[node name="Molotov1C" parent="Enemies" unique_id=132803742 instance=ExtResource("10_0mrvi")]
+[node name="EnemyMolotov" parent="Enemies" unique_id=384579046 instance=ExtResource("10_6f43n")]
 position = Vector2(8064, -512)
-enemy_name = "PELEMPAR MOLOTOV"
-tint_color = Color(0.2, 0.101960786, 0.101960786, 1)
 
-[node name="Molotov1D" parent="Enemies" unique_id=1400388649 instance=ExtResource("10_0mrvi")]
+[node name="EnemyMolotov2" parent="Enemies" unique_id=1559224754 instance=ExtResource("10_6f43n")]
 position = Vector2(11520, -384)
-enemy_name = "PELEMPAR MOLOTOV"
-tint_color = Color(0.2, 0.101960786, 0.101960786, 1)
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=2127238794]
 

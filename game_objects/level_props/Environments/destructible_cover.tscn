@@ -12,7 +12,7 @@ size = Vector2(136, 196)
 [node name="DestructibleCover" type="Area2D" unique_id=603396793 groups=["enemy"]]
 script = ExtResource("1_exikl")
 
-[node name="SolidBody" type="StaticBody2D" parent="." unique_id=566880335]
+[node name="SolidBody" type="StaticBody2D" parent="." unique_id=566880335 groups=["cover"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SolidBody" unique_id=2018530379]
 shape = SubResource("RectangleShape2D_rnrvn")

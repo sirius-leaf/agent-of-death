@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6glp"]
 size = Vector2(130, 128)
 
-[node name="BasicPlatform" type="StaticBody2D" unique_id=1586460933]
+[node name="BasicPlatform" type="StaticBody2D" unique_id=1586460933 groups=["cover"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=561916767]
 modulate = Color(0, 0, 0, 1)

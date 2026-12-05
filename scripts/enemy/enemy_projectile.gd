@@ -33,3 +33,5 @@ func _on_body_entered(body: Node2D) -> void:
 			body.take_damage(_hazard_type)
 		
 		queue_free()
+	elif body.is_in_group("cover"):
+		queue_free()
