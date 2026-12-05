@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://s3wxdx33sphy"]
 
 [ext_resource type="Script" uid="uid://cwutk5ncdlw7r" path="res://scripts/main_menu_control.gd" id="1_ekxnf"]
-[ext_resource type="PackedScene" uid="uid://bv0t1qnn5etqa" path="res://scenes/game.tscn" id="2_bqqt6"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=940280090]
 
@@ -11,7 +10,6 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_ekxnf")
-_game_scene = ExtResource("2_bqqt6")
 
 [node name="PlayButton" type="Button" parent="Control" unique_id=1290074627]
 layout_mode = 0

@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bv0t1qnn5etqa"]
 
-[ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player.tscn" id="1_vttgw"]
+[ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="1_vttgw"]
 [ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="2_wgl31"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="3_f674i"]
 [ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="4_wjphx"]
-[ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_so0bb"]
+[ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dh327ide1y8m0" path="res://game_objects/hazards/fire.tscn" id="6_f674i"]
-[ext_resource type="PackedScene" uid="uid://bpx7e0rg3th54" path="res://game_objects/ui/level_ui.tscn" id="7_wjphx"]
+[ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="7_u5sy4"]
 
 [node name="Game" type="Node2D" unique_id=1242870298]
 
@@ -33,9 +33,9 @@ position = Vector2(2318, -168)
 
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("4_wjphx")]
 position = Vector2(5212, -567)
-_next_level = ExtResource("5_so0bb")
+_next_level = ExtResource("5_p57ef")
 
 [node name="Fire" parent="." unique_id=881889027 instance=ExtResource("6_f674i")]
 position = Vector2(3668, -266)
 
-[node name="LevelUi" parent="." unique_id=636060205 instance=ExtResource("7_wjphx")]
+[node name="LevelUi2" parent="." unique_id=1513331196 instance=ExtResource("7_u5sy4")]

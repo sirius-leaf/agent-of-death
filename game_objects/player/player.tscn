@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cdth0m06qnh6b" path="res://scripts/player/player_control.gd" id="1_wi4pt"]
 [ext_resource type="Texture2D" uid="uid://cusnr5vyyhv4q" path="res://sprites/player.png" id="2_a4hy7"]
 [ext_resource type="Script" uid="uid://b8kunm8nchbnl" path="res://scripts/player/player_shoot_module.gd" id="3_hy5qn"]
-[ext_resource type="PackedScene" uid="uid://cxh4lxks2hn4v" path="res://game_objects/hazards/player_bullet.tscn" id="4_7o085"]
+[ext_resource type="PackedScene" uid="uid://cxh4lxks2hn4v" path="res://game_objects/player/player_bullet.tscn" id="4_7o085"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uocra"]
 radius = 64.0

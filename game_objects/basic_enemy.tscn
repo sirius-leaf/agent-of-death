@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ce6wlv8ihqadf"]
 
+[ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_0cs78"]
 [ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_bilg3"]
 [ext_resource type="Script" uid="uid://c6qm6m4d17skr" path="res://scripts/enemy/enemy_shoot_module.gd" id="2_1qnra"]
 [ext_resource type="PackedScene" uid="uid://clwdmpmemv37h" path="res://game_objects/hazards/enemy_arrow.tscn" id="3_ifec0"]
@@ -10,7 +11,8 @@ size = Vector2(128, 128)
 [sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
 radius = 1163.0
 
-[node name="BasicEnemy" type="Area2D" unique_id=357707152]
+[node name="BasicEnemy" type="Area2D" unique_id=357707152 groups=["enemy"]]
+script = ExtResource("1_0cs78")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1053462828]
 modulate = Color(1, 0, 0, 1)

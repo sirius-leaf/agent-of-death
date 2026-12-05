@@ -9,7 +9,7 @@ var move_direction := Vector2.RIGHT
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_body_entered)
 	
 	rotation = move_direction.angle()
 
@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
+func _on_body_entered(area: Area2D) -> void:
+	if area.is_in_group("enemy"):
+		area.take_damage()
 		queue_free()
