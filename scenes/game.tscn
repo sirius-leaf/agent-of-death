@@ -6,7 +6,7 @@
 
 [node name="Game" type="Node2D" unique_id=1076043116]
 
-[node name="Player" parent="." unique_id=1153999061 groups=["player"] instance=ExtResource("1_yqjtg")]
+[node name="Player" parent="." unique_id=1153999061 instance=ExtResource("1_yqjtg")]
 position = Vector2(-2, -118)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=474188240]

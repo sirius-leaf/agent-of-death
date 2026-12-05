@@ -4,8 +4,28 @@ extends CharacterBody2D
 const SPEED = 600.0
 const JUMP_VELOCITY = -1500.0
 
+@onready var _sprite_2d: Sprite2D = $Sprite2D
+
+var _is_dead := false
+var _restart_delay := 1.0
+
+
+func _process(delta: float) -> void:
+	if _is_dead:
+		_restart_delay -= delta
+		
+		if _restart_delay <= 0.0:
+			get_tree().reload_current_scene()
+
 
 func _physics_process(delta: float) -> void:
+	if _is_dead:
+		return
+	
+	_move_control(delta)
+
+
+func _move_control(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -26,4 +46,5 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage() -> void:
-	print("Hit")
+	_is_dead = true
+	_sprite_2d.visible = false

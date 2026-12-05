@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bbbf60hquyw8q"]
 
-[ext_resource type="Script" uid="uid://cdth0m06qnh6b" path="res://scripts/player_movement.gd" id="1_wi4pt"]
+[ext_resource type="Script" uid="uid://cdth0m06qnh6b" path="res://scripts/player/player_control.gd" id="1_wi4pt"]
 [ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_wx2xd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uocra"]
 radius = 64.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1153999061]
+[node name="Player" type="CharacterBody2D" unique_id=1153999061 groups=["player"]]
 script = ExtResource("1_wi4pt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1968259546]
