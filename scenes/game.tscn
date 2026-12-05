@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://cx7tpbll6d8xk" path="res://scenes/main_menu.tscn" id="5_p57ef"]
 
 [node name="Game" type="Node2D" unique_id=1076043116]
 
@@ -21,5 +23,13 @@ scale = Vector2(7.7182794, -1.5178584)
 position = Vector2(1066, -127)
 scale = Vector2(7.7182794, -1.5178584)
 
+[node name="BasicPlatform3" parent="." unique_id=459014629 instance=ExtResource("2_lnu2h")]
+position = Vector2(2901, -127.00001)
+scale = Vector2(7.7182794, -1.5178584)
+
 [node name="BasicEnemy" parent="." unique_id=357707152 instance=ExtResource("3_lnu2h")]
 position = Vector2(1439, -299)
+
+[node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("4_iywne")]
+position = Vector2(3351, -611)
+_next_level = ExtResource("5_p57ef")

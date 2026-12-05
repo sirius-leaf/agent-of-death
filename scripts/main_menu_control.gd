@@ -2,7 +2,6 @@ extends Control
 
 @export var _game_scene: PackedScene
 
-
 @onready var _play_button: Button = $"PlayButton"
 @onready var _quit_button: Button = $"QuitButton"
 
