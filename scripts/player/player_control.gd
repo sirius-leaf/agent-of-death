@@ -1,8 +1,11 @@
+class_name PlayerControl
 extends CharacterBody2D
 
 
 const SPEED = 900.0
 const JUMP_VELOCITY = -1800.0
+
+@export var health: int = 3
 
 @onready var _sprite_2d: Sprite2D = $Sprite2D
 @onready var _player_shoot_module: PlayerShootModule = $PlayerShootModule
@@ -47,6 +50,10 @@ func _move_control(delta: float) -> void:
 	move_and_slide()
 
 
-func take_damage() -> void:
-	_is_dead = true
-	_sprite_2d.visible = false
+func take_damage(hazard_type: PlayerAdapt.HazardTypes) -> void:
+	health -= 1
+	
+	if health <= 0:
+		PlayerAdaptManager.add_adaptation_status(hazard_type)
+		_is_dead = true
+		_sprite_2d.visible = false

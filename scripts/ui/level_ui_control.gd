@@ -10,9 +10,16 @@ extends CanvasLayer
 @onready var _restart_button: Button = $Control/PauseUi/RestartButton
 @onready var _menu_button: Button = $Control/PauseUi/MenuButton
 
+# Health
+@onready var _health_1: TextureRect = $Control/MainUi/Health/Health1
+@onready var _health_2: TextureRect = $Control/MainUi/Health/Health2
+@onready var _health_3: TextureRect = $Control/MainUi/Health/Health3
+
+
 @export var _menu_scene: PackedScene
 
 var _is_paused := false
+var _player: PlayerControl = null
 
 
 func _ready() -> void:
@@ -20,10 +27,14 @@ func _ready() -> void:
 	_resume_button.pressed.connect(_resume_game)
 	_restart_button.pressed.connect(_restart_scene)
 	_menu_button.pressed.connect(_on_menu_button_pressed)
+	
+	_player = get_tree().get_first_node_in_group("player")
 
 
 func _process(delta: float) -> void:
-	pass
+	_health_3.visible = _player.health >= 3
+	_health_2.visible = _player.health >= 2
+	_health_1.visible = _player.health >= 1
 
 
 func _unhandled_input(event: InputEvent) -> void:

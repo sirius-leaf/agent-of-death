@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://x580lc6rqtc2"]
 
 [ext_resource type="Script" uid="uid://b8i7nfsuibhht" path="res://scripts/ui/level_ui_control.gd" id="1_q8fsh"]
+[ext_resource type="Texture2D" uid="uid://c7f38hwn1y1af" path="res://sprites/healt.png" id="2_tujo2"]
 
 [node name="LevelUi2" type="CanvasLayer" unique_id=1513331196]
 script = ExtResource("1_q8fsh")
@@ -33,6 +34,40 @@ offset_bottom = 93.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 46
 text = "||"
+
+[node name="Health" type="Control" parent="Control/MainUi" unique_id=1661492981]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 177.0
+grow_horizontal = 2
+
+[node name="Health1" type="TextureRect" parent="Control/MainUi/Health" unique_id=470990466]
+layout_mode = 1
+offset_left = -24.0
+offset_top = -29.0
+offset_right = 73.0
+offset_bottom = 74.0
+texture = ExtResource("2_tujo2")
+expand_mode = 1
+
+[node name="Health2" type="TextureRect" parent="Control/MainUi/Health" unique_id=2043788574]
+layout_mode = 1
+offset_left = 16.0
+offset_top = -29.0
+offset_right = 113.0
+offset_bottom = 74.0
+texture = ExtResource("2_tujo2")
+expand_mode = 1
+
+[node name="Health3" type="TextureRect" parent="Control/MainUi/Health" unique_id=899687921]
+layout_mode = 1
+offset_left = 55.0
+offset_top = -29.0
+offset_right = 152.0
+offset_bottom = 74.0
+texture = ExtResource("2_tujo2")
+expand_mode = 1
 
 [node name="PauseUi" type="Control" parent="Control" unique_id=541024878]
 visible = false

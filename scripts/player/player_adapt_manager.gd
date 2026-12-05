@@ -16,7 +16,7 @@ func add_adaptation_status(type: HazardTypes) -> void:
 	if _adaptation_status.has(type):
 		_adaptation_status[type] += 1
 	else:
-		_adaptation_status[type] = 0
+		_adaptation_status[type] = 1
 
 
 func remove_adaptation_status(type: HazardTypes) -> void:
