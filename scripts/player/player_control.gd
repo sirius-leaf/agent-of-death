@@ -9,13 +9,16 @@ const JUMP_VELOCITY = -1800.0
 @export var _dash_speed: float = 3600.0
 @export var _dash_time: float = 0.2
 @export var _dash_interval: float = 2.0
+@export var _step_sound_interval: float = 0.25
 
 @onready var _sprite_2d: Sprite2D = $Sprite2D
 @onready var _player_shoot_module: PlayerShootModule = $PlayerShootModule
+@onready var _audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var _is_dead := false
 var _restart_delay := 1.0
 var _dash_timer := 0.0
+var _step_timer := 0.0
 
 
 func _process(delta: float) -> void:
@@ -54,6 +57,14 @@ func _move_control(delta: float) -> void:
 	var direction := Input.get_axis("game_left", "game_right")
 	if direction:
 		velocity.x = direction * (_dash_speed if _dash_timer > _dash_interval else SPEED)
+		
+		if _step_timer > 0:
+			_step_timer -= delta
+		else:
+			if is_on_floor():
+				_audio_stream_player_2d.play()
+			
+			_step_timer = _step_sound_interval
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 

@@ -4,9 +4,23 @@
 [ext_resource type="Texture2D" uid="uid://cusnr5vyyhv4q" path="res://sprites/player.png" id="2_a4hy7"]
 [ext_resource type="Script" uid="uid://b8kunm8nchbnl" path="res://scripts/player/player_shoot_module.gd" id="3_hy5qn"]
 [ext_resource type="PackedScene" uid="uid://cxh4lxks2hn4v" path="res://game_objects/player/player_bullet.tscn" id="4_7o085"]
+[ext_resource type="AudioStream" uid="uid://b5f17a3aw4u2l" path="res://Assets/Sounds/Gameplay/Player/Footsteps Loop 1 (Rpg).wav" id="5_kke0l"]
+[ext_resource type="AudioStream" uid="uid://cd6sc0r6l3rt3" path="res://Assets/Sounds/Gameplay/Weapon/GunReload.wav" id="5_tor6p"]
+[ext_resource type="AudioStream" uid="uid://dsmwxeku4e4ku" path="res://Assets/Sounds/Gameplay/Weapon/GunShoot.wav" id="6_kt652"]
+[ext_resource type="AudioStream" uid="uid://5kpt4mrkpxsp" path="res://Assets/Sounds/Gameplay/Player/Footsteps Loop 2 (Rpg).wav" id="6_tor6p"]
+[ext_resource type="AudioStream" uid="uid://dornqd0sxk27t" path="res://Assets/Sounds/Gameplay/Player/Footsteps Loop 3 (Rpg).wav" id="7_kt652"]
+[ext_resource type="AudioStream" uid="uid://hw5uksejuhug" path="res://Assets/Sounds/Gameplay/Player/Footsteps Loop 4 (Rpg).wav" id="8_0msq5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uocra"]
 radius = 64.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uocra"]
+playback_mode = 1
+streams_count = 4
+stream_0/stream = ExtResource("5_kke0l")
+stream_1/stream = ExtResource("6_tor6p")
+stream_2/stream = ExtResource("7_kt652")
+stream_3/stream = ExtResource("8_0msq5")
 
 [node name="Player" type="CharacterBody2D" unique_id=1153999061 groups=["player"]]
 script = ExtResource("1_wi4pt")
@@ -25,3 +39,16 @@ shape = SubResource("CircleShape2D_uocra")
 position = Vector2(63, 0)
 script = ExtResource("3_hy5qn")
 _projectile_scene = ExtResource("4_7o085")
+
+[node name="ReloadSfx" type="AudioStreamPlayer2D" parent="PlayerShootModule" unique_id=147647613]
+position = Vector2(-63, 0)
+stream = ExtResource("5_tor6p")
+volume_db = -17.046
+
+[node name="ShootSfx" type="AudioStreamPlayer2D" parent="PlayerShootModule" unique_id=1032432832]
+stream = ExtResource("6_kt652")
+volume_db = -17.55
+max_polyphony = 4
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=115765996]
+stream = SubResource("AudioStreamRandomizer_uocra")

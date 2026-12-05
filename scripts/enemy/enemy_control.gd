@@ -3,6 +3,8 @@ extends Area2D
 
 @export var health: int = 6
 
+@onready var _hit_sfx: AudioStreamPlayer2D = $HitSfx
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +18,7 @@ func _process(delta: float) -> void:
 
 func take_damage(amount: int = 1) -> void:
 	health -= amount
+	_hit_sfx.play()
 	
 	if health <= 0:
 		queue_free()

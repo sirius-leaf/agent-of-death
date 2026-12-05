@@ -4,12 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_bilg3"]
 [ext_resource type="Script" uid="uid://c6qm6m4d17skr" path="res://scripts/enemy/enemy_shoot_module.gd" id="2_1qnra"]
 [ext_resource type="PackedScene" uid="uid://clwdmpmemv37h" path="res://game_objects/hazards/enemy_arrow.tscn" id="3_ifec0"]
+[ext_resource type="AudioStream" uid="uid://bui84gx1d40u3" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-2.wav" id="5_7u1o4"]
+[ext_resource type="AudioStream" uid="uid://cbh1h1fi3raxa" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-3.wav" id="6_1582w"]
+[ext_resource type="AudioStream" uid="uid://bkmad6xmww401" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-4.wav" id="7_p2i54"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6glp"]
 size = Vector2(128, 128)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
 radius = 1163.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_t6glp"]
+streams_count = 3
+stream_0/stream = ExtResource("5_7u1o4")
+stream_1/stream = ExtResource("6_1582w")
+stream_2/stream = ExtResource("7_p2i54")
 
 [node name="BasicEnemy" type="Area2D" unique_id=357707152 groups=["enemy"]]
 script = ExtResource("1_0cs78")
@@ -29,3 +38,7 @@ _projectile_scene = ExtResource("3_ifec0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyShootModule/AttackArea" unique_id=1417997885]
 shape = SubResource("CircleShape2D_t6glp")
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=2036390263]
+stream = SubResource("AudioStreamRandomizer_t6glp")
+volume_db = -14.971

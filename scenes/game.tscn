@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bv0t1qnn5etqa"]
 
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="1_vttgw"]
+[ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="2_gee14"]
 [ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="2_wgl31"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="3_f674i"]
 [ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="4_wjphx"]
@@ -15,6 +16,12 @@ position = Vector2(1, -2)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1291393675]
 zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=143097327]
+position = Vector2(-1, 2)
+stream = ExtResource("2_gee14")
+autoplay = true
 
 [node name="BasicPlatform" parent="." unique_id=1586460933 instance=ExtResource("2_wgl31")]
 position = Vector2(-2, 163)

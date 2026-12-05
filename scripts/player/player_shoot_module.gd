@@ -4,8 +4,11 @@ extends Node2D
 
 @export var _projectile_scene: PackedScene
 @export var _shoot_interval: float = 0.2
-@export var _reload_delay: float = 2.0
+@export var _reload_delay: float = 1.5
 @export var _max_ammo: int = 6
+
+@onready var _reload_sfx: AudioStreamPlayer2D = $ReloadSfx
+@onready var _shoot_sfx: AudioStreamPlayer2D = $ShootSfx
 
 var _current_ammo := 0
 var _shoot_timer := 0.0
@@ -50,7 +53,11 @@ func _shoot_projectile() -> void:
 
 	get_tree().current_scene.add_child(bullet)
 	
+	_shoot_sfx.pitch_scale = randf_range(0.95, 1.05)
+	_shoot_sfx.play()
+	
 	_current_ammo -= 1
 	
 	if _current_ammo <= 0:
+		_reload_sfx.play()
 		_reload_timer = _reload_delay
