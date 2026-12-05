@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/Levels/kill_zone.tscn" id="8_a3ssv"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="9_xxg5r"]
 [ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/Enemies/placeholder_enemy.tscn" id="10_gus1c"]
+[ext_resource type="PackedScene" uid="uid://b3wpmy4caa5xt" path="res://game_objects/level_props/Enemies/enemy_taser.tscn" id="10_xxg5r"]
 [ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/Environments/destructible_cover.tscn" id="11_yx2te"]
 [ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/Environments/security_door.tscn" id="12_eipd7"]
 [ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/Environments/lever.tscn" id="13_ocwao"]
@@ -251,47 +252,26 @@ position = Vector2(1664, -64)
 [node name="BasicEnemy2D_Balcony" parent="Enemies" unique_id=1709946992 instance=ExtResource("9_xxg5r")]
 position = Vector2(13056, -1472)
 
-[node name="Taser2A" parent="Enemies" unique_id=132803742 instance=ExtResource("10_gus1c")]
+[node name="Taser2A" parent="Enemies" unique_id=678624461 instance=ExtResource("10_xxg5r")]
 position = Vector2(3072, -64)
-enemy_name = "SATPAM TASER"
-hazard_tag = "LISTRIK"
-tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
 
-[node name="Taser2B_Left" parent="Enemies" unique_id=1487918462 instance=ExtResource("10_gus1c")]
+[node name="Taser2B_Left" parent="Enemies" unique_id=1707675759 instance=ExtResource("10_xxg5r")]
 position = Vector2(4096, -64)
-enemy_name = "SATPAM TASER"
-hazard_tag = "LISTRIK"
-tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
 
-[node name="Taser2B_Right" parent="Enemies" unique_id=1838130841 instance=ExtResource("10_gus1c")]
+[node name="Taser2B_Right" parent="Enemies" unique_id=660359290 instance=ExtResource("10_xxg5r")]
 position = Vector2(5632, -64)
-enemy_name = "SATPAM TASER"
-hazard_tag = "LISTRIK"
-tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
 
-[node name="Taser2D" parent="Enemies" unique_id=102651952 instance=ExtResource("10_gus1c")]
-position = Vector2(12160, -1088)
-enemy_name = "SATPAM TASER"
-hazard_tag = "LISTRIK"
-tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
+[node name="Taser2D" parent="Enemies" unique_id=342178275 instance=ExtResource("10_xxg5r")]
+position = Vector2(12161, -1089)
 
 [node name="Gas2C" parent="Enemies" unique_id=1250106727 instance=ExtResource("10_gus1c")]
 position = Vector2(7936, -1088)
-enemy_name = "PETUGAS VENTILASI"
-hazard_tag = "GAS"
-tint_color = Color(0.14901961, 0.2, 0.14901961, 1)
 
 [node name="Gas2D_1" parent="Enemies" unique_id=947355698 instance=ExtResource("10_gus1c")]
 position = Vector2(13312, -1088)
-enemy_name = "PETUGAS VENTILASI"
-hazard_tag = "GAS"
-tint_color = Color(0.14901961, 0.2, 0.14901961, 1)
 
 [node name="Gas2D_2" parent="Enemies" unique_id=631027383 instance=ExtResource("10_gus1c")]
 position = Vector2(14464, -1088)
-enemy_name = "PETUGAS VENTILASI"
-hazard_tag = "GAS"
-tint_color = Color(0.14901961, 0.2, 0.14901961, 1)
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=1583813419]
 

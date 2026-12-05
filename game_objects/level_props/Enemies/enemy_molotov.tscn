@@ -40,7 +40,7 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("2_p27dw")
 theme_override_font_sizes/font_size = 28
-text = "[ENEMY]"
+text = "[MOLOTOV]"
 horizontal_alignment = 1
 
 [node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=214112092]
