@@ -1,0 +1,56 @@
+class_name PlayerShootModule
+extends Node2D
+
+
+@export var _projectile_scene: PackedScene
+@export var _shoot_interval: float = 0.2
+@export var _reload_delay: float = 2.0
+@export var _max_ammo: int = 6
+
+var _current_ammo := 0
+var _shoot_timer := 0.0
+var _reload_timer := 0.0
+var _shoot_direction := 1.0
+var _start_pos_x := 0.0
+
+
+func _ready() -> void:
+	_start_pos_x = position.x
+	_current_ammo = _max_ammo
+
+
+func update(delta: float) -> void:
+	if not _projectile_scene:
+		return
+	
+	var input_direction := Input.get_axis("game_left", "game_right")
+	
+	if input_direction:
+		_shoot_direction = input_direction
+		position.x = _start_pos_x * input_direction
+	
+	if _reload_timer <= 0.0:
+		if Input.is_action_pressed("game_shoot") and _shoot_timer <= 0.0:
+			_shoot_projectile()
+			_shoot_timer = _shoot_interval
+	else:
+		_reload_timer -= delta
+		
+		if _reload_timer <= 0.0:
+			_current_ammo = _max_ammo
+	
+	if _shoot_timer > 0:
+		_shoot_timer -= delta
+
+
+func _shoot_projectile() -> void:
+	var bullet: PlayerProjectile = _projectile_scene.instantiate()
+	bullet.global_position = global_position
+	bullet.move_direction = Vector2(_shoot_direction, 0.0)
+
+	get_tree().current_scene.add_child(bullet)
+	
+	_current_ammo -= 1
+	
+	if _current_ammo <= 0:
+		_reload_timer = _reload_delay

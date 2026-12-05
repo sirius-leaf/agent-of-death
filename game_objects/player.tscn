@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bbbf60hquyw8q"]
 
 [ext_resource type="Script" uid="uid://cdth0m06qnh6b" path="res://scripts/player/player_control.gd" id="1_wi4pt"]
-[ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_wx2xd"]
+[ext_resource type="Texture2D" uid="uid://cusnr5vyyhv4q" path="res://sprites/player.png" id="2_a4hy7"]
+[ext_resource type="Script" uid="uid://b8kunm8nchbnl" path="res://scripts/player/player_shoot_module.gd" id="3_hy5qn"]
+[ext_resource type="PackedScene" uid="uid://cxh4lxks2hn4v" path="res://game_objects/hazards/player_bullet.tscn" id="4_7o085"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uocra"]
 radius = 64.0
@@ -10,7 +12,16 @@ radius = 64.0
 script = ExtResource("1_wi4pt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1968259546]
-texture = ExtResource("1_wx2xd")
+position = Vector2(-1.0000005, -2)
+scale = Vector2(0.145, 0.118)
+texture = ExtResource("2_a4hy7")
+region_enabled = true
+region_rect = Rect2(320.05902, 98.600006, 706.596, 1116.1704)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1209655373]
 shape = SubResource("CircleShape2D_uocra")
+
+[node name="PlayerShootModule" type="Node2D" parent="." unique_id=287209908]
+position = Vector2(63, 0)
+script = ExtResource("3_hy5qn")
+_projectile_scene = ExtResource("4_7o085")

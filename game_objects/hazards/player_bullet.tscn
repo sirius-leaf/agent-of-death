@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cxh4lxks2hn4v"]
+
+[ext_resource type="Script" uid="uid://diammfqrllgtq" path="res://scripts/player/player_bullet.gd" id="1_pnj5u"]
+[ext_resource type="Texture2D" uid="uid://sdbmnk310dvj" path="res://sprites/bullet.png" id="2_f84l2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uocra"]
+size = Vector2(34, 16)
+
+[node name="PlayerBullet" type="Area2D" unique_id=53318656]
+script = ExtResource("1_pnj5u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2086306665]
+modulate = Color(1, 1, 0, 1)
+rotation = -0.09599311
+scale = Vector2(0.029920772, 0.030205728)
+texture = ExtResource("2_f84l2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2133524672]
+shape = SubResource("RectangleShape2D_uocra")
