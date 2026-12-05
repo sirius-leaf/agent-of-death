@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://cx7tpbll6d8xk" path="res://scenes/main_menu.tscn" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bpx7e0rg3th54" path="res://game_objects/ui/level_ui.tscn" id="6_p57ef"]
 
 [node name="Game" type="Node2D" unique_id=1076043116]
 
@@ -33,3 +34,5 @@ position = Vector2(1439, -299)
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("4_iywne")]
 position = Vector2(3351, -611)
 _next_level = ExtResource("5_p57ef")
+
+[node name="LevelUi" parent="." unique_id=636060205 instance=ExtResource("6_p57ef")]

@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bpx7e0rg3th54"]
+
+[ext_resource type="Script" uid="uid://b8i7nfsuibhht" path="res://scripts/ui/level_ui_control.gd" id="1_qxl7k"]
+[ext_resource type="PackedScene" uid="uid://cx7tpbll6d8xk" path="res://scenes/main_menu.tscn" id="2_vpvne"]
+
+[node name="LevelUi" type="CanvasLayer" unique_id=636060205]
+process_mode = 3
+script = ExtResource("1_qxl7k")
+_menu_scene = ExtResource("2_vpvne")
+
+[node name="Control" type="Control" parent="." unique_id=1114247112]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainUi" type="Control" parent="Control" unique_id=976237631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseButton" type="Button" parent="Control/MainUi" unique_id=1888912172]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.80005
+offset_top = 11.0
+offset_right = -7.800049
+offset_bottom = 69.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 36
+text = "| |"
+
+[node name="PauseUi" type="Control" parent="Control" unique_id=465827301]
+process_mode = 4
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/PauseUi" unique_id=271120909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49803922)
+
+[node name="ResumeButton" type="Button" parent="Control/PauseUi" unique_id=936773567]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -15.5
+offset_right = 35.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Control/PauseUi" unique_id=1264727165]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = 41.0
+offset_right = 78.0
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="Control/PauseUi" unique_id=1514473079]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = 119.0
+offset_right = 78.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Main Menu"
