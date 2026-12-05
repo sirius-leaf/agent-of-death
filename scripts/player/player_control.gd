@@ -6,12 +6,16 @@ const SPEED = 900.0
 const JUMP_VELOCITY = -1800.0
 
 @export var health: int = 3
+@export var _dash_speed: float = 3600.0
+@export var _dash_time: float = 0.2
+@export var _dash_interval: float = 2.0
 
 @onready var _sprite_2d: Sprite2D = $Sprite2D
 @onready var _player_shoot_module: PlayerShootModule = $PlayerShootModule
 
 var _is_dead := false
 var _restart_delay := 1.0
+var _dash_timer := 0.0
 
 
 func _process(delta: float) -> void:
@@ -38,12 +42,18 @@ func _move_control(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("game_jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+	
+	if Input.is_action_just_pressed("game_dash") and !is_on_floor():
+		_dash_timer = _dash_interval + _dash_time
+	
+	if _dash_timer > 0:
+		_dash_timer -= delta
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("game_left", "game_right")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * (_dash_speed if _dash_timer > _dash_interval else SPEED)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
