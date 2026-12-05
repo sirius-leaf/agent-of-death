@@ -10,8 +10,9 @@ border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 corner_detail = 5
-anti_aliasing_size = 0.01
 
 [node name="DialogueBox" type="Control" unique_id=1039398375]
 layout_mode = 3

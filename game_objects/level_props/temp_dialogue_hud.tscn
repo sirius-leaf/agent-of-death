@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6evyjlxk2o1c" path="res://scripts/level/temp_dialogue_hud.gd" id="1_srtxu"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_k4c2h"]
-[ext_resource type="AudioStream" uid="uid://c3tripaptcvv0" path="res://Assets/Sounds/UI/Dialogue.wav" id="3_rcxw6"]
+[ext_resource type="AudioStream" uid="uid://cgnvbokkrep7" path="res://Assets/Sprites/UI/Dialogue.wav" id="3_rcxw6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyqdi"]
 bg_color = Color(0, 0, 0, 0.9019608)

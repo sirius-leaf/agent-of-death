@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 PlayerAdaptManager="*uid://bndvqox43p3jd"
-DialogueManager="*uid://xbypl1slmvyv"
 
 [display]
 
