@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs5ojvcues1v7"
-valid=false
+uid="uid://cbmdprs8ag5r3"
+path="res://.godot/imported/heart.png-1afab46c1dd4e6196c083d49d07ef6e9.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Assets/Sprites/UI/heart.png"
+dest_files=["res://.godot/imported/heart.png-1afab46c1dd4e6196c083d49d07ef6e9.ctex"]
 
 [params]
 

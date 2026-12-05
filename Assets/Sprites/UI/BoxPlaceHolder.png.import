@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qdmi5sa7pyq3"
-valid=false
+uid="uid://cq4chtul61t73"
+path="res://.godot/imported/BoxPlaceHolder.png-d8d271d7d874d2ebda9d376c765a6dae.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Assets/Sprites/UI/BoxPlaceHolder.png"
+dest_files=["res://.godot/imported/BoxPlaceHolder.png-d8d271d7d874d2ebda9d376c765a6dae.ctex"]
 
 [params]
 

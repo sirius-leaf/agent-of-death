@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ura2f14pbh2q"
-valid=false
+uid="uid://tpxk4p6gbnx4"
+path="res://.godot/imported/BulletAmmo.png-5782c2dffd985d5ef890cc2eb2864744.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Assets/Sprites/UI/BulletAmmo.png"
+dest_files=["res://.godot/imported/BulletAmmo.png-5782c2dffd985d5ef890cc2eb2864744.ctex"]
 
 [params]
 

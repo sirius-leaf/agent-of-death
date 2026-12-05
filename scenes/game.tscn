@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="1_vttgw"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="2_gee14"]
-[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="2_wgl31"]
-[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="3_f674i"]
-[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="4_wjphx"]
+[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/level_props/Levels/basic_platform.tscn" id="2_wgl31"]
+[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="3_f674i"]
+[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/level_props/Area/win_area.tscn" id="4_wjphx"]
 [ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dh327ide1y8m0" path="res://game_objects/hazards/fire.tscn" id="6_f674i"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="7_u5sy4"]

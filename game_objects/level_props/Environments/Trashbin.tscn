@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dmt4f74pqijqk"]
+
+[ext_resource type="Texture2D" uid="uid://c07es7stllff0" path="res://Assets/Sprites/Environment/Trashbag.png" id="1_iule3"]
+
+[node name="Trashbin" type="Node2D" unique_id=120981774]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1729783301]
+scale = Vector2(0.2767253, 0.2767253)
+texture = ExtResource("1_iule3")

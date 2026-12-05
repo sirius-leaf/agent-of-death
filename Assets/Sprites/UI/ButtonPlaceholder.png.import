@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d28xlcfa1r4tu"
-valid=false
+uid="uid://dw8fs7keu4wks"
+path="res://.godot/imported/ButtonPlaceholder.png-425ba8d4e704a59434a32b97ab20bcd9.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Assets/Sprites/UI/ButtonPlaceholder.png"
+dest_files=["res://.godot/imported/ButtonPlaceholder.png-425ba8d4e704a59434a32b97ab20bcd9.ctex"]
 
 [params]
 

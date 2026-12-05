@@ -5,20 +5,21 @@
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_xurej"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_6f43n"]
 [ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_33wmg"]
-[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="6_hv42m"]
+[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/level_props/Levels/basic_platform.tscn" id="6_hv42m"]
 [ext_resource type="PackedScene" uid="uid://dh327ide1y8m0" path="res://game_objects/hazards/fire.tscn" id="7_eo0wm"]
-[ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/kill_zone.tscn" id="8_gfjxa"]
-[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="9_q1ugn"]
-[ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/placeholder_enemy.tscn" id="10_0mrvi"]
-[ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/destructible_cover.tscn" id="11_4bxfy"]
-[ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/security_door.tscn" id="12_aa05g"]
-[ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/lever.tscn" id="13_0qj6g"]
-[ext_resource type="PackedScene" uid="uid://bkify3is2is5x" path="res://game_objects/level_props/checkpoint.tscn" id="14_jvp1l"]
-[ext_resource type="PackedScene" uid="uid://bpgjttsjwylw" path="res://game_objects/level_props/tutorial_sign.tscn" id="15_8gb8o"]
-[ext_resource type="PackedScene" uid="uid://b3b7dds5trp8q" path="res://game_objects/level_props/dialogue_trigger.tscn" id="16_okiru"]
-[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="17_g6yi2"]
+[ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/Levels/kill_zone.tscn" id="8_gfjxa"]
+[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="9_q1ugn"]
+[ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/Enemies/placeholder_enemy.tscn" id="10_0mrvi"]
+[ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/Environments/destructible_cover.tscn" id="11_4bxfy"]
+[ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/Environments/security_door.tscn" id="12_aa05g"]
+[ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/Environments/lever.tscn" id="13_0qj6g"]
+[ext_resource type="PackedScene" uid="uid://bkify3is2is5x" path="res://game_objects/level_props/Levels/checkpoint.tscn" id="14_jvp1l"]
+[ext_resource type="PackedScene" uid="uid://bpgjttsjwylw" path="res://game_objects/level_props/Levels/tutorial_sign.tscn" id="15_8gb8o"]
+[ext_resource type="PackedScene" uid="uid://b3b7dds5trp8q" path="res://game_objects/level_props/Dialogue/dialogue_trigger.tscn" id="16_okiru"]
+[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/level_props/Area/win_area.tscn" id="17_g6yi2"]
 [ext_resource type="PackedScene" uid="uid://dtssq0m3rcki5" path="res://scenes/levels/level_2_office.tscn" id="18_lhps5"]
-[ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/temp_dialogue_hud.tscn" id="19_xurej"]
+[ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/Dialogue/temp_dialogue_hud.tscn" id="19_xurej"]
+[ext_resource type="PackedScene" uid="uid://cwgi6n2581jfg" path="res://game_objects/level_props/Environments/Trashbag-Rigidbody.tscn" id="20_6f43n"]
 
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
@@ -287,3 +288,6 @@ position = Vector2(12800, -384)
 _next_level = ExtResource("18_lhps5")
 
 [node name="TempDialogueHud" parent="." unique_id=1412372501 instance=ExtResource("19_xurej")]
+
+[node name="Trashbin" parent="." unique_id=120981774 instance=ExtResource("20_6f43n")]
+position = Vector2(561, -463)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bcnojpy1as1vf"]
+
+[ext_resource type="Texture2D" uid="uid://c07es7stllff0" path="res://Assets/Sprites/Environment/Trashbag.png" id="1_ywue5"]
+
+[node name="Trashbin" type="Node2D" unique_id=120981774]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1741125369]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1729783301]
+scale = Vector2(0.2767253, 0.2767253)
+texture = ExtResource("1_ywue5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=8676571]
+polygon = PackedVector2Array(32, 24, 40, 40, 32, 64, 8, 80, -56, 72, -64, 40, -56, 16, -64, 8, -56, -24, -16, -40, 16, -32, 40, 0)

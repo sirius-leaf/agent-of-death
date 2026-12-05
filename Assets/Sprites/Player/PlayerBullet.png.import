@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mti22q02nxwj"
-valid=false
+uid="uid://b0axdslh6ul7a"
+path="res://.godot/imported/PlayerBullet.png-38fd13a2c6bd7fb494ba6f5ce083e12b.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Assets/Sprites/Player/PlayerBullet.png"
+dest_files=["res://.godot/imported/PlayerBullet.png-38fd13a2c6bd7fb494ba6f5ce083e12b.ctex"]
 
 [params]
 

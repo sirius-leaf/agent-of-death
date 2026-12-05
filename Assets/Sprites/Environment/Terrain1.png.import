@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgh5odk65q2yx"
-valid=false
+uid="uid://cququtnhumw1u"
+path="res://.godot/imported/Terrain1.png-0281a373a3224fc8540c77d5b7a09d3e.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Assets/Sprites/Environment/Terrain1.png"
+dest_files=["res://.godot/imported/Terrain1.png-0281a373a3224fc8540c77d5b7a09d3e.ctex"]
 
 [params]
 
