@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://chj5rcmwbhmia"]
+
+[ext_resource type="Script" uid="uid://87f8b4g28xll" path="res://scripts/level/security_door.gd" id="1_641ol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epavh"]
+size = Vector2(96, 640)
+
+[node name="SecurityDoor" type="StaticBody2D" unique_id=534518154]
+script = ExtResource("1_641ol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1897707624]
+shape = SubResource("RectangleShape2D_epavh")
+
+[node name="DoorBody" type="ColorRect" parent="." unique_id=1635402441]
+offset_left = -48.0
+offset_top = -320.0
+offset_right = 48.0
+offset_bottom = 320.0
+color = Color(0, 0, 0, 1)
+
+[node name="Stripe" type="ColorRect" parent="." unique_id=672561163]
+offset_left = -6.0
+offset_top = -300.0
+offset_right = 6.0
+offset_bottom = 300.0

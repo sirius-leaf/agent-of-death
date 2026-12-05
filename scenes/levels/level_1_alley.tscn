@@ -1,0 +1,289 @@
+[gd_scene format=3 uid="uid://bxsrmrg2kb0b5"]
+
+[ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_6xikn"]
+[ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_lhps5"]
+[ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_xurej"]
+[ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_6f43n"]
+[ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_33wmg"]
+[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="6_hv42m"]
+[ext_resource type="PackedScene" uid="uid://dh327ide1y8m0" path="res://game_objects/hazards/fire.tscn" id="7_eo0wm"]
+[ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/kill_zone.tscn" id="8_gfjxa"]
+[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="9_q1ugn"]
+[ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/placeholder_enemy.tscn" id="10_0mrvi"]
+[ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/destructible_cover.tscn" id="11_4bxfy"]
+[ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/security_door.tscn" id="12_aa05g"]
+[ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/lever.tscn" id="13_0qj6g"]
+[ext_resource type="PackedScene" uid="uid://bkify3is2is5x" path="res://game_objects/level_props/checkpoint.tscn" id="14_jvp1l"]
+[ext_resource type="PackedScene" uid="uid://bpgjttsjwylw" path="res://game_objects/level_props/tutorial_sign.tscn" id="15_8gb8o"]
+[ext_resource type="PackedScene" uid="uid://b3b7dds5trp8q" path="res://game_objects/level_props/dialogue_trigger.tscn" id="16_okiru"]
+[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="17_g6yi2"]
+[ext_resource type="PackedScene" uid="uid://dtssq0m3rcki5" path="res://scenes/levels/level_2_office.tscn" id="18_lhps5"]
+[ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/temp_dialogue_hud.tscn" id="19_xurej"]
+
+[node name="Level1Alley" type="Node2D" unique_id=1837451450]
+script = ExtResource("1_6xikn")
+level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
+
+[node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
+position = Vector2(256, -64)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=875568265]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="BgmPlayer" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=765164678]
+stream = ExtResource("3_xurej")
+autoplay = true
+
+[node name="LevelUi2" parent="." unique_id=1513331196 instance=ExtResource("4_6f43n")]
+_menu_scene = ExtResource("5_33wmg")
+
+[node name="Environment" type="Node2D" parent="." unique_id=377687651]
+
+[node name="WallLeft" parent="Environment" unique_id=1586460933 instance=ExtResource("6_hv42m")]
+position = Vector2(-64, -512)
+scale = Vector2(1, 10)
+
+[node name="Floor1A" parent="Environment" unique_id=2102120665 instance=ExtResource("6_hv42m")]
+position = Vector2(512, 64)
+scale = Vector2(8, 1)
+
+[node name="Step1A" parent="Environment" unique_id=60588136 instance=ExtResource("6_hv42m")]
+position = Vector2(1354, -88)
+scale = Vector2(5, 2)
+
+[node name="SafetyFloor1A" parent="Environment" unique_id=822361883 instance=ExtResource("6_hv42m")]
+position = Vector2(2112, 64)
+scale = Vector2(17, 1)
+
+[node name="DashEnd1A" parent="Environment" unique_id=1587177471 instance=ExtResource("6_hv42m")]
+position = Vector2(2937, -109)
+scale = Vector2(2, 2)
+
+[node name="Floor1B" parent="Environment" unique_id=225054940 instance=ExtResource("6_hv42m")]
+position = Vector2(4800, 64)
+scale = Vector2(25, 1)
+
+[node name="Ceiling1B" parent="Environment" unique_id=270121678 instance=ExtResource("6_hv42m")]
+position = Vector2(4864, -512)
+scale = Vector2(24, 1)
+
+[node name="Floor1C" parent="Environment" unique_id=370314402 instance=ExtResource("6_hv42m")]
+position = Vector2(8064, 64)
+scale = Vector2(26, 1)
+
+[node name="Roof1C" parent="Environment" unique_id=391925131 instance=ExtResource("6_hv42m")]
+position = Vector2(7936, -384)
+scale = Vector2(16, 1)
+
+[node name="WallSealRoof1C" parent="Environment" unique_id=1904957323 instance=ExtResource("6_hv42m")]
+position = Vector2(6912, -576)
+scale = Vector2(1, 4)
+
+[node name="WallAboveDoor1C" parent="Environment" unique_id=926279515 instance=ExtResource("6_hv42m")]
+position = Vector2(9472, -832)
+scale = Vector2(1, 3)
+
+[node name="Floor1D" parent="Environment" unique_id=1907085355 instance=ExtResource("6_hv42m")]
+position = Vector2(11392, 64)
+scale = Vector2(26, 1)
+
+[node name="Step1D" parent="Environment" unique_id=654231106 instance=ExtResource("6_hv42m")]
+position = Vector2(10368, -96)
+scale = Vector2(2, 1.5)
+
+[node name="Balcony1D" parent="Environment" unique_id=1878980671 instance=ExtResource("6_hv42m")]
+position = Vector2(11776, -288)
+scale = Vector2(10, 0.5)
+
+[node name="WallRight" parent="Environment" unique_id=388018931 instance=ExtResource("6_hv42m")]
+position = Vector2(13120, -512)
+scale = Vector2(1, 10)
+
+[node name="WallSeal1B" parent="Environment" unique_id=534650418 instance=ExtResource("6_hv42m")]
+position = Vector2(3328, -832)
+scale = Vector2(1, 5)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1982705306]
+
+[node name="Fire1C_0" parent="Hazards" unique_id=881889027 instance=ExtResource("7_eo0wm")]
+position = Vector2(7040, -64)
+
+[node name="Fire1C_1" parent="Hazards" unique_id=1858825950 instance=ExtResource("7_eo0wm")]
+position = Vector2(7168, -64)
+
+[node name="Fire1C_2" parent="Hazards" unique_id=2100621153 instance=ExtResource("7_eo0wm")]
+position = Vector2(7296, -64)
+
+[node name="Fire1C_3" parent="Hazards" unique_id=76329820 instance=ExtResource("7_eo0wm")]
+position = Vector2(7424, -64)
+
+[node name="Fire1C_4" parent="Hazards" unique_id=1401158406 instance=ExtResource("7_eo0wm")]
+position = Vector2(7552, -64)
+
+[node name="Fire1C_5" parent="Hazards" unique_id=899520344 instance=ExtResource("7_eo0wm")]
+position = Vector2(7680, -64)
+
+[node name="Fire1C_6" parent="Hazards" unique_id=990923655 instance=ExtResource("7_eo0wm")]
+position = Vector2(7808, -64)
+
+[node name="Fire1C_7" parent="Hazards" unique_id=274060446 instance=ExtResource("7_eo0wm")]
+position = Vector2(7936, -64)
+
+[node name="Fire1C_8" parent="Hazards" unique_id=1914036191 instance=ExtResource("7_eo0wm")]
+position = Vector2(8064, -64)
+
+[node name="Fire1C_9" parent="Hazards" unique_id=718229054 instance=ExtResource("7_eo0wm")]
+position = Vector2(8192, -64)
+
+[node name="Fire1C_10" parent="Hazards" unique_id=949949621 instance=ExtResource("7_eo0wm")]
+position = Vector2(8320, -64)
+
+[node name="Fire1C_11" parent="Hazards" unique_id=1643598879 instance=ExtResource("7_eo0wm")]
+position = Vector2(8448, -64)
+
+[node name="Fire1C_12" parent="Hazards" unique_id=1308967403 instance=ExtResource("7_eo0wm")]
+position = Vector2(8576, -64)
+
+[node name="Fire1C_13" parent="Hazards" unique_id=1505356683 instance=ExtResource("7_eo0wm")]
+position = Vector2(8704, -64)
+
+[node name="Fire1C_14" parent="Hazards" unique_id=1775233166 instance=ExtResource("7_eo0wm")]
+position = Vector2(8832, -64)
+
+[node name="Fire1D_0" parent="Hazards" unique_id=1715437201 instance=ExtResource("7_eo0wm")]
+position = Vector2(10624, -64)
+
+[node name="Fire1D_1" parent="Hazards" unique_id=64908175 instance=ExtResource("7_eo0wm")]
+position = Vector2(10752, -64)
+
+[node name="Fire1D_2" parent="Hazards" unique_id=9960934 instance=ExtResource("7_eo0wm")]
+position = Vector2(10880, -64)
+
+[node name="KillZone" parent="Hazards" unique_id=1103354270 instance=ExtResource("8_gfjxa")]
+position = Vector2(6500, 1024)
+scale = Vector2(4, 1)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1687645607]
+
+[node name="BasicEnemy1B_1" parent="Enemies" unique_id=357707152 instance=ExtResource("9_q1ugn")]
+position = Vector2(5248, -64)
+
+[node name="BasicEnemy1B_2" parent="Enemies" unique_id=910157013 instance=ExtResource("9_q1ugn")]
+position = Vector2(6016, -64)
+
+[node name="BasicEnemy1D_Floor" parent="Enemies" unique_id=453250439 instance=ExtResource("9_q1ugn")]
+position = Vector2(11392, -64)
+
+[node name="BasicEnemy1D_Balcony" parent="Enemies" unique_id=921923976 instance=ExtResource("9_q1ugn")]
+position = Vector2(12224, -384)
+
+[node name="Molotov1C" parent="Enemies" unique_id=132803742 instance=ExtResource("10_0mrvi")]
+position = Vector2(8064, -512)
+enemy_name = "PELEMPAR MOLOTOV"
+tint_color = Color(0.2, 0.101960786, 0.101960786, 1)
+
+[node name="Molotov1D" parent="Enemies" unique_id=1400388649 instance=ExtResource("10_0mrvi")]
+position = Vector2(11520, -384)
+enemy_name = "PELEMPAR MOLOTOV"
+tint_color = Color(0.2, 0.101960786, 0.101960786, 1)
+
+[node name="Puzzles" type="Node2D" parent="." unique_id=2127238794]
+
+[node name="Cover1A_Bottom" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_4bxfy")]
+position = Vector2(3328, -96)
+cover_label = "PETI KAYU"
+
+[node name="Cover1A_Top" parent="Puzzles" unique_id=1146602764 instance=ExtResource("11_4bxfy")]
+position = Vector2(3328, -288)
+cover_label = "PETI ATAS"
+
+[node name="Cover1B_1" parent="Puzzles" unique_id=1356127745 instance=ExtResource("11_4bxfy")]
+position = Vector2(4352, -96)
+health = 4
+cover_label = "PETI"
+
+[node name="Cover1B_2" parent="Puzzles" unique_id=1314109851 instance=ExtResource("11_4bxfy")]
+position = Vector2(5760, -96)
+cover_label = "PETI"
+
+[node name="Cover1D_Balcony" parent="Puzzles" unique_id=80205908 instance=ExtResource("11_4bxfy")]
+position = Vector2(11904, -416)
+cover_label = "PETI"
+
+[node name="Door1C" parent="Puzzles" unique_id=534518154 instance=ExtResource("12_aa05g")]
+position = Vector2(9472, -320)
+
+[node name="Lever1C" parent="Puzzles" unique_id=530501660 instance=ExtResource("13_0qj6g")]
+position = Vector2(9088, -64)
+target_door = NodePath("../Door1C")
+prompt_text = "[E] Buka Gerbang Besi"
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=766449493]
+
+[node name="Checkpoint1" parent="Checkpoints" unique_id=1356072310 instance=ExtResource("14_jvp1l")]
+position = Vector2(3648, -128)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=2142603224 instance=ExtResource("14_jvp1l")]
+position = Vector2(6592, -128)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=541033826 instance=ExtResource("14_jvp1l")]
+position = Vector2(9920, -128)
+
+[node name="Narrative" type="Node2D" parent="." unique_id=1838560284]
+
+[node name="SignMove" parent="Narrative" unique_id=2069248579 instance=ExtResource("15_8gb8o")]
+position = Vector2(384, -280)
+sign_text = "[A / D] Gerak"
+
+[node name="SignJump" parent="Narrative" unique_id=1303125092 instance=ExtResource("15_8gb8o")]
+position = Vector2(1024, -460)
+sign_text = "[W] Lompat"
+
+[node name="SignDash" parent="Narrative" unique_id=1604793146 instance=ExtResource("15_8gb8o")]
+position = Vector2(2240, -480)
+sign_text = "[W + SHIFT] Air Dash di Udara"
+
+[node name="SignShoot" parent="Narrative" unique_id=1010052916 instance=ExtResource("15_8gb8o")]
+position = Vector2(3168, -420)
+sign_text = "[SPACE] Tembak Peti"
+
+[node name="SignBullet" parent="Narrative" unique_id=824729183 instance=ExtResource("15_8gb8o")]
+position = Vector2(4160, -280)
+sign_text = "Hati-hati Peluru!
+(Mati 2x = Kebal + Ricochet)"
+
+[node name="SignFire" parent="Narrative" unique_id=451676415 instance=ExtResource("15_8gb8o")]
+position = Vector2(7424, -640)
+sign_text = "LORONG API (15U)
+Mati 2x oleh Api -> ADAPTED: API!"
+
+[node name="SignExit" parent="Narrative" unique_id=639049959 instance=ExtResource("15_8gb8o")]
+position = Vector2(12650, -520)
+sign_text = "EXIT -> LEVEL 2"
+
+[node name="DialogueIntro" parent="Narrative" unique_id=1238901981 instance=ExtResource("16_okiru")]
+position = Vector2(256, -128)
+dialogue_lines = PackedStringArray("Harusnya hari ini jatah liburanku... malah disuruh lembur di gang sempit.", "Pemanasan dulu: [A/D] gerak, [W] lompat, lalu [W + SHIFT] di udara buat Air Dash.")
+
+[node name="DialogueLoseToWin" parent="Narrative" unique_id=1259608932 instance=ExtResource("16_okiru")]
+position = Vector2(6656, -128)
+dialogue_lines = PackedStringArray("Lorong api ini terlalu lebar untuk dilompati. Jangan buang tenaga.", "Ingat aturan mainnya: mati 2x oleh serangan yang sama membuka kekebalan (Death Trait).", "Kadang kita memang harus kalah dulu supaya bisa menang. Coba masuk ke apinya.")
+
+[node name="DialogueShoot" parent="Narrative" unique_id=1654680901 instance=ExtResource("16_okiru")]
+position = Vector2(3008, -256)
+dialogue_lines = PackedStringArray("Peti-peti ini menghalangi jalan masuk koridor.", "Tekan [SPACE] untuk menembak peti sampai hancur.")
+
+[node name="DialogueEnemy" parent="Narrative" unique_id=134025177 instance=ExtResource("16_okiru")]
+position = Vector2(3648, -128)
+dialogue_lines = PackedStringArray("Ada penembak di depan. Berlindung di balik peti atau tembak balik!", "Kalau tertembak mati 2x, kamu akan beradaptasi dan jadi kebal peluru.")
+
+[node name="DialogueExit" parent="Narrative" unique_id=2141841719 instance=ExtResource("16_okiru")]
+position = Vector2(9920, -128)
+dialogue_lines = PackedStringArray("Mantap, gerbang terbuka! Sekarang bereskan halaman belakang dan lanjut ke Gedung Perkantoran.")
+
+[node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("17_g6yi2")]
+position = Vector2(12800, -384)
+_next_level = ExtResource("18_lhps5")
+
+[node name="TempDialogueHud" parent="." unique_id=1412372501 instance=ExtResource("19_xurej")]

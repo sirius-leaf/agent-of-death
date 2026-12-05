@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c3rflnpetcyc3"]
+
+[ext_resource type="Script" uid="uid://clhamecmd8jho" path="res://scripts/level/destructible_cover.gd" id="1_exikl"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_jo0dq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnrvn"]
+size = Vector2(128, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfkyu"]
+size = Vector2(136, 196)
+
+[node name="DestructibleCover" type="Area2D" unique_id=603396793 groups=["enemy"]]
+script = ExtResource("1_exikl")
+
+[node name="SolidBody" type="StaticBody2D" parent="." unique_id=566880335]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SolidBody" unique_id=2018530379]
+shape = SubResource("RectangleShape2D_rnrvn")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="." unique_id=1921163618]
+shape = SubResource("RectangleShape2D_rfkyu")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1137139370]
+offset_left = -64.0
+offset_top = -96.0
+offset_right = 64.0
+offset_bottom = 96.0
+color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="HpLabel" type="Label" parent="." unique_id=76395222]
+offset_left = -100.0
+offset_top = -155.0
+offset_right = 100.0
+offset_bottom = -99.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_jo0dq")
+theme_override_font_sizes/font_size = 24
+text = "COVER"
+horizontal_alignment = 1

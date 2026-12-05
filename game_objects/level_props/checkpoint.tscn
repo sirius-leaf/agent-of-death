@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bkify3is2is5x"]
+
+[ext_resource type="Script" uid="uid://cg810s8mjcl3k" path="res://scripts/level/checkpoint.gd" id="1_6br48"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_7f7vm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hd78y"]
+size = Vector2(96, 256)
+
+[node name="Checkpoint" type="Area2D" unique_id=1356072310]
+script = ExtResource("1_6br48")
+
+[node name="Pole" type="ColorRect" parent="." unique_id=1357551278]
+offset_left = -12.0
+offset_top = -128.0
+offset_right = 12.0
+offset_bottom = 128.0
+color = Color(0, 0, 0, 1)
+
+[node name="Indicator" type="ColorRect" parent="." unique_id=2134624714]
+offset_left = -24.0
+offset_top = -128.0
+offset_right = 24.0
+offset_bottom = -80.0
+color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481916536]
+shape = SubResource("RectangleShape2D_hd78y")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1905519734]
+offset_left = -150.0
+offset_top = -185.0
+offset_right = 150.0
+offset_bottom = -135.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_7f7vm")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1

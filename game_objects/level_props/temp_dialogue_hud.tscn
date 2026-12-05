@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dckr7n8vqqe1j"]
+
+[ext_resource type="Script" uid="uid://6evyjlxk2o1c" path="res://scripts/level/temp_dialogue_hud.gd" id="1_srtxu"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_k4c2h"]
+[ext_resource type="AudioStream" uid="uid://c3tripaptcvv0" path="res://Assets/Sounds/UI/Dialogue.wav" id="3_rcxw6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyqdi"]
+bg_color = Color(0, 0, 0, 0.9019608)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TempDialogueHud" type="CanvasLayer" unique_id=1412372501]
+layer = 20
+script = ExtResource("1_srtxu")
+
+[node name="RootControl" type="Control" parent="." unique_id=2078056789]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="RootControl" unique_id=1538689914]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -150.0
+offset_right = 380.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eyqdi")
+
+[node name="NameLabel" type="Label" parent="RootControl/Panel" unique_id=1317489781]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -44.0
+offset_right = 500.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_k4c2h")
+theme_override_font_sizes/font_size = 28
+text = "Jim The Reaper"
+
+[node name="TextLabel" type="Label" parent="RootControl/Panel" unique_id=1004535951]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 740.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_k4c2h")
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="RootControl/Panel" unique_id=656487459]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 96.0
+offset_right = 746.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_fonts/font = ExtResource("2_k4c2h")
+theme_override_font_sizes/font_size = 15
+text = "[ENTER / E / KLIK] Lanjut"
+horizontal_alignment = 2
+
+[node name="TypeTimer" type="Timer" parent="." unique_id=1650588375]
+wait_time = 0.03
+
+[node name="BlipSfx" type="AudioStreamPlayer" parent="." unique_id=213571045]
+stream = ExtResource("3_rcxw6")
+volume_db = -12.0

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bpgjttsjwylw"]
+
+[ext_resource type="Script" uid="uid://c3s34jcmh34qw" path="res://scripts/level/tutorial_sign.gd" id="1_tc3cu"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_dvadk"]
+
+[node name="TutorialSign" type="Node2D" unique_id=2069248579]
+script = ExtResource("1_tc3cu")
+
+[node name="Label" type="Label" parent="." unique_id=987081492]
+offset_left = -450.0
+offset_top = -80.0
+offset_right = 450.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_dvadk")
+theme_override_font_sizes/font_size = 52
+text = "[A/D] Gerak"
+horizontal_alignment = 1
+vertical_alignment = 1

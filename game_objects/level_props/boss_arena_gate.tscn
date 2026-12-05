@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bc6478ynl6f7e"]
+
+[ext_resource type="Script" uid="uid://bfqnwoqutw00l" path="res://scripts/level/boss_arena_gate.gd" id="1_4ahix"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxnw2"]
+size = Vector2(128, 640)
+
+[node name="BossArenaGate" type="Area2D" unique_id=788805279]
+script = ExtResource("1_4ahix")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912095001]
+shape = SubResource("RectangleShape2D_rxnw2")

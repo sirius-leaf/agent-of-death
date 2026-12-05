@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b3b7dds5trp8q"]
+
+[ext_resource type="Script" uid="uid://b2c8nmmk1l67l" path="res://scripts/level/dialogue_trigger.gd" id="1_kscdf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbjed"]
+size = Vector2(192, 512)
+
+[node name="DialogueTrigger" type="Area2D" unique_id=1238901981]
+script = ExtResource("1_kscdf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1403656542]
+shape = SubResource("RectangleShape2D_bbjed")

@@ -1,0 +1,361 @@
+[gd_scene format=3 uid="uid://dtssq0m3rcki5"]
+
+[ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_luqgy"]
+[ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_wu5pg"]
+[ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_itoqd"]
+[ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_qpq2s"]
+[ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_6tw0y"]
+[ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/basic_platform.tscn" id="6_24a2k"]
+[ext_resource type="PackedScene" uid="uid://vmregjjlg70" path="res://game_objects/level_props/placeholder_hazard.tscn" id="7_sufxi"]
+[ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/kill_zone.tscn" id="8_a3ssv"]
+[ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/basic_enemy.tscn" id="9_xxg5r"]
+[ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/placeholder_enemy.tscn" id="10_gus1c"]
+[ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/destructible_cover.tscn" id="11_yx2te"]
+[ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/security_door.tscn" id="12_eipd7"]
+[ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/lever.tscn" id="13_ocwao"]
+[ext_resource type="PackedScene" uid="uid://bkify3is2is5x" path="res://game_objects/level_props/checkpoint.tscn" id="14_ekbq0"]
+[ext_resource type="PackedScene" uid="uid://bpgjttsjwylw" path="res://game_objects/level_props/tutorial_sign.tscn" id="15_jghs0"]
+[ext_resource type="PackedScene" uid="uid://b3b7dds5trp8q" path="res://game_objects/level_props/dialogue_trigger.tscn" id="16_vw1xl"]
+[ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/win_area.tscn" id="17_hsefi"]
+[ext_resource type="PackedScene" uid="uid://bvlymib2psiic" path="res://scenes/levels/level_3_penthouse.tscn" id="18_wu5pg"]
+[ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/temp_dialogue_hud.tscn" id="19_itoqd"]
+
+[node name="Level2Office" type="Node2D" unique_id=1018156118]
+script = ExtResource("1_luqgy")
+level_title = "LEVEL 2: CORPORATE MORTALITY"
+
+[node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_wu5pg")]
+position = Vector2(256, -64)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=819293383]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="BgmPlayer" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=2097187878]
+stream = ExtResource("3_itoqd")
+autoplay = true
+
+[node name="LevelUi2" parent="." unique_id=1513331196 instance=ExtResource("4_qpq2s")]
+_menu_scene = ExtResource("5_6tw0y")
+
+[node name="Environment" type="Node2D" parent="." unique_id=1787257521]
+
+[node name="WallLeft" parent="Environment" unique_id=1586460933 instance=ExtResource("6_24a2k")]
+position = Vector2(-64, -640)
+scale = Vector2(1, 12)
+
+[node name="Floor1" parent="Environment" unique_id=289995947 instance=ExtResource("6_24a2k")]
+position = Vector2(3648, 64)
+scale = Vector2(57, 1)
+
+[node name="SkillPlatform2B" parent="Environment" unique_id=68030762 instance=ExtResource("6_24a2k")]
+position = Vector2(4800, -288)
+scale = Vector2(6, 0.5)
+
+[node name="WallShaftDivider" parent="Environment" unique_id=929978344 instance=ExtResource("6_24a2k")]
+position = Vector2(6336, -832)
+scale = Vector2(1, 3)
+
+[node name="WallShaftLeftTop" parent="Environment" unique_id=1758650905 instance=ExtResource("6_24a2k")]
+position = Vector2(6336, -1536)
+scale = Vector2(1, 8)
+
+[node name="WallShaftRight" parent="Environment" unique_id=2022599354 instance=ExtResource("6_24a2k")]
+position = Vector2(7296, -384)
+scale = Vector2(1, 6)
+
+[node name="PlatformShaft1" parent="Environment" unique_id=1392666545 instance=ExtResource("6_24a2k")]
+position = Vector2(6656, -224)
+scale = Vector2(2.5, 0.5)
+
+[node name="PlatformShaft2" parent="Environment" unique_id=989060085 instance=ExtResource("6_24a2k")]
+position = Vector2(6976, -480)
+scale = Vector2(2.5, 0.5)
+
+[node name="PlatformShaft3" parent="Environment" unique_id=481126404 instance=ExtResource("6_24a2k")]
+position = Vector2(6656, -736)
+scale = Vector2(2.5, 0.5)
+
+[node name="PlatformShaft4" parent="Environment" unique_id=759919344 instance=ExtResource("6_24a2k")]
+position = Vector2(6976, -992)
+scale = Vector2(2.5, 0.5)
+
+[node name="Floor2" parent="Environment" unique_id=271258273 instance=ExtResource("6_24a2k")]
+position = Vector2(11776, -960)
+scale = Vector2(72, 1)
+
+[node name="RoofGas2C" parent="Environment" unique_id=1271070096 instance=ExtResource("6_24a2k")]
+position = Vector2(9280, -1408)
+scale = Vector2(16, 1)
+
+[node name="WallSealGas2C" parent="Environment" unique_id=728306500 instance=ExtResource("6_24a2k")]
+position = Vector2(8256, -1664)
+scale = Vector2(1, 4)
+
+[node name="WallAboveDoorB" parent="Environment" unique_id=289237840 instance=ExtResource("6_24a2k")]
+position = Vector2(10816, -1856)
+scale = Vector2(1, 3)
+
+[node name="Balcony2D" parent="Environment" unique_id=1592418298 instance=ExtResource("6_24a2k")]
+position = Vector2(13056, -1376)
+scale = Vector2(8, 0.5)
+
+[node name="WallRight" parent="Environment" unique_id=2117050871 instance=ExtResource("6_24a2k")]
+position = Vector2(16448, -1536)
+scale = Vector2(1, 10)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1041923979]
+
+[node name="Electric2B_0" parent="Hazards" unique_id=295445270 instance=ExtResource("7_sufxi")]
+position = Vector2(4352, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_1" parent="Hazards" unique_id=281224464 instance=ExtResource("7_sufxi")]
+position = Vector2(4480, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_2" parent="Hazards" unique_id=534396594 instance=ExtResource("7_sufxi")]
+position = Vector2(4608, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_3" parent="Hazards" unique_id=951280564 instance=ExtResource("7_sufxi")]
+position = Vector2(4736, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_4" parent="Hazards" unique_id=1229699771 instance=ExtResource("7_sufxi")]
+position = Vector2(4864, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_5" parent="Hazards" unique_id=555562179 instance=ExtResource("7_sufxi")]
+position = Vector2(4992, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_6" parent="Hazards" unique_id=1334376531 instance=ExtResource("7_sufxi")]
+position = Vector2(5120, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Electric2B_7" parent="Hazards" unique_id=887616165 instance=ExtResource("7_sufxi")]
+position = Vector2(5248, -64)
+visual_color = Color(0.9019608, 0.9019608, 1, 0.5019608)
+
+[node name="Gas2C_0" parent="Hazards" unique_id=1257191950 instance=ExtResource("7_sufxi")]
+position = Vector2(8320, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_1" parent="Hazards" unique_id=186096618 instance=ExtResource("7_sufxi")]
+position = Vector2(8448, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_2" parent="Hazards" unique_id=36536894 instance=ExtResource("7_sufxi")]
+position = Vector2(8576, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_3" parent="Hazards" unique_id=83381126 instance=ExtResource("7_sufxi")]
+position = Vector2(8704, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_4" parent="Hazards" unique_id=338538177 instance=ExtResource("7_sufxi")]
+position = Vector2(8832, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_5" parent="Hazards" unique_id=1324895358 instance=ExtResource("7_sufxi")]
+position = Vector2(8960, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_6" parent="Hazards" unique_id=148019545 instance=ExtResource("7_sufxi")]
+position = Vector2(9088, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_7" parent="Hazards" unique_id=330679696 instance=ExtResource("7_sufxi")]
+position = Vector2(9216, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_8" parent="Hazards" unique_id=1546550936 instance=ExtResource("7_sufxi")]
+position = Vector2(9344, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_9" parent="Hazards" unique_id=646611781 instance=ExtResource("7_sufxi")]
+position = Vector2(9472, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_10" parent="Hazards" unique_id=1515575034 instance=ExtResource("7_sufxi")]
+position = Vector2(9600, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_11" parent="Hazards" unique_id=2008329543 instance=ExtResource("7_sufxi")]
+position = Vector2(9728, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_12" parent="Hazards" unique_id=598667308 instance=ExtResource("7_sufxi")]
+position = Vector2(9856, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_13" parent="Hazards" unique_id=897137920 instance=ExtResource("7_sufxi")]
+position = Vector2(9984, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_14" parent="Hazards" unique_id=1175398844 instance=ExtResource("7_sufxi")]
+position = Vector2(10112, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="Gas2C_15" parent="Hazards" unique_id=76127737 instance=ExtResource("7_sufxi")]
+position = Vector2(10240, -1088)
+hazard_label = "GAS"
+visual_color = Color(0.8, 0.8, 0.8, 0.53333336)
+
+[node name="KillZone" parent="Hazards" unique_id=1103354270 instance=ExtResource("8_a3ssv")]
+position = Vector2(8000, 1024)
+scale = Vector2(5, 1)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1356834467]
+
+[node name="BasicEnemy2A" parent="Enemies" unique_id=357707152 instance=ExtResource("9_xxg5r")]
+position = Vector2(1664, -64)
+
+[node name="BasicEnemy2D_Balcony" parent="Enemies" unique_id=1709946992 instance=ExtResource("9_xxg5r")]
+position = Vector2(13056, -1472)
+
+[node name="Taser2A" parent="Enemies" unique_id=132803742 instance=ExtResource("10_gus1c")]
+position = Vector2(3072, -64)
+enemy_name = "SATPAM TASER"
+hazard_tag = "LISTRIK"
+tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
+
+[node name="Taser2B_Left" parent="Enemies" unique_id=1487918462 instance=ExtResource("10_gus1c")]
+position = Vector2(4096, -64)
+enemy_name = "SATPAM TASER"
+hazard_tag = "LISTRIK"
+tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
+
+[node name="Taser2B_Right" parent="Enemies" unique_id=1838130841 instance=ExtResource("10_gus1c")]
+position = Vector2(5632, -64)
+enemy_name = "SATPAM TASER"
+hazard_tag = "LISTRIK"
+tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
+
+[node name="Taser2D" parent="Enemies" unique_id=102651952 instance=ExtResource("10_gus1c")]
+position = Vector2(12160, -1088)
+enemy_name = "SATPAM TASER"
+hazard_tag = "LISTRIK"
+tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
+
+[node name="Gas2C" parent="Enemies" unique_id=1250106727 instance=ExtResource("10_gus1c")]
+position = Vector2(7936, -1088)
+enemy_name = "PETUGAS VENTILASI"
+hazard_tag = "GAS"
+tint_color = Color(0.14901961, 0.2, 0.14901961, 1)
+
+[node name="Gas2D_1" parent="Enemies" unique_id=947355698 instance=ExtResource("10_gus1c")]
+position = Vector2(13312, -1088)
+enemy_name = "PETUGAS VENTILASI"
+hazard_tag = "GAS"
+tint_color = Color(0.14901961, 0.2, 0.14901961, 1)
+
+[node name="Gas2D_2" parent="Enemies" unique_id=631027383 instance=ExtResource("10_gus1c")]
+position = Vector2(14464, -1088)
+enemy_name = "PETUGAS VENTILASI"
+hazard_tag = "GAS"
+tint_color = Color(0.14901961, 0.2, 0.14901961, 1)
+
+[node name="Puzzles" type="Node2D" parent="." unique_id=1583813419]
+
+[node name="Kubikel2A_1" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_yx2te")]
+position = Vector2(1152, -96)
+cover_label = "KUBIKEL"
+
+[node name="Kubikel2A_2" parent="Puzzles" unique_id=1919976065 instance=ExtResource("11_yx2te")]
+position = Vector2(1920, -96)
+cover_label = "KUBIKEL"
+
+[node name="Kubikel2A_3" parent="Puzzles" unique_id=404792157 instance=ExtResource("11_yx2te")]
+position = Vector2(2688, -96)
+cover_label = "KUBIKEL"
+
+[node name="Kubikel2D_1" parent="Puzzles" unique_id=1225784936 instance=ExtResource("11_yx2te")]
+position = Vector2(11776, -1120)
+cover_label = "KUBIKEL"
+
+[node name="Kubikel2D_2" parent="Puzzles" unique_id=1596479257 instance=ExtResource("11_yx2te")]
+position = Vector2(12800, -1120)
+cover_label = "KUBIKEL"
+
+[node name="Kubikel2D_3" parent="Puzzles" unique_id=1836753897 instance=ExtResource("11_yx2te")]
+position = Vector2(13824, -1120)
+cover_label = "KUBIKEL"
+
+[node name="DoorA" parent="Puzzles" unique_id=534518154 instance=ExtResource("12_eipd7")]
+position = Vector2(6336, -320)
+
+[node name="DoorB" parent="Puzzles" unique_id=583555679 instance=ExtResource("12_eipd7")]
+position = Vector2(10816, -1344)
+
+[node name="LeverA" parent="Puzzles" unique_id=530501660 instance=ExtResource("13_ocwao")]
+position = Vector2(6016, -64)
+target_door = NodePath("../DoorA")
+prompt_text = "[E] Buka Pintu Shaft"
+
+[node name="LeverB" parent="Puzzles" unique_id=928929793 instance=ExtResource("13_ocwao")]
+position = Vector2(10496, -1088)
+target_door = NodePath("../DoorB")
+prompt_text = "[E] Buka Ruang Eksekutif"
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=1430494219]
+
+[node name="Checkpoint1" parent="Checkpoints" unique_id=1356072310 instance=ExtResource("14_ekbq0")]
+position = Vector2(3712, -128)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=15285617 instance=ExtResource("14_ekbq0")]
+position = Vector2(7424, -1152)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=197655343 instance=ExtResource("14_ekbq0")]
+position = Vector2(11136, -1152)
+
+[node name="Narrative" type="Node2D" parent="." unique_id=1757787218]
+
+[node name="SignLevel2" parent="Narrative" unique_id=2069248579 instance=ExtResource("15_jghs0")]
+position = Vector2(448, -320)
+sign_text = "LEVEL 2: GEDUNG PERKANTORAN
+Pilih strategi & adaptasi di ruang kantor"
+
+[node name="SignListrik" parent="Narrative" unique_id=920056661 instance=ExtResource("15_jghs0")]
+position = Vector2(4800, -560)
+sign_text = "PANEL LISTRIK (8U)
+Jalur atas (Skill) vs Bawah (Adaptasi Listrik)"
+
+[node name="SignShaft" parent="Narrative" unique_id=1147379225 instance=ExtResource("15_jghs0")]
+position = Vector2(6656, -400)
+sign_text = "SHAFT LIFT NAIK ->"
+
+[node name="SignGas" parent="Narrative" unique_id=1499605088 instance=ExtResource("15_jghs0")]
+position = Vector2(9280, -1600)
+sign_text = "KORIDOR GAS (16U)
+Mati 2x oleh Gas -> ADAPTED: GAS!"
+
+[node name="SignLift" parent="Narrative" unique_id=380183458 instance=ExtResource("15_jghs0")]
+position = Vector2(15616, -1480)
+sign_text = "LIFT MENUJU PENTHOUSE ->"
+
+[node name="DialogueLevel2" parent="Narrative" unique_id=1238901981 instance=ExtResource("16_vw1xl")]
+position = Vector2(512, -128)
+dialogue_lines = PackedStringArray("Gedung kantor ini dijaga Satpam Taser dan Petugas Ventilasi.", "Listrik dan Gas di sini masih versi prototype (aman dilewati dulu).", "Naik lewat shaft lift ke Lantai 2 menuju Ruang Eksekutif.")
+
+[node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("17_hsefi")]
+position = Vector2(16000, -1408)
+_next_level = ExtResource("18_wu5pg")
+
+[node name="TempDialogueHud" parent="." unique_id=1412372501 instance=ExtResource("19_itoqd")]

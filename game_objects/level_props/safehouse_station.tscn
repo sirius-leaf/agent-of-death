@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bxkml0v8oequm"]
+
+[ext_resource type="Script" uid="uid://dw0flqluiwvpm" path="res://scripts/level/safehouse_station.gd" id="1_n6ep3"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_8edf3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3nfff"]
+size = Vector2(320, 220)
+
+[node name="SafehouseStation" type="Area2D" unique_id=356643080]
+script = ExtResource("1_n6ep3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=928146213]
+shape = SubResource("RectangleShape2D_3nfff")
+
+[node name="Table" type="ColorRect" parent="." unique_id=1728336675]
+offset_left = -128.0
+offset_top = -32.0
+offset_right = 128.0
+offset_bottom = 64.0
+color = Color(0, 0, 0, 1)
+
+[node name="Trim" type="ColorRect" parent="." unique_id=1438630582]
+offset_left = -128.0
+offset_top = -32.0
+offset_right = 128.0
+offset_bottom = -20.0
+
+[node name="PromptLabel" type="Label" parent="." unique_id=201868154]
+visible = false
+offset_left = -260.0
+offset_top = -140.0
+offset_right = 260.0
+offset_bottom = -80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_8edf3")
+theme_override_font_sizes/font_size = 36
+text = "[E] Meja Kombinasi Death Trait"
+horizontal_alignment = 1
