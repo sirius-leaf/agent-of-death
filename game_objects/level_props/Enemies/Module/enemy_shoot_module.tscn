@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dwleg4m1s5qeu"]
+
+[ext_resource type="Script" uid="uid://c6qm6m4d17skr" path="res://scripts/enemy/enemy_shoot_module.gd" id="1_utb6g"]
+[ext_resource type="PackedScene" uid="uid://clwdmpmemv37h" path="res://game_objects/hazards/enemy_arrow.tscn" id="2_4adr0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
+radius = 1163.0
+
+[node name="EnemyShootModule" type="Node2D" unique_id=1020801737]
+script = ExtResource("1_utb6g")
+_projectile_scene = ExtResource("2_4adr0")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=416028989]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1568145721]
+shape = SubResource("CircleShape2D_t6glp")

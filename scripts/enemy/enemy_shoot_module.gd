@@ -36,7 +36,7 @@ func _on_body_exited(body: Node2D) -> void:
 		_player = null
 
 func _shoot_projectile() -> void:
-	var bullet: EnemyProjectile = _projectile_scene.instantiate()
+	var bullet: Area2D = _projectile_scene.instantiate()
 	bullet.global_position = global_position
 	bullet.move_direction = (_player.global_position - global_position).normalized()
 

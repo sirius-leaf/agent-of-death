@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://bui84gx1d40u3" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-2.wav" id="3_qpg21"]
 [ext_resource type="AudioStream" uid="uid://cbh1h1fi3raxa" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-3.wav" id="4_3hdru"]
 [ext_resource type="AudioStream" uid="uid://bkmad6xmww401" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-4.wav" id="5_lvguu"]
+[ext_resource type="PackedScene" uid="uid://dwleg4m1s5qeu" path="res://game_objects/level_props/Enemies/Module/enemy_shoot_module.tscn" id="6_lkb3v"]
+[ext_resource type="PackedScene" uid="uid://nke10eqhj45c" path="res://game_objects/hazards/molotov_projectile.tscn" id="7_l5q7a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
 size = Vector2(128, 128)
@@ -44,3 +46,7 @@ horizontal_alignment = 1
 [node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=214112092]
 stream = SubResource("AudioStreamRandomizer_ccvka")
 volume_db = -14.971
+
+[node name="EnemyShootModule" parent="." unique_id=1020801737 instance=ExtResource("6_lkb3v")]
+_projectile_scene = ExtResource("7_l5q7a")
+_shoot_interval = 2.0

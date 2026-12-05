@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clwdmpmemv37h"]
 
 [ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_syyot"]
-[ext_resource type="Script" uid="uid://d0fkejpk46iuw" path="res://scripts/enemy/enemy_projectile.gd" id="1_yy4oh"]
+[ext_resource type="Script" uid="uid://d0fkejpk46iuw" path="res://scripts/hazard/enemy_projectile.gd" id="1_yy4oh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uocra"]
 size = Vector2(56, 6)
