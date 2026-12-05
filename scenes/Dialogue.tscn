@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dw5ls17o4edcd"]
+
+[ext_resource type="Script" uid="uid://de5ihyk0iyihp" path="res://scripts/ui/Dialogue/DialogueBox.gd" id="1_myoxq"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_y6djt"]
+[ext_resource type="AudioStream" uid="uid://cgnvbokkrep7" path="res://Assets/Sprites/UI/Dialogue.wav" id="3_y6djt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpksx"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_detail = 5
+anti_aliasing_size = 0.01
+
+[node name="DialogueBox" type="Control" unique_id=1039398375]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_myoxq")
+
+[node name="Panel" type="Panel" parent="." unique_id=1373160288]
+layout_mode = 0
+offset_right = 595.0
+offset_bottom = 72.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bpksx")
+
+[node name="Name" type="RichTextLabel" parent="." unique_id=76422108]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -49.0
+offset_right = 748.0
+offset_bottom = -1.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/normal_font = ExtResource("2_y6djt")
+theme_override_font_sizes/normal_font_size = 32
+text = "Jim The Ripper"
+
+[node name="Dialogue" type="RichTextLabel" parent="." unique_id=876905090]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 586.0
+offset_bottom = 62.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 3
+theme_override_constants/paragraph_separation = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("2_y6djt")
+theme_override_font_sizes/normal_font_size = 16
+text = "Lorem Ipsum Dolor
+Sit Amet"
+
+[node name="TypeTimer" type="Timer" parent="." unique_id=807559651]
+wait_time = 0.001
+
+[node name="AudioSFX" type="AudioStreamPlayer" parent="." unique_id=1439538583]
+stream = ExtResource("3_y6djt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=887800281]
+position = Vector2(328, 0)
