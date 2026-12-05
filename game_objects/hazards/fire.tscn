@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dh327ide1y8m0"]
+
+[ext_resource type="Texture2D" uid="uid://db08x7qbteit0" path="res://sprites/fire.jpg" id="1_c6ooq"]
+[ext_resource type="Script" uid="uid://b46bepessisg2" path="res://scripts/hazard/ground_hazard.gd" id="1_uuxli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6glp"]
+size = Vector2(128, 128)
+
+[node name="Fire" type="Area2D" unique_id=881889027]
+script = ExtResource("1_uuxli")
+_hazard_type = 1
+
+[node name="Fire" type="Sprite2D" parent="." unique_id=387385558]
+texture = ExtResource("1_c6ooq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2092298450]
+shape = SubResource("RectangleShape2D_t6glp")

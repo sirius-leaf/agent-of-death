@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpx7e0rg3th54"]
 
 [ext_resource type="Script" uid="uid://b8i7nfsuibhht" path="res://scripts/ui/level_ui_control.gd" id="1_qxl7k"]
-[ext_resource type="PackedScene" uid="uid://cx7tpbll6d8xk" path="res://scenes/main_menu.tscn" id="2_vpvne"]
+[ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="2_vpvne"]
 
 [node name="LevelUi" type="CanvasLayer" unique_id=636060205]
 process_mode = 3

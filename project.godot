@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Agent Of Death"
-run/main_scene="uid://cx7tpbll6d8xk"
+run/main_scene="uid://s3wxdx33sphy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

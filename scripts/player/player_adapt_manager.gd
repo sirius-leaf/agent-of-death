@@ -4,6 +4,7 @@ extends Node
 
 enum HazardTypes {
 	ARROW,
+	FIRE,
 }
 
 const MIN_HAZARD_HIT: int = 2

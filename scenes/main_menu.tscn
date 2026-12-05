@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cx7tpbll6d8xk"]
+[gd_scene format=3 uid="uid://s3wxdx33sphy"]
 
 [ext_resource type="Script" uid="uid://cwutk5ncdlw7r" path="res://scripts/main_menu_control.gd" id="1_ekxnf"]
-[ext_resource type="PackedScene" uid="uid://usnv6aaeohen" path="res://scenes/game.tscn" id="2_bqqt6"]
+[ext_resource type="PackedScene" uid="uid://bv0t1qnn5etqa" path="res://scenes/game.tscn" id="2_bqqt6"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=940280090]
 
