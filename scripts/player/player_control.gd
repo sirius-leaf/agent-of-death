@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 
 const SPEED = 900.0
+const SPEED_ON_DEBUFF_MULTIPILER = 0.5
 const JUMP_VELOCITY = -1800.0
 
 @export var health: int = 3
@@ -14,6 +15,8 @@ const JUMP_VELOCITY = -1800.0
 @onready var _sprite_2d: Sprite2D = $Sprite2D
 @onready var _player_shoot_module: PlayerShootModule = $PlayerShootModule
 @onready var _audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
+var is_in_smoke := false
 
 var _is_dead := false
 var _restart_delay := 1.0
@@ -56,7 +59,9 @@ func _move_control(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("game_left", "game_right")
 	if direction:
-		velocity.x = direction * (_dash_speed if _dash_timer > _dash_interval else SPEED)
+		velocity.x = direction * (_dash_speed if _dash_timer > _dash_interval else SPEED) \
+				* (SPEED_ON_DEBUFF_MULTIPILER if is_in_smoke and \
+				PlayerAdaptManager.is_adapt_to_hazard(PlayerAdapt.HazardTypes.GAS) else 1.0)
 		
 		if _step_timer > 0:
 			_step_timer -= delta

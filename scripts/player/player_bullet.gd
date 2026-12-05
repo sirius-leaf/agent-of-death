@@ -25,5 +25,5 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(area: Area2D) -> void:
 	if area.is_in_group("enemy"):
-		area.take_damage()
+		area.take_damage(2 if PlayerAdaptManager.is_adapt_to_hazard(PlayerAdapt.HazardTypes.ARROW) else 1)
 		queue_free()

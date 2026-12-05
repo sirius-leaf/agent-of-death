@@ -5,6 +5,10 @@ extends Node
 enum HazardTypes {
 	ARROW,
 	FIRE,
+	ELECTRIC,
+	GAS,
+	EXPLOSION,
+	PIERCE,
 }
 
 const MIN_HAZARD_HIT: int = 2

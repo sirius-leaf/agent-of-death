@@ -1,7 +1,7 @@
 extends Area2D
 
 
-@export var health: int = 6
+@export var health: int = 12
 
 @onready var _hit_sfx: AudioStreamPlayer2D = $HitSfx
 
