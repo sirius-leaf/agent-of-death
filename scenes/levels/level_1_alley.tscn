@@ -20,6 +20,13 @@
 [ext_resource type="PackedScene" uid="uid://dtssq0m3rcki5" path="res://scenes/levels/level_2_office.tscn" id="18_lhps5"]
 [ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/Dialogue/temp_dialogue_hud.tscn" id="19_xurej"]
 [ext_resource type="PackedScene" uid="uid://cwgi6n2581jfg" path="res://game_objects/level_props/Environments/Trashbag-Rigidbody.tscn" id="20_6f43n"]
+[ext_resource type="PackedScene" uid="uid://euwdufdc006u" path="res://game_objects/level_props/Environments/prop_trashbin_deco.tscn" id="21_4bxfy"]
+[ext_resource type="PackedScene" uid="uid://c73gj5qwllm6h" path="res://game_objects/level_props/Environments/prop_trashbag2.tscn" id="22_aa05g"]
+[ext_resource type="PackedScene" uid="uid://plwblblc28rh" path="res://game_objects/level_props/Environments/prop_beacon_up.tscn" id="23_0qj6g"]
+[ext_resource type="PackedScene" uid="uid://bq1tg5u4u8fw0" path="res://game_objects/level_props/Environments/prop_beacon_right.tscn" id="24_jvp1l"]
+[ext_resource type="PackedScene" uid="uid://barwrkppewi7c" path="res://game_objects/level_props/Environments/prop_traffic_cone.tscn" id="25_8gb8o"]
+[ext_resource type="PackedScene" uid="uid://bi2cagd127plr" path="res://game_objects/level_props/Environments/prop_hydrant.tscn" id="26_okiru"]
+[ext_resource type="PackedScene" uid="uid://dx4vwsm2ctup0" path="res://game_objects/level_props/Environments/prop_signpost.tscn" id="27_g6yi2"]
 
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
@@ -287,3 +294,60 @@ _next_level = ExtResource("18_lhps5")
 
 [node name="Trashbin" parent="." unique_id=120981774 instance=ExtResource("20_6f43n")]
 position = Vector2(561, -463)
+
+[node name="Decorations" type="Node2D" parent="." unique_id=1281353857]
+z_index = -1
+
+[node name="Trashbin1A" parent="Decorations" unique_id=1299105338 instance=ExtResource("21_4bxfy")]
+position = Vector2(120, 0)
+
+[node name="Trashbin1B" parent="Decorations" unique_id=1148780444 instance=ExtResource("21_4bxfy")]
+position = Vector2(3900, 0)
+
+[node name="Trashbin1D" parent="Decorations" unique_id=1916171760 instance=ExtResource("21_4bxfy")]
+position = Vector2(11120, 0)
+
+[node name="TrashbagDeco1A" parent="Decorations" unique_id=489714560 instance=ExtResource("22_aa05g")]
+position = Vector2(200, 0)
+
+[node name="Trashbag1B" parent="Decorations" unique_id=314022349 instance=ExtResource("22_aa05g")]
+position = Vector2(4010, 0)
+
+[node name="Trashbag1D" parent="Decorations" unique_id=1517353776 instance=ExtResource("22_aa05g")]
+position = Vector2(11220, 0)
+
+[node name="TrashbagPhys1A" parent="Decorations" unique_id=792721328 instance=ExtResource("20_6f43n")]
+position = Vector2(620, -85)
+
+[node name="BeaconUp1A" parent="Decorations" unique_id=256625159 instance=ExtResource("23_0qj6g")]
+position = Vector2(930, 0)
+
+[node name="BeaconUp1D" parent="Decorations" unique_id=630301411 instance=ExtResource("23_0qj6g")]
+position = Vector2(10180, 0)
+
+[node name="BeaconRight1A" parent="Decorations" unique_id=842815793 instance=ExtResource("24_jvp1l")]
+position = Vector2(1550, -256)
+
+[node name="BeaconRight1C" parent="Decorations" unique_id=1120426157 instance=ExtResource("24_jvp1l")]
+position = Vector2(9660, 0)
+
+[node name="BeaconRightExit" parent="Decorations" unique_id=641710069 instance=ExtResource("24_jvp1l")]
+position = Vector2(12550, 0)
+
+[node name="Cone1A_1" parent="Decorations" unique_id=736254995 instance=ExtResource("25_8gb8o")]
+position = Vector2(1850, 0)
+
+[node name="Cone1A_2" parent="Decorations" unique_id=2031937959 instance=ExtResource("25_8gb8o")]
+position = Vector2(2600, 0)
+
+[node name="Cone1B" parent="Decorations" unique_id=1459933099 instance=ExtResource("25_8gb8o")]
+position = Vector2(4800, 0)
+
+[node name="Hydrant1A" parent="Decorations" unique_id=1848615757 instance=ExtResource("26_okiru")]
+position = Vector2(3160, 0)
+
+[node name="Hydrant1C" parent="Decorations" unique_id=1109489319 instance=ExtResource("26_okiru")]
+position = Vector2(6900, 0)
+
+[node name="SignDanger1C" parent="Decorations" unique_id=1543510634 instance=ExtResource("27_g6yi2")]
+position = Vector2(6780, 0)

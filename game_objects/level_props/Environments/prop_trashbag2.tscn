@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c73gj5qwllm6h"]
+
+[ext_resource type="Texture2D" uid="uid://bspem14k6fxrt" path="res://Assets/Sprites/Environment/Trashbag2.png" id="1_fn167"]
+
+[node name="PropTrashbag2" type="Node2D" unique_id=489714560]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1906043226]
+position = Vector2(0, -72)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("1_fn167")

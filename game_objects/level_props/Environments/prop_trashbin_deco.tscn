@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://euwdufdc006u"]
+
+[ext_resource type="Texture2D" uid="uid://dvcwc5qck52u6" path="res://Assets/Sprites/Environment/Trashbin.png" id="1_cb1ci"]
+
+[node name="PropTrashbinDeco" type="Node2D" unique_id=1299105338]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=877030609]
+position = Vector2(0, -92)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("1_cb1ci")

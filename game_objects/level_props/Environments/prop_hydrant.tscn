@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bi2cagd127plr"]
+
+[ext_resource type="Texture2D" uid="uid://be00yulb3tl6d" path="res://Assets/Sprites/Environment/Hydrant.png" id="1_hf453"]
+
+[node name="PropHydrant" type="Node2D" unique_id=1848615757]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=551091808]
+position = Vector2(0, -68)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("1_hf453")

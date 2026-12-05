@@ -2,12 +2,14 @@ extends Node2D
 
 
 const CheckpointScript = preload("res://scripts/level/checkpoint.gd")
+const HazardScript = preload("res://scripts/level/placeholder_hazard.gd")
 
 @export var background_color: Color = Color(0.92, 0.92, 0.92, 1.0)
 @export var level_title: String = ""
 
 
 func _ready() -> void:
+	HazardScript.reset_smoke_tracking()
 	_setup_background()
 	_restore_checkpoint()
 

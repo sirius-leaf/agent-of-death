@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dx4vwsm2ctup0"]
+
+[ext_resource type="Texture2D" uid="uid://bvx8k8a7tmwst" path="res://Assets/Sprites/Environment/SignPost.png" id="1_u0qcg"]
+
+[node name="PropSignPost" type="Node2D" unique_id=1543510634]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571264952]
+position = Vector2(0, -110)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("1_u0qcg")

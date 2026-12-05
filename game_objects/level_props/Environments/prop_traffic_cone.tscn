@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://barwrkppewi7c"]
+
+[ext_resource type="Texture2D" uid="uid://c0afemmnef7tl" path="res://Assets/Sprites/Environment/TrafficCone.png" id="1_w4qxk"]
+
+[node name="PropTrafficCone" type="Node2D" unique_id=736254995]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=565921042]
+position = Vector2(0, -60)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_w4qxk")

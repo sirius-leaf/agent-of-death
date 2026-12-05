@@ -19,6 +19,12 @@
 [ext_resource type="PackedScene" uid="uid://b3b7dds5trp8q" path="res://game_objects/level_props/Dialogue/dialogue_trigger.tscn" id="17_cxbdi"]
 [ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/level_props/Area/win_area.tscn" id="18_s1ysk"]
 [ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/Dialogue/temp_dialogue_hud.tscn" id="19_ln5ex"]
+[ext_resource type="PackedScene" uid="uid://barwrkppewi7c" path="res://game_objects/level_props/Environments/prop_traffic_cone.tscn" id="20_jaskc"]
+[ext_resource type="PackedScene" uid="uid://bq1tg5u4u8fw0" path="res://game_objects/level_props/Environments/prop_beacon_right.tscn" id="21_6ywxd"]
+[ext_resource type="PackedScene" uid="uid://plwblblc28rh" path="res://game_objects/level_props/Environments/prop_beacon_up.tscn" id="22_wml68"]
+[ext_resource type="PackedScene" uid="uid://euwdufdc006u" path="res://game_objects/level_props/Environments/prop_trashbin_deco.tscn" id="23_avah2"]
+[ext_resource type="PackedScene" uid="uid://bi2cagd127plr" path="res://game_objects/level_props/Environments/prop_hydrant.tscn" id="24_nhp73"]
+[ext_resource type="PackedScene" uid="uid://dx4vwsm2ctup0" path="res://game_objects/level_props/Environments/prop_signpost.tscn" id="25_junxr"]
 
 [node name="Level3Penthouse" type="Node2D" unique_id=849131955]
 script = ExtResource("1_grrev")
@@ -256,3 +262,42 @@ position = Vector2(14048, -960)
 _next_level = ExtResource("5_kh68d")
 
 [node name="TempDialogueHud" parent="." unique_id=1412372501 instance=ExtResource("19_ln5ex")]
+
+[node name="Decorations" type="Node2D" parent="." unique_id=1828143416]
+z_index = -1
+
+[node name="ConeSafe1" parent="Decorations" unique_id=736254995 instance=ExtResource("20_jaskc")]
+position = Vector2(1360, 0)
+
+[node name="ConeSafe2" parent="Decorations" unique_id=1352797558 instance=ExtResource("20_jaskc")]
+position = Vector2(1960, 0)
+
+[node name="ConeArenaL" parent="Decorations" unique_id=1168583972 instance=ExtResource("20_jaskc")]
+position = Vector2(11100, -640)
+
+[node name="ConeArenaR" parent="Decorations" unique_id=483926220 instance=ExtResource("20_jaskc")]
+position = Vector2(13620, -640)
+
+[node name="BeaconRightSafe" parent="Decorations" unique_id=842815793 instance=ExtResource("21_6ywxd")]
+position = Vector2(2060, 0)
+
+[node name="BeaconWin" parent="Decorations" unique_id=359805577 instance=ExtResource("21_6ywxd")]
+position = Vector2(13690, -640)
+
+[node name="BeaconUp3B" parent="Decorations" unique_id=256625159 instance=ExtResource("22_wml68")]
+position = Vector2(6200, 0)
+
+[node name="BeaconUpRoof" parent="Decorations" unique_id=1863660995 instance=ExtResource("22_wml68")]
+position = Vector2(9450, 0)
+
+[node name="Trashbin3B" parent="Decorations" unique_id=1299105338 instance=ExtResource("23_avah2")]
+position = Vector2(3100, 0)
+
+[node name="Hydrant3B" parent="Decorations" unique_id=1848615757 instance=ExtResource("24_nhp73")]
+position = Vector2(8600, 0)
+
+[node name="HydrantBoss" parent="Decorations" unique_id=418925297 instance=ExtResource("24_nhp73")]
+position = Vector2(10580, -640)
+
+[node name="SignBoss" parent="Decorations" unique_id=1543510634 instance=ExtResource("25_junxr")]
+position = Vector2(10480, -640)
