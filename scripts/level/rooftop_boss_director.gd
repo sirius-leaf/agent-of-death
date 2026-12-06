@@ -332,6 +332,13 @@ func _draw() -> void:
 	draw_colored_polygon(coat_pts, coat_col)
 	draw_polyline(coat_pts, trim_col, 4.0, true)
 
+	# Hand-drawn diagonal coat hatching lines matching SH25's agent silhouette
+	var hatch_col: Color = Color(0.1, 0.1, 0.1, 0.35) if flash else Color(1.0, 1.0, 1.0, 0.24)
+	for hy in range(-28, 86, 16):
+		var fy: float = float(hy) + hover_bob * 0.4
+		var hw: float = lerpf(36.0, 48.0, clampf((fy + 30.0) / 116.0, 0.0, 1.0))
+		draw_line(Vector2(-hw + 8.0, fy + 10.0), Vector2(hw - 8.0, fy - 6.0), hatch_col, 2.5)
+
 	draw_rect(Rect2(-14.0, -48.0 + hover_bob, 28.0, 20.0), trim_col, true)
 	var tie_pts: PackedVector2Array = PackedVector2Array([
 		Vector2(0.0, -32.0 + hover_bob),
@@ -342,17 +349,32 @@ func _draw() -> void:
 	draw_colored_polygon(tie_pts, trim_col)
 
 	var head_center: Vector2 = Vector2(0.0, -72.0 + hover_bob)
-	draw_circle(head_center, 26.0, coat_col)
-	draw_arc(head_center, 26.0, 0.0, TAU, 24, trim_col, 4.0, true)
-	draw_circle(head_center + Vector2(-9.0, -2.0), 4.5, trim_col)
-	draw_circle(head_center + Vector2(9.0, -2.0), 4.5, trim_col)
+	var face_col: Color = coat_col if flash else Color(0.96, 0.96, 0.96, 1.0)
+	var face_outline: Color = trim_col if flash else Color(0.06, 0.06, 0.06, 1.0)
+	draw_circle(head_center, 26.0, face_col)
+	draw_arc(head_center, 26.0, 0.0, TAU, 24, face_outline, 4.0, true)
+
+	# Agent sunglasses + bridge + white lens glint matching EnemyAll_Standing
+	var glass_col: Color = trim_col if flash else Color(0.06, 0.06, 0.06, 1.0)
+	var glint_col: Color = coat_col if flash else Color.WHITE
+	draw_rect(Rect2(head_center.x - 20.0, head_center.y - 7.0, 16.0, 11.0), glass_col, true)
+	draw_rect(Rect2(head_center.x + 4.0, head_center.y - 7.0, 16.0, 11.0), glass_col, true)
+	draw_line(head_center + Vector2(-5.0, -3.0), head_center + Vector2(5.0, -3.0), glass_col, 3.0)
+	draw_line(head_center + Vector2(-24.0, -4.0), head_center + Vector2(24.0, -4.0), glass_col, 2.5)
+	draw_line(head_center + Vector2(8.0, -4.0), head_center + Vector2(14.0, -1.0), glint_col, 2.0)
 
 	var halo_y: float = -108.0 + hover_bob
-	draw_line(Vector2(-32.0, halo_y), Vector2(32.0, halo_y), trim_col, 4.0)
-	draw_line(Vector2(-26.0, halo_y), Vector2(-18.0, halo_y - 16.0), trim_col, 4.0)
-	draw_line(Vector2(-18.0, halo_y - 16.0), Vector2(0.0, halo_y - 4.0), trim_col, 4.0)
-	draw_line(Vector2(0.0, halo_y - 4.0), Vector2(18.0, halo_y - 16.0), trim_col, 4.0)
-	draw_line(Vector2(18.0, halo_y - 16.0), Vector2(26.0, halo_y), trim_col, 4.0)
+	var crown_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-32.0, halo_y),
+		Vector2(-26.0, halo_y),
+		Vector2(-18.0, halo_y - 16.0),
+		Vector2(0.0, halo_y - 4.0),
+		Vector2(18.0, halo_y - 16.0),
+		Vector2(26.0, halo_y),
+		Vector2(32.0, halo_y),
+	])
+	draw_polyline(crown_pts, Color(0.06, 0.06, 0.06, 0.95), 7.5, true)
+	draw_polyline(crown_pts, trim_col, 3.5, true)
 
 	var phase: int = _get_phase()
 	if phase >= 2:

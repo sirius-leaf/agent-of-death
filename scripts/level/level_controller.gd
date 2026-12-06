@@ -4,9 +4,11 @@ extends Node2D
 const CheckpointScript = preload("res://scripts/level/checkpoint.gd")
 const HazardScript = preload("res://scripts/level/placeholder_hazard.gd")
 const SafehouseScript = preload("res://scripts/level/safehouse_station.gd")
+const EnemyVisualSkinScript = preload("res://scripts/level/enemy_visual_skin.gd")
 
 const PLAYER_BULLET_SCENE: PackedScene = preload("res://game_objects/player/player_bullet.tscn")
 const EXPLOSION_TEX: Texture2D = preload("res://Assets/Sprites/Effects/Explosion.png")
+const AMMO_TEX: Texture2D = preload("res://Assets/Sprites/UI/BulletAmmo.png")
 const FONT_MAIN: FontFile = preload("res://Assets/Fonts/FreckleFace-Regular.ttf")
 const UNLOCK_SFX: AudioStream = preload("res://Assets/Sounds/UI/AbilityUnlocked.wav")
 const BOOM_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/Molotov.wav")
@@ -31,8 +33,14 @@ static var _announced_traits: Dictionary = {}
 @export var level_title: String = ""
 @export var dress_platforms: bool = true
 @export var show_adaptation_hud: bool = true
+@export var auto_skin_placeholder_enemies: bool = true
+@export var show_ammo_hud: bool = true
 
 var _hud_layer: CanvasLayer = null
+var _ammo_row: HBoxContainer = null
+var _ammo_icons: Array[TextureRect] = []
+var _reload_label: Label = null
+var _shoot_module_ref: Node = null
 var _trait_strip: HBoxContainer = null
 var _toast_panel: PanelContainer = null
 var _toast_icon: TextureRect = null
@@ -65,18 +73,44 @@ func _ready() -> void:
 	_register_environment_cover()
 	if dress_platforms:
 		_build_platform_trim()
+	if auto_skin_placeholder_enemies:
+		_skin_placeholder_enemies()
 	_setup_background()
 	_restore_checkpoint()
-	if show_adaptation_hud:
+	if show_adaptation_hud or show_ammo_hud:
 		_setup_adaptation_hud()
-		_poll_adaptations(false)
-		_show_level_intro_if_needed()
+		if show_adaptation_hud:
+			_poll_adaptations(false)
+			_show_level_intro_if_needed()
+		if show_ammo_hud:
+			_poll_ammo_hud()
 	child_entered_tree.connect(_on_level_child_entered)
 
 
 func _process(_delta: float) -> void:
 	if show_adaptation_hud and _hud_layer != null:
 		_poll_adaptations(true)
+	if show_ammo_hud and _hud_layer != null:
+		_poll_ammo_hud()
+
+
+func _skin_placeholder_enemies() -> void:
+	var enemies_node: Node = get_node_or_null("Enemies")
+	if enemies_node == null:
+		return
+	for enemy in enemies_node.get_children():
+		if not (enemy is Node2D):
+			continue
+		if enemy.has_method("activate_boss") or enemy.scene_file_path.ends_with("boss_the_director.tscn"):
+			continue
+		if enemy.find_child("*AnimatedSprite*", true, false) != null:
+			continue
+		var sprite_node: Sprite2D = enemy.get_node_or_null("Sprite2D") as Sprite2D
+		if sprite_node != null and sprite_node.texture != null and not sprite_node.texture.resource_path.ends_with("icon.svg"):
+			continue
+		var skin := EnemyVisualSkinScript.new()
+		skin.name = "EnemyVisualSkin"
+		enemy.add_child(skin)
 
 
 func _register_environment_cover() -> void:
@@ -176,10 +210,18 @@ func _setup_adaptation_hud() -> void:
 	_hud_sfx.volume_db = -8.0
 	_hud_layer.add_child(_hud_sfx)
 
+	_ammo_row = HBoxContainer.new()
+	_ammo_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ammo_row.position = Vector2(18.0, 74.0)
+	_ammo_row.add_theme_constant_override("separation", 4)
+	_ammo_row.visible = show_ammo_hud
+	_hud_layer.add_child(_ammo_row)
+
 	_trait_strip = HBoxContainer.new()
 	_trait_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_trait_strip.position = Vector2(18.0, 76.0)
+	_trait_strip.position = Vector2(18.0, 110.0)
 	_trait_strip.add_theme_constant_override("separation", 6)
+	_trait_strip.visible = show_adaptation_hud
 	_hud_layer.add_child(_trait_strip)
 
 	_title_label = Label.new()
@@ -341,6 +383,55 @@ func _rebuild_trait_strip(pm: Node) -> void:
 		mix_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		mix_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_trait_strip.add_child(mix_rect)
+
+
+func _poll_ammo_hud() -> void:
+	if _ammo_row == null:
+		return
+	if _shoot_module_ref == null or not is_instance_valid(_shoot_module_ref):
+		var player: Node = get_node_or_null("Player")
+		if player == null:
+			player = get_tree().get_first_node_in_group("player")
+		if player != null:
+			_shoot_module_ref = player.get_node_or_null("PlayerShootModule")
+	if _shoot_module_ref == null:
+		return
+
+	var pm: Node = get_node_or_null("/root/PlayerAdaptManager")
+	var fire_debuffed: bool = pm != null and pm.has_method("is_adapt_to_hazard") and bool(pm.is_adapt_to_hazard(PlayerAdapt.HazardTypes.FIRE))
+	var max_cap: int = int(_shoot_module_ref.get("_max_ammo_on_debuff")) if fire_debuffed else int(_shoot_module_ref.get("_max_ammo"))
+	max_cap = maxi(max_cap, 1)
+	var cur_ammo: int = clampi(int(_shoot_module_ref.get("_current_ammo")), 0, max_cap)
+	var reload_t: float = float(_shoot_module_ref.get("_reload_timer"))
+
+	if _ammo_icons.size() != max_cap or _reload_label == null:
+		_ammo_icons.clear()
+		for child in _ammo_row.get_children():
+			child.queue_free()
+		for _i in range(max_cap):
+			var icon_rect := TextureRect.new()
+			icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			icon_rect.texture = AMMO_TEX
+			icon_rect.custom_minimum_size = Vector2(28.0, 28.0)
+			icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			_ammo_row.add_child(icon_rect)
+			_ammo_icons.append(icon_rect)
+		_reload_label = Label.new()
+		_reload_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_reload_label.text = "RELOAD..."
+		_reload_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_reload_label.add_theme_font_override("font", FONT_MAIN)
+		_reload_label.add_theme_font_size_override("font_size", 20)
+		_reload_label.add_theme_color_override("font_color", Color.BLACK)
+		_reload_label.add_theme_color_override("font_outline_color", Color.WHITE)
+		_reload_label.add_theme_constant_override("outline_size", 6)
+		_reload_label.visible = false
+		_ammo_row.add_child(_reload_label)
+
+	for i in range(_ammo_icons.size()):
+		_ammo_icons[i].modulate = Color.WHITE if i < cur_ammo else Color(1.0, 1.0, 1.0, 0.25)
+	_reload_label.visible = reload_t > 0.0
 
 
 
