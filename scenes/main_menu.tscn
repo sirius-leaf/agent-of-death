@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b64lluy37od5w" path="res://Assets/Sprites/Environment/Background_Alley.png" id="3_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://dw8fs7keu4wks" path="res://Assets/Sprites/UI/ButtonPlaceholder.png" id="4_wu84c"]
 [ext_resource type="Texture2D" uid="uid://cq4chtul61t73" path="res://Assets/Sprites/UI/BoxPlaceHolder.png" id="6_oa1go"]
+[ext_resource type="AudioStream" uid="uid://bbtpfkshox8fh" path="res://Assets/Sounds/Music/Confused and Angry Robots.mp3" id="6_rtw2f"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ln24"]
 texture = ExtResource("4_wu84c")
@@ -152,3 +153,7 @@ grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("6_oa1go")
 expand_mode = 1
+
+[node name="BgmPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1058176775]
+stream = ExtResource("6_rtw2f")
+autoplay = true

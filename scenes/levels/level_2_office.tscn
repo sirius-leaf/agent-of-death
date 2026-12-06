@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bh7d22qjetcs" path="res://Assets/Sprites/Environment/Background_Store.png" id="2_eipd7"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_wu5pg"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_gus1c"]
-[ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_itoqd"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_qpq2s"]
 [ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_6tw0y"]
+[ext_resource type="AudioStream" uid="uid://bbtpfkshox8fh" path="res://Assets/Sounds/Music/Confused and Angry Robots.mp3" id="5_kbrkp"]
 [ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/level_props/Levels/basic_platform.tscn" id="6_24a2k"]
 [ext_resource type="PackedScene" uid="uid://vmregjjlg70" path="res://game_objects/level_props/Enemies/placeholder_hazard.tscn" id="7_sufxi"]
 [ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/Levels/kill_zone.tscn" id="8_a3ssv"]
@@ -53,7 +53,7 @@ zoom = Vector2(0.5, 0.5)
 script = ExtResource("3_gus1c")
 
 [node name="BgmPlayer" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=2097187878]
-stream = ExtResource("3_itoqd")
+stream = ExtResource("5_kbrkp")
 autoplay = true
 
 [node name="LevelUi2" parent="." unique_id=1513331196 instance=ExtResource("4_qpq2s")]
