@@ -338,8 +338,15 @@ func _setup_adaptation_hud() -> void:
 
 	_trait_strip = HBoxContainer.new()
 	_trait_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_trait_strip.position = Vector2(18.0, 110.0)
-	_trait_strip.add_theme_constant_override("separation", 6)
+	# Kanan atas: diikat ke tepi kanan agar tidak menumpuk dengan ammo (kiri atas)
+	_trait_strip.anchor_left = 1.0
+	_trait_strip.anchor_right = 1.0
+	_trait_strip.offset_left = -540.0
+	_trait_strip.offset_top = 20.0
+	_trait_strip.offset_right = -18.0
+	_trait_strip.offset_bottom = 190.0
+	_trait_strip.alignment = BoxContainer.ALIGNMENT_END
+	_trait_strip.add_theme_constant_override("separation", 8)
 	_trait_strip.visible = show_adaptation_hud
 	_hud_layer.add_child(_trait_strip)
 
@@ -475,6 +482,37 @@ func _hide_toast_panel() -> void:
 		_toast_panel.visible = false
 
 
+func _make_trait_cell(tex: Texture2D, title: String) -> VBoxContainer:
+	var cell := VBoxContainer.new()
+	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.alignment = BoxContainer.ALIGNMENT_BEGIN
+	cell.add_theme_constant_override("separation", 2)
+
+	var tex_rect := TextureRect.new()
+	tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tex_rect.texture = tex
+	tex_rect.custom_minimum_size = Vector2(108.0, 144.0)
+	tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cell.add_child(tex_rect)
+
+	var label := Label.new()
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.text = title
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(108.0, 0.0)
+	label.add_theme_font_override("font", FONT_MAIN)
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Color.BLACK)
+	label.add_theme_color_override("font_outline_color", Color.WHITE)
+	label.add_theme_constant_override("outline_size", 6)
+	cell.add_child(label)
+
+	cell.set_meta("trait_tex", tex_rect)
+	return cell
+
+
 func _rebuild_trait_strip(pm: Node) -> void:
 	if _trait_strip == null:
 		return
@@ -484,25 +522,14 @@ func _rebuild_trait_strip(pm: Node) -> void:
 		var ht: PlayerAdapt.HazardTypes = entry["type"] as PlayerAdapt.HazardTypes
 		if not bool(pm.is_adapt_to_hazard(ht)):
 			continue
-		var tex_rect := TextureRect.new()
-		tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tex_rect.texture = entry["icon"] as Texture2D
-		tex_rect.custom_minimum_size = Vector2(42.0, 56.0)
-		tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_trait_strip.add_child(tex_rect)
+		_trait_strip.add_child(_make_trait_cell(entry["icon"] as Texture2D, str(entry["title"])))
 
 	_last_mix_id_shown = SafehouseScript.active_mix_id
 	var mix_info: Dictionary = SafehouseScript.get_active_mix_info()
 	if not mix_info.is_empty():
-		var mix_rect := TextureRect.new()
-		mix_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var mix_tex: Texture2D = MIX_DINDING_API_TEX if _last_mix_id_shown == "cremation" else (mix_info["icon"] as Texture2D)
-		mix_rect.texture = mix_tex
-		mix_rect.custom_minimum_size = Vector2(42.0, 56.0)
-		mix_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		mix_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_trait_strip.add_child(mix_rect)
+		var mix_title: String = "DINDING API" if _last_mix_id_shown == "cremation" else str(mix_info["name"])
+		_trait_strip.add_child(_make_trait_cell(mix_tex, mix_title))
 
 
 func trigger_camera_shake(strength: float) -> void:
