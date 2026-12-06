@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dw0flqluiwvpm" path="res://scripts/level/safehouse_station.gd" id="1_n6ep3"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_8edf3"]
+[ext_resource type="Texture2D" uid="uid://goaspdsa7hsx" path="res://Assets/Sprites/UI/Safehouse.png" id="3_3nv8h"]
+[ext_resource type="Texture2D" uid="uid://cnis50pftu0pu" path="res://Assets/Sprites/UI/InteractIcon.png" id="4_4yi75"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3nfff"]
 size = Vector2(320, 220)
@@ -38,3 +40,15 @@ theme_override_fonts/font = ExtResource("2_8edf3")
 theme_override_font_sizes/font_size = 36
 text = "[E] Meja Kombinasi Death Trait"
 horizontal_alignment = 1
+
+[node name="EmblemSprite" type="Sprite2D" parent="." unique_id=1863563862]
+z_index = -1
+position = Vector2(0, -155)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("3_3nv8h")
+
+[node name="InteractIcon" type="Sprite2D" parent="." unique_id=1775949722]
+visible = false
+position = Vector2(0, -250)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("4_4yi75")

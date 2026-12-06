@@ -31,9 +31,11 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_triggered = true
 	if not entrance_door.is_empty():
-		var door := get_node_or_null(entrance_door)
+		var door: Node = get_node_or_null(entrance_door)
 		if door and door.has_method("close_door"):
 			door.close_door()
+	if _boss_ref != null and is_instance_valid(_boss_ref) and _boss_ref.has_method("activate_boss"):
+		_boss_ref.activate_boss()
 
 
 func _on_boss_defeated() -> void:
@@ -41,10 +43,10 @@ func _on_boss_defeated() -> void:
 		return
 	_boss_defeated_handled = true
 	if not exit_door.is_empty():
-		var door_out := get_node_or_null(exit_door)
+		var door_out: Node = get_node_or_null(exit_door)
 		if door_out and door_out.has_method("open_door"):
 			door_out.open_door()
 	if not entrance_door.is_empty():
-		var door_in := get_node_or_null(entrance_door)
+		var door_in: Node = get_node_or_null(entrance_door)
 		if door_in and door_in.has_method("open_door"):
 			door_in.open_door()

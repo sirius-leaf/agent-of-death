@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/level_props/Levels/basic_platform.tscn" id="6_jyldd"]
 [ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/Levels/kill_zone.tscn" id="7_bbag4"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="8_jaskc"]
-[ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/Enemies/placeholder_enemy.tscn" id="9_6ywxd"]
 [ext_resource type="PackedScene" uid="uid://dhpmoyoww7jcq" path="res://game_objects/level_props/Enemies/enemy_shadow.tscn" id="9_wml68"]
 [ext_resource type="PackedScene" uid="uid://c0kffdib3k114" path="res://game_objects/level_props/Enemies/enemy_bomb.tscn" id="10_avah2"]
 [ext_resource type="PackedScene" uid="uid://bxkml0v8oequm" path="res://game_objects/level_props/Area/safehouse_station.tscn" id="10_wml68"]
@@ -19,11 +18,13 @@
 [ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/Environments/security_door.tscn" id="12_nhp73"]
 [ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/Environments/lever.tscn" id="13_junxr"]
 [ext_resource type="PackedScene" uid="uid://bc6478ynl6f7e" path="res://game_objects/level_props/Enemies/boss_arena_gate.tscn" id="14_0dcup"]
+[ext_resource type="PackedScene" uid="uid://bo28si77vju54" path="res://game_objects/level_props/Enemies/boss_the_director.tscn" id="14_s1ysk"]
 [ext_resource type="PackedScene" uid="uid://bkify3is2is5x" path="res://game_objects/level_props/Levels/checkpoint.tscn" id="15_3glof"]
 [ext_resource type="PackedScene" uid="uid://bpgjttsjwylw" path="res://game_objects/level_props/Levels/tutorial_sign.tscn" id="16_28d02"]
 [ext_resource type="PackedScene" uid="uid://b3b7dds5trp8q" path="res://game_objects/level_props/Dialogue/dialogue_trigger.tscn" id="17_cxbdi"]
 [ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/level_props/Area/win_area.tscn" id="18_s1ysk"]
 [ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/Dialogue/temp_dialogue_hud.tscn" id="19_ln5ex"]
+[ext_resource type="PackedScene" uid="uid://bfxwoy5nrtvsh" path="res://game_objects/level_props/Environments/explosive_barrel.tscn" id="20_3ur2d"]
 [ext_resource type="PackedScene" uid="uid://barwrkppewi7c" path="res://game_objects/level_props/Environments/prop_traffic_cone.tscn" id="20_jaskc"]
 [ext_resource type="PackedScene" uid="uid://bq1tg5u4u8fw0" path="res://game_objects/level_props/Environments/prop_beacon_right.tscn" id="21_6ywxd"]
 [ext_resource type="PackedScene" uid="uid://plwblblc28rh" path="res://game_objects/level_props/Environments/prop_beacon_up.tscn" id="22_wml68"]
@@ -31,6 +32,9 @@
 [ext_resource type="PackedScene" uid="uid://bi2cagd127plr" path="res://game_objects/level_props/Environments/prop_hydrant.tscn" id="24_nhp73"]
 [ext_resource type="PackedScene" uid="uid://dx4vwsm2ctup0" path="res://game_objects/level_props/Environments/prop_signpost.tscn" id="25_junxr"]
 [ext_resource type="PackedScene" uid="uid://dbrntxtirr5f0" path="res://game_objects/level_props/Environments/prop_plant.tscn" id="31_28d02"]
+[ext_resource type="PackedScene" uid="uid://hh7bxven1tqt" path="res://game_objects/level_props/Environments/prop_crate_deco.tscn" id="33_0ijrv"]
+[ext_resource type="PackedScene" uid="uid://5moao2kjm0fb" path="res://game_objects/level_props/Environments/prop_store_awning.tscn" id="34_4bwlo"]
+[ext_resource type="PackedScene" uid="uid://c5qd33j2g10hj" path="res://game_objects/level_props/Environments/prop_exit_gate.tscn" id="35_c1er5"]
 
 [node name="Level3Penthouse" type="Node2D" unique_id=849131955]
 script = ExtResource("1_grrev")
@@ -96,11 +100,11 @@ position = Vector2(12480, -576)
 scale = Vector2(27, 1)
 
 [node name="WallAboveBossEntrance" parent="Environment" unique_id=303509682 instance=ExtResource("6_jyldd")]
-position = Vector2(10767, -6996)
+position = Vector2(10752, -1664)
 scale = Vector2(1, 6)
 
 [node name="WallAboveBossExit" parent="Environment" unique_id=961449464 instance=ExtResource("6_jyldd")]
-position = Vector2(13839, -6996)
+position = Vector2(13824, -1664)
 scale = Vector2(1, 6)
 
 [node name="BossPlatLeft" parent="Environment" unique_id=637526499 instance=ExtResource("6_jyldd")]
@@ -148,19 +152,16 @@ position = Vector2(7167, -448)
 [node name="Taser3B" parent="Enemies" unique_id=678624461 instance=ExtResource("11_wml68")]
 position = Vector2(7936, -65)
 
-[node name="BossTheDirector" parent="Enemies" unique_id=1340960888 instance=ExtResource("9_6ywxd")]
-position = Vector2(12810, -6207)
-scale = Vector2(1.8, 1.8)
-health = 30
+[node name="BossTheDirector" parent="Enemies" unique_id=1068803540 instance=ExtResource("14_s1ysk")]
+position = Vector2(12800, -736)
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=74056266]
 
 [node name="SafehouseStation" parent="Puzzles" unique_id=356643080 instance=ExtResource("10_wml68")]
-visible = false
 position = Vector2(896, -64)
 
 [node name="DummyUji1" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_avah2")]
-position = Vector2(1338, -96)
+position = Vector2(1536, -96)
 health = 10
 cover_label = "DUMMY UJI"
 
@@ -191,11 +192,11 @@ health = 4
 position = Vector2(9344, -320)
 
 [node name="BossEntranceDoor" parent="Puzzles" unique_id=803299714 instance=ExtResource("12_nhp73")]
-position = Vector2(10767, -6292)
+position = Vector2(10752, -960)
 start_open = true
 
 [node name="BossExitDoor" parent="Puzzles" unique_id=781223110 instance=ExtResource("12_nhp73")]
-position = Vector2(13839, -6292)
+position = Vector2(13824, -960)
 
 [node name="LeverRoof" parent="Puzzles" unique_id=530501660 instance=ExtResource("13_junxr")]
 position = Vector2(8960, -64)
@@ -203,10 +204,16 @@ target_door = NodePath("../DoorRoof")
 prompt_text = "[E] Buka Tangga Atap"
 
 [node name="BossArenaGate" parent="Puzzles" unique_id=788805279 instance=ExtResource("14_0dcup")]
-position = Vector2(11023, -6292)
+position = Vector2(11008, -960)
 entrance_door = NodePath("../BossEntranceDoor")
 boss_node = NodePath("../../Enemies/BossTheDirector")
 exit_door = NodePath("../BossExitDoor")
+
+[node name="Barrel3B_Low" parent="Puzzles" unique_id=1056163281 instance=ExtResource("20_3ur2d")]
+position = Vector2(6820, -54)
+
+[node name="Barrel3B_High" parent="Puzzles" unique_id=1946178091 instance=ExtResource("20_3ur2d")]
+position = Vector2(7420, -438)
 
 [node name="Checkpoints" type="Node2D" parent="." unique_id=194005727]
 
@@ -222,7 +229,6 @@ position = Vector2(10048, -768)
 [node name="Narrative" type="Node2D" parent="." unique_id=435605432]
 
 [node name="SignSafehouse" parent="Narrative" unique_id=2069248579 instance=ExtResource("16_28d02")]
-visible = false
 position = Vector2(896, -340)
 sign_text = "SAFEHOUSE — Tekan [E] di Meja untuk Gabungkan 2 Death Trait
 Uji tembakanmu di target kanan!"
@@ -236,7 +242,7 @@ position = Vector2(6912, -620)
 sign_text = "LOUNGE PEMBOM — Pilih Jalur Atas atau Bawah"
 
 [node name="SignBossArena" parent="Narrative" unique_id=735381901 instance=ExtResource("16_28d02")]
-position = Vector2(12480, -6750)
+position = Vector2(12480, -1500)
 sign_text = "ROOFTOP HELIPAD — BOSS: THE DIRECTOR"
 
 [node name="SignWin" parent="Narrative" unique_id=1899325666 instance=ExtResource("16_28d02")]
@@ -244,11 +250,14 @@ position = Vector2(14000, -1240)
 sign_text = "VICTORY -> MENU"
 
 [node name="DialogueBoss" parent="Narrative" unique_id=1238901981 instance=ExtResource("17_cxbdi")]
-position = Vector2(10383, -6100)
-monitoring = false
-monitorable = false
+position = Vector2(10368, -768)
 speaker_name = "The Director"
 dialogue_lines = PackedStringArray("Kau terlambat, Jim. Jatah liburanmu resmi dibatalkan.", "Hadapi semua yang kau adaptasi — di atap inilah akhirnya!")
+
+[node name="DialogueSafehouse" parent="Narrative" unique_id=552856793 instance=ExtResource("17_cxbdi")]
+position = Vector2(480, -128)
+speaker_name = "Jim the Reaper"
+dialogue_lines = PackedStringArray("Akhirnya sampai di Safehouse lantai atas.", "Aku bisa menekan [E] di Meja Kombinasi untuk menggabungkan 2 Death Trait sebelum naik ke atap The Director!")
 
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("18_s1ysk")]
 position = Vector2(14048, -960)
@@ -309,3 +318,17 @@ position = Vector2(5520, 0)
 
 [node name="PlantTerrace" parent="Decorations" unique_id=1052420103 instance=ExtResource("31_28d02")]
 position = Vector2(9940, -640)
+
+[node name="CrateDecoSafe" parent="Decorations" unique_id=882589028 instance=ExtResource("33_0ijrv")]
+position = Vector2(700, 0)
+
+[node name="CrateDecoTerrace" parent="Decorations" unique_id=1052090895 instance=ExtResource("33_0ijrv")]
+position = Vector2(10180, -640)
+
+[node name="AwningSafe" parent="Decorations" unique_id=554387914 instance=ExtResource("34_4bwlo")]
+position = Vector2(896, -420)
+
+[node name="ExitGate3" parent="Decorations" unique_id=1667420247 instance=ExtResource("35_c1er5")]
+position = Vector2(14048, -640)
+gate_title = "HELIPAD EXTRACTION"
+gate_subtitle = "MISI SELESAI"

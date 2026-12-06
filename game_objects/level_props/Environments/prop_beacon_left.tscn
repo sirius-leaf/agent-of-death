@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cobjs7q1xvok2"]
+
+[ext_resource type="Texture2D" uid="uid://dsyfgtr2hafe3" path="res://Assets/Sprites/Environment/TrafficBeacon_Left.png" id="1_wyfuo"]
+
+[node name="PropBeaconLeft" type="Node2D" unique_id=687615030]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1052145586]
+position = Vector2(0, -76)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("1_wyfuo")

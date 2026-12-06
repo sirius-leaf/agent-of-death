@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://5moao2kjm0fb"]
+
+[ext_resource type="Texture2D" uid="uid://jy2rnk01mgpy" path="res://Assets/Sprites/Platforms/Platform_StoreRoof.png" id="1_2xotr"]
+
+[node name="PropStoreAwning" type="Node2D" unique_id=554387914]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1459125073]
+position = Vector2(110, 45)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("1_2xotr")

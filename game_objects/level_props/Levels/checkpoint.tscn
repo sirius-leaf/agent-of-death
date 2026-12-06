@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg810s8mjcl3k" path="res://scripts/level/checkpoint.gd" id="1_6br48"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_7f7vm"]
+[ext_resource type="Texture2D" uid="uid://bvx8k8a7tmwst" path="res://Assets/Sprites/Environment/SignPost.png" id="3_yma00"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hd78y"]
 size = Vector2(96, 256)
@@ -37,3 +38,9 @@ theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("2_7f7vm")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
+
+[node name="SignSprite" type="Sprite2D" parent="." unique_id=1447268305]
+z_index = -1
+position = Vector2(0, -4)
+scale = Vector2(0.32, 0.36)
+texture = ExtResource("3_yma00")

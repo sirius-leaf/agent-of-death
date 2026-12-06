@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bo28si77vju54"]
+
+[ext_resource type="Script" uid="uid://ctvk4o2cdlqo5" path="res://scripts/level/rooftop_boss_director.gd" id="1_6rboq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bcm3"]
+size = Vector2(128, 192)
+
+[node name="BossTheDirector" type="Area2D" unique_id=1068803540 groups=["enemy"]]
+script = ExtResource("1_6rboq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481015995]
+shape = SubResource("RectangleShape2D_0bcm3")
