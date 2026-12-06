@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxsrmrg2kb0b5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_6xikn"]
-[ext_resource type="Texture2D" uid="uid://b64lluy37od5w" path="res://Assets/Sprites/Environment/Background_Alley.png" id="2_jvp1l"]
+[ext_resource type="Texture2D" uid="uid://dvk3yq1m1f03e" path="res://Assets/Sprites/Environment/Bakcground_AlleyWall.png" id="2_hjnex"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_lhps5"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_aa05g"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_xurej"]
@@ -35,12 +35,19 @@
 [ext_resource type="PackedScene" uid="uid://dbrntxtirr5f0" path="res://game_objects/level_props/Environments/prop_plant.tscn" id="33_ek2th"]
 [ext_resource type="PackedScene" uid="uid://cobjs7q1xvok2" path="res://game_objects/level_props/Environments/prop_beacon_left.tscn" id="34_y2l8i"]
 [ext_resource type="PackedScene" uid="uid://c5qd33j2g10hj" path="res://game_objects/level_props/Environments/prop_exit_gate.tscn" id="35_hjnex"]
+[ext_resource type="PackedScene" uid="uid://bmijxgpe4xqtm" path="res://game_objects/level_props/Environments/bg_alley_house.tscn" id="36_56de2"]
+[ext_resource type="PackedScene" uid="uid://cnyxvepk2dt" path="res://game_objects/level_props/Environments/bg_alley_wall.tscn" id="37_k4g6h"]
+[ext_resource type="PackedScene" uid="uid://jdwcvvw36yjh" path="res://game_objects/level_props/Environments/bg_alley_garage.tscn" id="38_hlwmh"]
+[ext_resource type="PackedScene" uid="uid://bhskt2n27tgm0" path="res://game_objects/level_props/Environments/bg_alley_house3.tscn" id="39_c832b"]
+[ext_resource type="PackedScene" uid="uid://c1xnqsga74vke" path="res://game_objects/level_props/Environments/bg_alley_house2.tscn" id="40_rjvcp"]
 
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
-background_texture = ExtResource("2_jvp1l")
-background_tint = Color(1, 1, 1, 0.3019608)
-background_offset_y = -200.0
+background_texture = ExtResource("2_hjnex")
+background_tint = Color(1, 1, 1, 0.2901961)
+background_scale = 1.65
+background_offset_y = -280.0
+background_parallax = Vector2(0.18, 0.04)
 level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
@@ -307,7 +314,7 @@ position = Vector2(9920, -128)
 [node name="Narrative" type="Node2D" parent="." unique_id=1838560284]
 
 [node name="SignMove" parent="Narrative" unique_id=2069248579 instance=ExtResource("15_8gb8o")]
-position = Vector2(384, -280)
+position = Vector2(340, -390)
 sign_text = "[A / D] Gerak"
 
 [node name="SignJump" parent="Narrative" unique_id=1303125092 instance=ExtResource("15_8gb8o")]
@@ -429,7 +436,7 @@ position = Vector2(760, 0)
 position = Vector2(10040, 0)
 
 [node name="Awning1A" parent="Decorations" unique_id=554387914 instance=ExtResource("32_it0ve")]
-position = Vector2(512, -320)
+position = Vector2(1350, -320)
 
 [node name="Awning1B" parent="Decorations" unique_id=1198319544 instance=ExtResource("32_it0ve")]
 position = Vector2(4480, -340)
@@ -450,3 +457,30 @@ position = Vector2(9220, 0)
 position = Vector2(12800, 0)
 gate_title = "GEDUNG KANTOR ->"
 gate_subtitle = "LEVEL 2"
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=1245553642]
+z_index = -3
+
+[node name="BgHouse1A" parent="Backdrop" unique_id=1112629502 instance=ExtResource("36_56de2")]
+position = Vector2(620, 0)
+
+[node name="BgHouse1D" parent="Backdrop" unique_id=1563807198 instance=ExtResource("36_56de2")]
+position = Vector2(10750, 0)
+
+[node name="BgWall1A" parent="Backdrop" unique_id=998436891 instance=ExtResource("37_k4g6h")]
+position = Vector2(2180, 0)
+
+[node name="BgGarage1B" parent="Backdrop" unique_id=1778841306 instance=ExtResource("38_hlwmh")]
+position = Vector2(4480, 0)
+
+[node name="BgGarage1C" parent="Backdrop" unique_id=352535523 instance=ExtResource("38_hlwmh")]
+position = Vector2(8650, 0)
+
+[node name="BgHouse3_1B" parent="Backdrop" unique_id=282066332 instance=ExtResource("39_c832b")]
+position = Vector2(5750, 0)
+
+[node name="BgHouse2_1C" parent="Backdrop" unique_id=3468760 instance=ExtResource("40_rjvcp")]
+position = Vector2(7550, 0)
+
+[node name="BgHouse2_1D" parent="Backdrop" unique_id=2074077976 instance=ExtResource("40_rjvcp")]
+position = Vector2(12150, 0)

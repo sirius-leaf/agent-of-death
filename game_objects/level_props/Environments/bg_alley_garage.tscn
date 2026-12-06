@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://jdwcvvw36yjh"]
+
+[ext_resource type="Texture2D" uid="uid://cdpj1e0vn21fa" path="res://Assets/Sprites/Environment/Background_AlleyGarage.png" id="1_6tta3"]
+
+[node name="BgAlleyGarage" type="Node2D" unique_id=1778841306]
+modulate = Color(1, 1, 1, 0.56078434)
+z_index = -3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1152153168]
+position = Vector2(0, -230)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("1_6tta3")

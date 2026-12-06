@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c5efppopcaadn"]
+
+[ext_resource type="Script" uid="uid://5g7u30v44huy" path="res://scripts/level/helipad_marking.gd" id="1_v0trk"]
+
+[node name="PropHelipadMarking" type="Node2D" unique_id=48548554]
+z_index = -2
+script = ExtResource("1_v0trk")

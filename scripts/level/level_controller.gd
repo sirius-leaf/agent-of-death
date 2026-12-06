@@ -48,17 +48,15 @@ class PlatformTrimDrawer extends Node2D:
 	func _draw() -> void:
 		for r in rects:
 			if r.size.x >= 200.0:
-				var top_y: float = r.position.y + 4.0
-				draw_line(Vector2(r.position.x + 6.0, top_y), Vector2(r.end.x - 6.0, top_y), Color(0.94, 0.94, 0.94, 0.85), 3.0)
-				draw_line(Vector2(r.position.x + 4.0, r.position.y + 2.0), Vector2(r.position.x + 4.0, minf(r.end.y - 4.0, r.position.y + 22.0)), Color(0.92, 0.92, 0.92, 0.7), 2.5)
-				draw_line(Vector2(r.end.x - 4.0, r.position.y + 2.0), Vector2(r.end.x - 4.0, minf(r.end.y - 4.0, r.position.y + 22.0)), Color(0.92, 0.92, 0.92, 0.7), 2.5)
-				var x_cur: float = r.position.x + 28.0
-				while x_cur < r.end.x - 20.0:
-					draw_line(Vector2(x_cur, top_y + 4.0), Vector2(x_cur - 10.0, minf(r.end.y - 6.0, top_y + 18.0)), Color(0.88, 0.88, 0.88, 0.52), 2.0)
-					x_cur += 44.0
+				var top_y: float = r.position.y + 3.0
+				draw_line(Vector2(r.position.x + 4.0, top_y), Vector2(r.end.x - 4.0, top_y), Color(0.08, 0.08, 0.08, 0.78), 3.5)
+				draw_line(Vector2(r.position.x + 8.0, top_y + 6.0), Vector2(r.end.x - 8.0, top_y + 6.0), Color(0.10, 0.10, 0.10, 0.36), 2.0)
+				draw_line(Vector2(r.position.x + 4.0, r.position.y + 2.0), Vector2(r.position.x + 4.0, minf(r.end.y - 4.0, r.position.y + 20.0)), Color(0.08, 0.08, 0.08, 0.68), 3.0)
+				draw_line(Vector2(r.end.x - 4.0, r.position.y + 2.0), Vector2(r.end.x - 4.0, minf(r.end.y - 4.0, r.position.y + 20.0)), Color(0.08, 0.08, 0.08, 0.68), 3.0)
+				draw_line(Vector2(r.position.x + 4.0, r.end.y - 3.0), Vector2(r.end.x - 4.0, r.end.y - 3.0), Color(0.06, 0.06, 0.06, 0.45), 2.0)
 			elif r.size.y >= 240.0:
-				draw_line(Vector2(r.position.x + 5.0, r.position.y + 12.0), Vector2(r.position.x + 5.0, r.end.y - 12.0), Color(0.90, 0.90, 0.90, 0.45), 2.5)
-				draw_line(Vector2(r.end.x - 5.0, r.position.y + 12.0), Vector2(r.end.x - 5.0, r.end.y - 12.0), Color(0.90, 0.90, 0.90, 0.45), 2.5)
+				draw_line(Vector2(r.position.x + 4.0, r.position.y + 8.0), Vector2(r.position.x + 4.0, r.end.y - 8.0), Color(0.08, 0.08, 0.08, 0.65), 3.0)
+				draw_line(Vector2(r.end.x - 4.0, r.position.y + 8.0), Vector2(r.end.x - 4.0, r.end.y - 8.0), Color(0.08, 0.08, 0.08, 0.65), 3.0)
 
 
 func _ready() -> void:

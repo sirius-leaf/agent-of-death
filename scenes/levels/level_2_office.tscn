@@ -33,13 +33,15 @@
 [ext_resource type="PackedScene" uid="uid://hh7bxven1tqt" path="res://game_objects/level_props/Environments/prop_crate_deco.tscn" id="31_2gpgj"]
 [ext_resource type="PackedScene" uid="uid://cobjs7q1xvok2" path="res://game_objects/level_props/Environments/prop_beacon_left.tscn" id="32_ceovw"]
 [ext_resource type="PackedScene" uid="uid://c5qd33j2g10hj" path="res://game_objects/level_props/Environments/prop_exit_gate.tscn" id="33_iygfp"]
+[ext_resource type="PackedScene" uid="uid://cnyxvepk2dt" path="res://game_objects/level_props/Environments/bg_alley_wall.tscn" id="34_kbrkp"]
+[ext_resource type="PackedScene" uid="uid://c1xnqsga74vke" path="res://game_objects/level_props/Environments/bg_alley_house2.tscn" id="35_2gpgj"]
 
 [node name="Level2Office" type="Node2D" unique_id=1018156118]
 script = ExtResource("1_luqgy")
 background_texture = ExtResource("2_eipd7")
-background_tint = Color(1, 1, 1, 0.2509804)
+background_tint = Color(1, 1, 1, 0.23921569)
 background_scale = 1.55
-background_offset_y = -220.0
+background_offset_y = -240.0
 level_title = "LEVEL 2: CORPORATE MORTALITY"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_wu5pg")]
@@ -471,3 +473,14 @@ position = Vector2(10620, -1024)
 position = Vector2(16000, -1024)
 gate_title = "LIFT PENTHOUSE ->"
 gate_subtitle = "LEVEL 3"
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=161269687]
+z_index = -3
+
+[node name="BgWall2A" parent="Backdrop" unique_id=998436891 instance=ExtResource("34_kbrkp")]
+modulate = Color(1, 1, 1, 0.25882354)
+position = Vector2(750, 0)
+
+[node name="BgHouse2_2D" parent="Backdrop" unique_id=3468760 instance=ExtResource("35_2gpgj")]
+modulate = Color(1, 1, 1, 0.22745098)
+position = Vector2(15100, -1024)
