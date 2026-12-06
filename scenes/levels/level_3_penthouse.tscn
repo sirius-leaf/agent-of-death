@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvlymib2psiic"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_grrev"]
-[ext_resource type="Texture2D" uid="uid://dvk3yq1m1f03e" path="res://Assets/Sprites/Environment/Bakcground_AlleyWall.png" id="2_c1er5"]
+[ext_resource type="Texture2D" uid="uid://c7nih4g60vhxd" path="res://Assets/Sprites/Environment/Background_Parallax.png" id="2_c1er5"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_ln5ex"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_wv3nc"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="4_3glof"]
@@ -43,10 +43,10 @@
 [node name="Level3Penthouse" type="Node2D" unique_id=849131955]
 script = ExtResource("1_grrev")
 background_texture = ExtResource("2_c1er5")
-background_tint = Color(0.8627451, 0.8862745, 0.92156863, 0.32156864)
-background_scale = 1.85
-background_offset_y = -120.0
-background_parallax = Vector2(0.15, 0.04)
+background_tint = Color(0.9098039, 0.92941177, 0.9607843, 0.3764706)
+background_scale = 1.6
+background_offset_y = -32.0
+background_parallax = Vector2(0.16, 0)
 level_title = "LEVEL 3: DEADLINE AT THE TOP"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_ln5ex")]
@@ -342,6 +342,9 @@ gate_subtitle = "MISI SELESAI"
 [node name="HelipadMarking3D" parent="Decorations" unique_id=48548554 instance=ExtResource("36_acnkf")]
 position = Vector2(12400, -640)
 pad_width = 2300.0
+
+[node name="BeaconRightTerrace" parent="Decorations" unique_id=720615981 instance=ExtResource("21_6ywxd")]
+position = Vector2(10280, -640)
 
 [node name="Backdrop" type="Node2D" parent="." unique_id=1336871685]
 z_index = -3

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxsrmrg2kb0b5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_6xikn"]
-[ext_resource type="Texture2D" uid="uid://dvk3yq1m1f03e" path="res://Assets/Sprites/Environment/Bakcground_AlleyWall.png" id="2_hjnex"]
+[ext_resource type="Texture2D" uid="uid://c7nih4g60vhxd" path="res://Assets/Sprites/Environment/Background_Parallax.png" id="2_hjnex"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_lhps5"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_aa05g"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_xurej"]
@@ -44,10 +44,10 @@
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
 background_texture = ExtResource("2_hjnex")
-background_tint = Color(1, 1, 1, 0.2901961)
-background_scale = 1.65
-background_offset_y = -280.0
-background_parallax = Vector2(0.18, 0.04)
+background_tint = Color(1, 1, 1, 0.36078432)
+background_scale = 1.55
+background_offset_y = -24.0
+background_parallax = Vector2(0.2, 0)
 level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
@@ -484,3 +484,6 @@ position = Vector2(7550, 0)
 
 [node name="BgHouse2_1D" parent="Backdrop" unique_id=2074077976 instance=ExtResource("40_rjvcp")]
 position = Vector2(12150, 0)
+
+[node name="BgHouse3_1A" parent="Backdrop" unique_id=270049767 instance=ExtResource("39_c832b")]
+position = Vector2(3320, 0)

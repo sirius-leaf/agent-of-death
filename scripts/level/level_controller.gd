@@ -27,6 +27,7 @@ static var _announced_traits: Dictionary = {}
 @export var background_scale: float = 2.6
 @export var background_offset_y: float = -180.0
 @export var background_parallax: Vector2 = Vector2(0.25, 0.05)
+@export var background_ignore_camera_zoom: bool = true
 @export var level_title: String = ""
 @export var dress_platforms: bool = true
 @export var show_adaptation_hud: bool = true
@@ -126,14 +127,18 @@ func _setup_background() -> void:
 	var parallax_bg := ParallaxBackground.new()
 	parallax_bg.layer = -9
 	parallax_bg.name = "LevelParallaxBackground"
+	parallax_bg.scroll_ignore_camera_zoom = background_ignore_camera_zoom
 
 	var tile_w: float = float(background_texture.get_width()) * background_scale
+	var min_span: float = 1280.0 if background_ignore_camera_zoom else 2560.0
+	var tile_count: int = maxi(2, int(ceil(min_span / maxf(tile_w, 1.0))))
+
 	var parallax_layer := ParallaxLayer.new()
 	parallax_layer.name = "CityLayer"
 	parallax_layer.motion_scale = background_parallax
-	parallax_layer.motion_mirroring = Vector2(tile_w * 2.0, 0.0)
+	parallax_layer.motion_mirroring = Vector2(tile_w * float(tile_count), 0.0)
 
-	for i in range(2):
+	for i in range(tile_count):
 		var sprite := Sprite2D.new()
 		sprite.name = "BgTile%d" % i
 		sprite.texture = background_texture

@@ -39,9 +39,10 @@
 [node name="Level2Office" type="Node2D" unique_id=1018156118]
 script = ExtResource("1_luqgy")
 background_texture = ExtResource("2_eipd7")
-background_tint = Color(1, 1, 1, 0.23921569)
-background_scale = 1.55
-background_offset_y = -240.0
+background_tint = Color(1, 1, 1, 0.25882354)
+background_scale = 0.92
+background_offset_y = -20.0
+background_parallax = Vector2(0.16, 0)
 level_title = "LEVEL 2: CORPORATE MORTALITY"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_wu5pg")]
@@ -394,6 +395,16 @@ sign_text = "LIFT MENUJU PENTHOUSE ->"
 position = Vector2(512, -128)
 dialogue_lines = PackedStringArray("Gedung kantor ini dijaga Satpam Taser dan Petugas Ventilasi.", "Kabel listrik dan gas beracun sudah aktif — mati 2x untuk beradaptasi dan kebal!", "Naik lewat shaft lift ke Lantai 2 menuju Ruang Eksekutif.")
 
+[node name="DialogueElectric2B" parent="Narrative" unique_id=1809575988 instance=ExtResource("16_vw1xl")]
+position = Vector2(3840, -128)
+speaker_name = "Jim the Reaper"
+dialogue_lines = PackedStringArray("Lantai di depan penuh arus listrik! Bisa lewat platform atas... atau sengaja kesetrum 2x biar kebal listrik.")
+
+[node name="DialogueGas2C" parent="Narrative" unique_id=2045713566 instance=ExtResource("16_vw1xl")]
+position = Vector2(7560, -1152)
+speaker_name = "Jim the Reaper"
+dialogue_lines = PackedStringArray("Koridor ventilasi ini bocor gas beracun 16 meter penuh. Saatnya pakai taktik andalan: mati 2x lalu jalan santai!")
+
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("17_hsefi")]
 position = Vector2(16000, -1408)
 _next_level = ExtResource("18_wu5pg")
@@ -473,6 +484,9 @@ position = Vector2(10620, -1024)
 position = Vector2(16000, -1024)
 gate_title = "LIFT PENTHOUSE ->"
 gate_subtitle = "LEVEL 3"
+
+[node name="Plant2C_Shaft" parent="Decorations" unique_id=412864720 instance=ExtResource("28_ocwao")]
+position = Vector2(7540, -1024)
 
 [node name="Backdrop" type="Node2D" parent="." unique_id=161269687]
 z_index = -3
