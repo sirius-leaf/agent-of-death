@@ -96,11 +96,11 @@ position = Vector2(12480, -576)
 scale = Vector2(27, 1)
 
 [node name="WallAboveBossEntrance" parent="Environment" unique_id=303509682 instance=ExtResource("6_jyldd")]
-position = Vector2(10752, -1664)
+position = Vector2(10767, -6996)
 scale = Vector2(1, 6)
 
 [node name="WallAboveBossExit" parent="Environment" unique_id=961449464 instance=ExtResource("6_jyldd")]
-position = Vector2(13824, -1664)
+position = Vector2(13839, -6996)
 scale = Vector2(1, 6)
 
 [node name="BossPlatLeft" parent="Environment" unique_id=637526499 instance=ExtResource("6_jyldd")]
@@ -149,17 +149,18 @@ position = Vector2(7167, -448)
 position = Vector2(7936, -65)
 
 [node name="BossTheDirector" parent="Enemies" unique_id=1340960888 instance=ExtResource("9_6ywxd")]
-position = Vector2(12800, -760)
+position = Vector2(12810, -6207)
 scale = Vector2(1.8, 1.8)
 health = 30
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=74056266]
 
 [node name="SafehouseStation" parent="Puzzles" unique_id=356643080 instance=ExtResource("10_wml68")]
+visible = false
 position = Vector2(896, -64)
 
 [node name="DummyUji1" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_avah2")]
-position = Vector2(1536, -96)
+position = Vector2(1338, -96)
 health = 10
 cover_label = "DUMMY UJI"
 
@@ -190,11 +191,11 @@ health = 4
 position = Vector2(9344, -320)
 
 [node name="BossEntranceDoor" parent="Puzzles" unique_id=803299714 instance=ExtResource("12_nhp73")]
-position = Vector2(10752, -960)
+position = Vector2(10767, -6292)
 start_open = true
 
 [node name="BossExitDoor" parent="Puzzles" unique_id=781223110 instance=ExtResource("12_nhp73")]
-position = Vector2(13824, -960)
+position = Vector2(13839, -6292)
 
 [node name="LeverRoof" parent="Puzzles" unique_id=530501660 instance=ExtResource("13_junxr")]
 position = Vector2(8960, -64)
@@ -202,7 +203,7 @@ target_door = NodePath("../DoorRoof")
 prompt_text = "[E] Buka Tangga Atap"
 
 [node name="BossArenaGate" parent="Puzzles" unique_id=788805279 instance=ExtResource("14_0dcup")]
-position = Vector2(11008, -960)
+position = Vector2(11023, -6292)
 entrance_door = NodePath("../BossEntranceDoor")
 boss_node = NodePath("../../Enemies/BossTheDirector")
 exit_door = NodePath("../BossExitDoor")
@@ -221,6 +222,7 @@ position = Vector2(10048, -768)
 [node name="Narrative" type="Node2D" parent="." unique_id=435605432]
 
 [node name="SignSafehouse" parent="Narrative" unique_id=2069248579 instance=ExtResource("16_28d02")]
+visible = false
 position = Vector2(896, -340)
 sign_text = "SAFEHOUSE — Tekan [E] di Meja untuk Gabungkan 2 Death Trait
 Uji tembakanmu di target kanan!"
@@ -234,7 +236,7 @@ position = Vector2(6912, -620)
 sign_text = "LOUNGE PEMBOM — Pilih Jalur Atas atau Bawah"
 
 [node name="SignBossArena" parent="Narrative" unique_id=735381901 instance=ExtResource("16_28d02")]
-position = Vector2(12480, -1500)
+position = Vector2(12480, -6750)
 sign_text = "ROOFTOP HELIPAD — BOSS: THE DIRECTOR"
 
 [node name="SignWin" parent="Narrative" unique_id=1899325666 instance=ExtResource("16_28d02")]
@@ -242,7 +244,9 @@ position = Vector2(14000, -1240)
 sign_text = "VICTORY -> MENU"
 
 [node name="DialogueBoss" parent="Narrative" unique_id=1238901981 instance=ExtResource("17_cxbdi")]
-position = Vector2(10368, -768)
+position = Vector2(10383, -6100)
+monitoring = false
+monitorable = false
 speaker_name = "The Director"
 dialogue_lines = PackedStringArray("Kau terlambat, Jim. Jatah liburanmu resmi dibatalkan.", "Hadapi semua yang kau adaptasi — di atap inilah akhirnya!")
 

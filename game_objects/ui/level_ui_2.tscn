@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c7f38hwn1y1af" path="res://sprites/healt.png" id="2_tujo2"]
 
 [node name="LevelUi2" type="CanvasLayer" unique_id=1513331196]
+process_mode = 3
 script = ExtResource("1_q8fsh")
 
 [node name="Control" type="Control" parent="." unique_id=972045951]

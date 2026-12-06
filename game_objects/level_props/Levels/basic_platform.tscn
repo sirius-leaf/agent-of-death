@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cba3nx7w6ky2q"]
 
-[ext_resource type="Texture2D" uid="uid://b4ubn3gq6e8fh" path="res://icon.svg" id="1_62x72"]
+[ext_resource type="Texture2D" uid="uid://cququtnhumw1u" path="res://Assets/Sprites/Environment/Terrain1.png" id="1_3xpk1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6glp"]
 size = Vector2(130, 128)
@@ -8,8 +8,13 @@ size = Vector2(130, 128)
 [node name="BasicPlatform" type="StaticBody2D" unique_id=1586460933 groups=["cover"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=561916767]
-modulate = Color(0, 0, 0, 1)
-texture = ExtResource("1_62x72")
+modulate = Color(0.73969954, 0.73969966, 0.7396996, 1)
+position = Vector2(-1.1358285, 0.70537114)
+rotation = 0.07947973
+scale = Vector2(0.20041102, 0.46166074)
+texture = ExtResource("1_3xpk1")
+region_enabled = true
+region_rect = Rect2(46.700043, 232.40002, 652.3002, 302.24622)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1789902864]
 shape = SubResource("RectangleShape2D_t6glp")
