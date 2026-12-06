@@ -20,7 +20,7 @@ stream_2/stream = ExtResource("7_p2i54")
 [sub_resource type="CircleShape2D" id="CircleShape2D_w2hoc"]
 radius = 1263.4275
 
-[node name="BasicEnemy" type="Area2D" unique_id=357707152 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
+[node name="s" type="Area2D" unique_id=357707152 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
 script = ExtResource("1_0cs78")
 _movement_module = NodePath("EnemyMovementModule")
 _hit_sfx = NodePath("HitSfx")

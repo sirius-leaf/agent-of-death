@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bxsrmrg2kb0b5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_6xikn"]
-[ext_resource type="Texture2D" uid="uid://c7nih4g60vhxd" path="res://Assets/Sprites/Environment/Background_Parallax.png" id="2_hjnex"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_lhps5"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_aa05g"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_xurej"]
@@ -22,7 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://bm4xd330epen7" path="res://game_objects/level_props/Area/win_area.tscn" id="17_g6yi2"]
 [ext_resource type="PackedScene" uid="uid://dtssq0m3rcki5" path="res://scenes/levels/level_2_office.tscn" id="18_lhps5"]
 [ext_resource type="PackedScene" uid="uid://dckr7n8vqqe1j" path="res://game_objects/level_props/Dialogue/temp_dialogue_hud.tscn" id="19_xurej"]
-[ext_resource type="PackedScene" uid="uid://cwgi6n2581jfg" path="res://game_objects/level_props/Environments/Trashbag-Rigidbody.tscn" id="20_6f43n"]
 [ext_resource type="PackedScene" uid="uid://euwdufdc006u" path="res://game_objects/level_props/Environments/prop_trashbin_deco.tscn" id="21_4bxfy"]
 [ext_resource type="PackedScene" uid="uid://c73gj5qwllm6h" path="res://game_objects/level_props/Environments/prop_trashbag2.tscn" id="22_aa05g"]
 [ext_resource type="PackedScene" uid="uid://plwblblc28rh" path="res://game_objects/level_props/Environments/prop_beacon_up.tscn" id="23_0qj6g"]
@@ -43,15 +41,11 @@
 
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
-background_texture = ExtResource("2_hjnex")
-background_tint = Color(1, 1, 1, 0.36078432)
-background_scale = 1.55
-background_offset_y = -24.0
-background_parallax = Vector2(0.2, 0)
 level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
-position = Vector2(256, -64)
+position = Vector2(256, -112)
+scale = Vector2(1.6000012, 1.6000012)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=875568265]
 zoom = Vector2(0.5, 0.5)
@@ -314,25 +308,36 @@ position = Vector2(9920, -128)
 [node name="Narrative" type="Node2D" parent="." unique_id=1838560284]
 
 [node name="SignMove" parent="Narrative" unique_id=2069248579 instance=ExtResource("15_8gb8o")]
-position = Vector2(340, -390)
-sign_text = "[A / D] Gerak"
+position = Vector2(560, -424)
+sign_text = "Tekan [A / D] 
+Untuk Bergerak"
 
 [node name="SignJump" parent="Narrative" unique_id=1303125092 instance=ExtResource("15_8gb8o")]
-position = Vector2(1024, -460)
-sign_text = "[W] Lompat"
+position = Vector2(1240, -368)
+sign_text = "[W] Untuk Lompat"
 
 [node name="SignDash" parent="Narrative" unique_id=1604793146 instance=ExtResource("15_8gb8o")]
-position = Vector2(2240, -480)
+position = Vector2(2264, -174)
 sign_text = "[W + SHIFT] Air Dash di Udara"
 
 [node name="SignShoot" parent="Narrative" unique_id=1010052916 instance=ExtResource("15_8gb8o")]
-position = Vector2(3168, -420)
-sign_text = "[SPACE] Tembak Peti"
+position = Vector2(2936, -304)
+sign_text = "[SPACE] Untuk Menembak"
 
 [node name="SignBullet" parent="Narrative" unique_id=824729183 instance=ExtResource("15_8gb8o")]
-position = Vector2(4160, -280)
-sign_text = "Hati-hati Peluru!
-(Mati 2x = Kebal + Ricochet)"
+position = Vector2(3912, -368)
+sign_text = "Hati-hati Peluru!"
+font_size = 48
+
+[node name="SignBullet2" parent="Narrative" unique_id=1813937365 instance=ExtResource("15_8gb8o")]
+position = Vector2(3920, -320)
+sign_text = "(Mati 2x Akan Mendapatkan Kekebalan dan Buff)"
+font_size = 32
+
+[node name="SignBullet3" parent="Narrative" unique_id=697318311 instance=ExtResource("15_8gb8o")]
+position = Vector2(6906, -232)
+sign_text = "Awas Api!"
+font_size = 32
 
 [node name="SignFire" parent="Narrative" unique_id=451676415 instance=ExtResource("15_8gb8o")]
 position = Vector2(7424, -640)
@@ -369,14 +374,12 @@ _next_level = ExtResource("18_lhps5")
 
 [node name="TempDialogueHud" parent="." unique_id=1412372501 instance=ExtResource("19_xurej")]
 
-[node name="Trashbin" parent="." unique_id=120981774 instance=ExtResource("20_6f43n")]
-position = Vector2(561, -463)
-
 [node name="Decorations" type="Node2D" parent="." unique_id=1281353857]
 z_index = -1
 
 [node name="Trashbin1A" parent="Decorations" unique_id=1299105338 instance=ExtResource("21_4bxfy")]
-position = Vector2(120, 0)
+position = Vector2(92.99999, 8)
+scale = Vector2(0.71897876, 0.71897876)
 
 [node name="Trashbin1B" parent="Decorations" unique_id=1148780444 instance=ExtResource("21_4bxfy")]
 position = Vector2(3900, 0)
@@ -393,11 +396,9 @@ position = Vector2(4010, 0)
 [node name="Trashbag1D" parent="Decorations" unique_id=1517353776 instance=ExtResource("22_aa05g")]
 position = Vector2(11220, 0)
 
-[node name="TrashbagPhys1A" parent="Decorations" unique_id=792721328 instance=ExtResource("20_6f43n")]
-position = Vector2(620, -85)
-
 [node name="BeaconUp1A" parent="Decorations" unique_id=256625159 instance=ExtResource("23_0qj6g")]
-position = Vector2(930, 0)
+position = Vector2(955.9999, 15.000003)
+rotation = 0.025441738
 
 [node name="BeaconUp1D" parent="Decorations" unique_id=630301411 instance=ExtResource("23_0qj6g")]
 position = Vector2(10180, 0)
@@ -412,7 +413,7 @@ position = Vector2(9660, 0)
 position = Vector2(12550, 0)
 
 [node name="Cone1A_1" parent="Decorations" unique_id=736254995 instance=ExtResource("25_8gb8o")]
-position = Vector2(1850, 0)
+position = Vector2(1344, -216)
 
 [node name="Cone1A_2" parent="Decorations" unique_id=2031937959 instance=ExtResource("25_8gb8o")]
 position = Vector2(2600, 0)
@@ -434,9 +435,6 @@ position = Vector2(760, 0)
 
 [node name="CrateDeco1D" parent="Decorations" unique_id=1331437613 instance=ExtResource("30_8gb8o")]
 position = Vector2(10040, 0)
-
-[node name="Awning1A" parent="Decorations" unique_id=554387914 instance=ExtResource("32_it0ve")]
-position = Vector2(1397, -235)
 
 [node name="Awning1B" parent="Decorations" unique_id=1198319544 instance=ExtResource("32_it0ve")]
 position = Vector2(4480, -340)
@@ -463,12 +461,14 @@ z_index = -3
 
 [node name="BgHouse1A" parent="Backdrop" unique_id=1112629502 instance=ExtResource("36_56de2")]
 position = Vector2(620, 0)
+rotation = 0.061664056
 
 [node name="BgHouse1D" parent="Backdrop" unique_id=1563807198 instance=ExtResource("36_56de2")]
 position = Vector2(10750, 0)
 
 [node name="BgWall1A" parent="Backdrop" unique_id=998436891 instance=ExtResource("37_k4g6h")]
-position = Vector2(2180, 0)
+position = Vector2(2207.9998, 0.99999213)
+rotation = 0.04346826
 
 [node name="BgGarage1B" parent="Backdrop" unique_id=1778841306 instance=ExtResource("38_hlwmh")]
 position = Vector2(4480, 0)
