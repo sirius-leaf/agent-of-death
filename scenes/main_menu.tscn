@@ -117,6 +117,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_tbmy8")
 text = "Play"
 
 [node name="QuitButton" type="Button" parent="Control" unique_id=960457963]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
