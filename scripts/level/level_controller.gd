@@ -6,13 +6,14 @@ const HazardScript = preload("res://scripts/level/placeholder_hazard.gd")
 const SafehouseScript = preload("res://scripts/level/safehouse_station.gd")
 const EnemyVisualSkinScript = preload("res://scripts/level/enemy_visual_skin.gd")
 
-const PLAYER_BULLET_SCENE: PackedScene = preload("res://game_objects/player/player_bullet.tscn")
 const EXPLOSION_TEX: Texture2D = preload("res://Assets/Sprites/Effects/Explosion.png")
 const AMMO_TEX: Texture2D = preload("res://Assets/Sprites/UI/BulletAmmo.png")
 const FONT_MAIN: FontFile = preload("res://Assets/Fonts/FreckleFace-Regular.ttf")
 const UNLOCK_SFX: AudioStream = preload("res://Assets/Sounds/UI/AbilityUnlocked.wav")
 const BOOM_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/Molotov.wav")
 const ZAP_CHAIN_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/lightning-zap-2.wav")
+const FIRE_TEX: Texture2D = preload("res://Assets/Sprites/Effects/Fire2.png")
+const LASER_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/LaserBeam.wav")
 
 const TRAIT_BULLET_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Ability_KebalPeluru.png")
 const TRAIT_FIRE_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Ability_KebalApi.png")
@@ -49,6 +50,7 @@ var _toast_tween: Tween = null
 var _title_label: Label = null
 var _hud_sfx: AudioStreamPlayer = null
 var _last_mix_id_shown: String = "__init__"
+var _static_aura_tick := 0.0
 
 
 class PlatformTrimDrawer extends Node2D:
@@ -87,9 +89,12 @@ func _ready() -> void:
 	child_entered_tree.connect(_on_level_child_entered)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if show_adaptation_hud and _hud_layer != null:
 		_poll_adaptations(true)
+	_burn_enemy_shots()
+	_tick_static_aura(delta)
+
 	if show_ammo_hud and _hud_layer != null:
 		_poll_ammo_hud()
 
@@ -448,16 +453,39 @@ func _on_level_child_entered(node: Node) -> void:
 	match mix_id:
 		"explosive":
 			bullet.tree_exiting.connect(_on_explosive_bullet_exiting.bind(bullet))
+			_apply_shot_recoil(bullet.move_direction)
 		"plasma":
-			bullet.scale = Vector2(2.1, 2.1)
+			# Sinar pendek yang menembus: tebal, jarak pendek, damage ekstra, charge lama.
+			bullet.pierce = true
+			bullet.scale = Vector2(2.1, 1.5)
+			bullet._lifetime = 0.12
 			bullet.area_entered.connect(_on_plasma_bullet_hit)
-		"static_smoke":
-			bullet.modulate = Color(0.85, 0.95, 1.0, 1.0)
-			bullet.area_entered.connect(_on_static_bullet_hit.bind(bullet))
+			_play_fx_sfx(LASER_SFX, bullet.global_position, -12.0)
 		"boomerang":
-			if not bullet.has_meta("reaper_boom_clone"):
-				var dir: Vector2 = bullet.move_direction
-				bullet.tree_exiting.connect(_on_boomerang_bullet_exiting.bind(bullet, dir))
+			bullet.pierce = true
+			bullet.homing_target = _get_player()
+			bullet.return_after = 0.3
+			bullet._lifetime = 1.6
+		"static_smoke":
+			pass
+		"cremation":
+			pass
+
+
+func _get_player() -> Node2D:
+	return get_tree().get_first_node_in_group("player") as Node2D
+
+
+func _play_fx_sfx(stream: AudioStream, sfx_position: Vector2, volume_db: float) -> void:
+	if stream == null:
+		return
+	var sfx := AudioStreamPlayer2D.new()
+	sfx.stream = stream
+	sfx.global_position = sfx_position
+	sfx.volume_db = volume_db
+	sfx.finished.connect(sfx.queue_free)
+	add_child(sfx)
+	sfx.play()
 
 
 func _on_explosive_bullet_exiting(bullet: Node2D) -> void:
@@ -472,29 +500,30 @@ func _spawn_hybrid_explosion(hit_pos: Vector2) -> void:
 	var boom := Sprite2D.new()
 	boom.texture = EXPLOSION_TEX
 	boom.global_position = hit_pos
-	boom.scale = Vector2(0.22, 0.22)
+	boom.scale = Vector2(0.34, 0.34)
 	boom.z_index = 9
 	add_child(boom)
 	var tween := boom.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(boom, "scale", Vector2(0.48, 0.48), 0.24)
-	tween.tween_property(boom, "modulate:a", 0.0, 0.24)
+	tween.tween_property(boom, "scale", Vector2(0.62, 0.62), 0.26)
+	tween.tween_property(boom, "modulate:a", 0.0, 0.26)
 	tween.chain().tween_callback(boom.queue_free)
-
-	var sfx := AudioStreamPlayer2D.new()
-	sfx.stream = BOOM_SFX
-	sfx.global_position = hit_pos
-	sfx.volume_db = -14.0
-	sfx.pitch_scale = 1.35
-	sfx.finished.connect(sfx.queue_free)
-	add_child(sfx)
-	sfx.play()
+	_play_fx_sfx(BOOM_SFX, hit_pos, -14.0)
 
 	for target in get_tree().get_nodes_in_group("enemy"):
 		if not is_instance_valid(target) or not (target is Node2D):
 			continue
-		if (target as Node2D).global_position.distance_to(hit_pos) <= 180.0 and target.has_method("take_damage"):
+		if (target as Node2D).global_position.distance_to(hit_pos) <= 230.0 and target.has_method("take_damage"):
 			target.take_damage(1)
+
+
+func _apply_shot_recoil(direction: Vector2) -> void:
+	var player := _get_player()
+	if player == null or not is_instance_valid(player):
+		return
+	if not player.has_method("apply_recoil"):
+		return
+	player.apply_recoil(-direction.normalized() * 800.0, 0.25)
 
 
 func _on_plasma_bullet_hit(area: Area2D) -> void:
@@ -506,26 +535,57 @@ func _on_plasma_bullet_hit(area: Area2D) -> void:
 		area.take_damage(2)
 
 
-func _on_static_bullet_hit(area: Area2D, bullet: Area2D) -> void:
-	if not is_instance_valid(area) or not area.is_in_group("enemy"):
+func _tick_static_aura(delta: float) -> void:
+	if SafehouseScript.active_mix_id != "static_smoke":
 		return
-	if is_instance_valid(bullet):
-		if bullet.has_meta("reaper_zapped"):
-			return
-		bullet.set_meta("reaper_zapped", true)
-	var origin_pos: Vector2 = area.global_position
-	var nearest: Node2D = null
-	var best_dist: float = 320.0
-	for candidate in get_tree().get_nodes_in_group("enemy"):
-		if candidate == area or not is_instance_valid(candidate) or not (candidate is Node2D):
+	var player := _get_player()
+	if player == null or not is_instance_valid(player):
+		return
+	_static_aura_tick -= delta
+	if _static_aura_tick > 0.0:
+		return
+	_static_aura_tick = 0.6
+	for target in get_tree().get_nodes_in_group("enemy"):
+		if not is_instance_valid(target) or not (target is Node2D):
 			continue
-		var d: float = (candidate as Node2D).global_position.distance_to(origin_pos)
-		if d <= best_dist and candidate.has_method("take_damage"):
-			best_dist = d
-			nearest = candidate as Node2D
-	if nearest != null:
-		nearest.take_damage(1)
-		call_deferred("_spawn_chain_lightning", origin_pos, nearest.global_position)
+		var enemy := target as Node2D
+		if enemy.global_position.distance_to(player.global_position) > 170.0:
+			continue
+		if enemy.has_method("take_damage"):
+			enemy.take_damage(1)
+		_spawn_chain_lightning(player.global_position, enemy.global_position)
+
+
+func _burn_enemy_shots() -> void:
+	if SafehouseScript.active_mix_id != "cremation":
+		return
+	var player := _get_player()
+	if player == null or not is_instance_valid(player):
+		return
+	for child in get_tree().get_nodes_in_group("enemy_shot"):
+		if not (child is Node2D) or not is_instance_valid(child):
+			continue
+		var shot := child as Node2D
+		if shot.global_position.distance_to(player.global_position) > 140.0:
+			continue
+		_spawn_burn_fx(shot.global_position)
+		shot.queue_free()
+
+
+func _spawn_burn_fx(burn_pos: Vector2) -> void:
+	if not is_inside_tree():
+		return
+	var flame := Sprite2D.new()
+	flame.texture = FIRE_TEX
+	flame.global_position = burn_pos
+	flame.scale = Vector2(0.16, 0.16)
+	flame.z_index = 9
+	add_child(flame)
+	var tween := flame.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(flame, "scale", Vector2(0.24, 0.24), 0.2)
+	tween.tween_property(flame, "modulate:a", 0.0, 0.2)
+	tween.chain().tween_callback(flame.queue_free)
 
 
 func _spawn_chain_lightning(from_pos: Vector2, to_pos: Vector2) -> void:
@@ -541,30 +601,4 @@ func _spawn_chain_lightning(from_pos: Vector2, to_pos: Vector2) -> void:
 	var tween := line.create_tween()
 	tween.tween_property(line, "modulate:a", 0.0, 0.18)
 	tween.tween_callback(line.queue_free)
-
-	var sfx := AudioStreamPlayer2D.new()
-	sfx.stream = ZAP_CHAIN_SFX
-	sfx.global_position = to_pos
-	sfx.volume_db = -12.0
-	sfx.finished.connect(sfx.queue_free)
-	add_child(sfx)
-	sfx.play()
-
-
-func _on_boomerang_bullet_exiting(bullet: Node2D, dir: Vector2) -> void:
-	if not is_inside_tree():
-		return
-	call_deferred("_spawn_boomerang_return", bullet.global_position, -dir)
-
-
-func _spawn_boomerang_return(spawn_pos: Vector2, return_dir: Vector2) -> void:
-	if not is_inside_tree():
-		return
-	var ret_bullet: PlayerProjectile = PLAYER_BULLET_SCENE.instantiate() as PlayerProjectile
-	if ret_bullet == null:
-		return
-	ret_bullet.set_meta("reaper_boom_clone", true)
-	ret_bullet.global_position = spawn_pos
-	ret_bullet.move_direction = return_dir
-	ret_bullet.set("_lifetime", 0.45)
-	add_child(ret_bullet)
+	_play_fx_sfx(ZAP_CHAIN_SFX, to_pos, -12.0)

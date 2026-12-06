@@ -14,6 +14,7 @@ var _exploded := false
 
 
 func _ready() -> void:
+	add_to_group("enemy_shot")
 	body_entered.connect(_on_body_entered)
 
 
@@ -35,6 +36,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") or body.is_in_group("cover"):
 		_exploded = true
 		body_entered.disconnect(_on_body_entered)
+		if body.is_in_group("player") and SafehouseStation.active_mix_id == "cremation":
+			queue_free()
+			return
 		var explosion: Area2D = _explosion_scene.instantiate()
 		explosion.global_position = global_position
 

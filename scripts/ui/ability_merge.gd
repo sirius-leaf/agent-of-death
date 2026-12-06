@@ -45,12 +45,13 @@ const DESCRIPTIONS := {
 	PlayerAdapt.HazardTypes.CREMATION: "Tembakan musuh yang lewat terbakar habis.",
 }
 
-# Effect slot owned by level_controller. CREMATION has no combat effect yet.
+# Effect slot owned by level_controller, consumed by the bullet/defence code.
 const MIX_IDS := {
 	PlayerAdapt.HazardTypes.COMBUSTION: "explosive",
 	PlayerAdapt.HazardTypes.PLASMA: "plasma",
 	PlayerAdapt.HazardTypes.CRESCENT: "boomerang",
 	PlayerAdapt.HazardTypes.ION: "static_smoke",
+	PlayerAdapt.HazardTypes.CREMATION: "cremation",
 }
 
 const PANEL_TEXT_COLOR := Color(0.18, 0.18, 0.18)
@@ -63,6 +64,8 @@ const DIM_ICON_MODULATE := Color(1, 1, 1, 0.35)
 var _selected_result: int = -1
 var _preview_description: Label
 var _is_animating := false
+var _pause_owned := false
+var _animation_ticks := 0
 
 var _mono_normal: StyleBoxFlat
 var _mono_highlight: StyleBoxFlat
@@ -117,28 +120,63 @@ func _ready() -> void:
 	_preview_description.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_preview_description.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview_text.add_child(_preview_description)
+	get_viewport().size_changed.connect(_apply_layout)
+	_apply_layout()
 
 
 func _input(event: InputEvent) -> void:
-	if not _root.visible or _is_animating:
+	if not _root.visible:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
 
 
+func _process(_delta: float) -> void:
+	# Safety net: a paused tree must never outlive a hidden panel.
+	if _pause_owned and not _root.visible:
+		_release_pause()
+	if _is_animating and _animation_ticks > 0 and Time.get_ticks_msec() - _animation_ticks > 6000:
+		_is_animating = false
+		_animation_ticks = 0
+
+
 func open() -> void:
 	if _root.visible:
 		return
-	_root.visible = true
-	get_tree().paused = true
+	visible = true
+	_apply_layout()
+	_root.show()
 	_refresh()
+	_pause_game()
 
 
 func close() -> void:
-	if not _root.visible or _is_animating:
+	if not _root.visible:
 		return
+	_is_animating = false
+	_animation_ticks = 0
 	_root.visible = false
+	_release_pause()
+
+
+func _apply_layout() -> void:
+	if _root == null:
+		return
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+func _pause_game() -> void:
+	if get_tree().paused:
+		return
+	get_tree().paused = true
+	_pause_owned = true
+
+
+func _release_pause() -> void:
+	if not _pause_owned:
+		return
+	_pause_owned = false
 	get_tree().paused = false
 
 
@@ -338,8 +376,10 @@ func _on_merge_pressed() -> void:
 	if MIX_IDS.has(result):
 		SafehouseStation.active_mix_id = MIX_IDS[result]
 	_is_animating = true
+	_animation_ticks = Time.get_ticks_msec()
 	await _play_merge_animation(result)
 	_is_animating = false
+	_animation_ticks = 0
 
 
 func _play_merge_animation(result: int) -> void:

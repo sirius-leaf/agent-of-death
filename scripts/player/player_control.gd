@@ -26,6 +26,8 @@ var _is_dead := false
 var _restart_delay := 1.0
 var _dash_timer := 0.0
 var _step_timer := 0.0
+var _recoil_velocity := Vector2.ZERO
+var _recoil_lock_timer := 0.0
 
 
 func _ready() -> void:
@@ -55,43 +57,62 @@ func _move_control(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("game_jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	
-	if Input.is_action_just_pressed("game_dash") and !is_on_floor() and _dash_timer <= 0.0:
-		_dash_timer = _dash_interval + _dash_time
-	
-	if _dash_timer > 0:
-		_dash_timer -= delta
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("game_left", "game_right")
-	if direction:
-		_animated_sprite_2d.visible = true
-		_animated_sprite_2d.flip_h = sign(direction) < 0
-		_sprite_2d.visible = false
-		_sprite_2d.flip_h = sign(direction) < 0
-		
-		velocity.x = direction * (_dash_speed if _dash_timer > _dash_interval else SPEED) \
-				* (SPEED_ON_DEBUFF_MULTIPILER if is_in_smoke and \
-				PlayerAdaptManager.is_adapt_to_hazard(PlayerAdapt.HazardTypes.GAS) else 1.0)
-		
-		if _step_timer > 0:
-			_step_timer -= delta
-		else:
-			if is_on_floor():
-				_audio_stream_player_2d.play()
-			
-			_step_timer = _step_sound_interval
-	else:
+	if _recoil_lock_timer > 0.0:
+		# Combustion recoil: no walking or jumping while the shot kicks you back.
+		_recoil_lock_timer = maxf(0.0, _recoil_lock_timer - delta)
 		_animated_sprite_2d.visible = false
 		_sprite_2d.visible = true
-		
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	else:
+		# Handle jump.
+		if Input.is_action_just_pressed("game_jump") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+
+		if Input.is_action_just_pressed("game_dash") and !is_on_floor() and _dash_timer <= 0.0:
+			_dash_timer = _dash_interval + _dash_time
+
+		if _dash_timer > 0:
+			_dash_timer -= delta
+
+		var direction := Input.get_axis("game_left", "game_right")
+		if direction:
+			_animated_sprite_2d.visible = true
+			_animated_sprite_2d.flip_h = sign(direction) < 0
+			_sprite_2d.visible = false
+			_sprite_2d.flip_h = sign(direction) < 0
+
+			velocity.x = direction * (_dash_speed if _dash_timer > _dash_interval else SPEED) \
+					* (SPEED_ON_DEBUFF_MULTIPILER if is_in_smoke and \
+					PlayerAdaptManager.is_adapt_to_hazard(PlayerAdapt.HazardTypes.GAS) else 1.0)
+
+			if _step_timer > 0:
+				_step_timer -= delta
+			else:
+				if is_on_floor():
+					_audio_stream_player_2d.play()
+
+				_step_timer = _step_sound_interval
+		else:
+			_animated_sprite_2d.visible = false
+			_sprite_2d.visible = true
+
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	if _recoil_velocity != Vector2.ZERO:
+		velocity += _recoil_velocity
+		_recoil_velocity = _recoil_velocity.move_toward(Vector2.ZERO, 5000.0 * delta)
 
 	move_and_slide()
+
+
+func apply_recoil(impulse: Vector2, lock_time: float = 0.0) -> void:
+	# Latest shot owns the kick; spamming must not accumulate into flight.
+	_recoil_velocity = impulse
+	_recoil_lock_timer = maxf(_recoil_lock_timer, lock_time)
+
+
+func is_movement_locked() -> bool:
+	return _recoil_lock_timer > 0.0
 
 
 func take_damage(hazard_type: PlayerAdapt.HazardTypes) -> void:

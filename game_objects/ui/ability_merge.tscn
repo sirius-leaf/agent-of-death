@@ -23,21 +23,20 @@ border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
 
 [node name="AbilityMerge" type="CanvasLayer" unique_id=1082524754]
-layer = 30
 process_mode = 3
+layer = 30
+visible = false
 script = ExtResource("1_n1xlr")
 
 [node name="Root" type="Control" parent="." unique_id=1201845098]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Dim" type="ColorRect" parent="Root"]
+[node name="Dim" type="ColorRect" parent="Root" unique_id=95786416]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,7 +46,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.72)
 
-[node name="Panel" type="Panel" parent="Root"]
+[node name="Panel" type="Panel" parent="Root" unique_id=521978475]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -62,7 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
-[node name="Title" type="Label" parent="Root/Panel"]
+[node name="Title" type="Label" parent="Root/Panel" unique_id=629501600]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 16.0
@@ -74,7 +73,7 @@ theme_override_font_sizes/font_size = 32
 text = "MEJA KOMBINASI DEATH TRAIT"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Root/Panel"]
+[node name="Subtitle" type="Label" parent="Root/Panel" unique_id=837463565]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 60.0
@@ -86,7 +85,7 @@ theme_override_font_sizes/font_size = 18
 text = "Pilih kombinasi ability yang tersedia"
 horizontal_alignment = 1
 
-[node name="RecipeList" type="HBoxContainer" parent="Root/Panel"]
+[node name="RecipeList" type="HBoxContainer" parent="Root/Panel" unique_id=2066226798]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 94.0
@@ -95,7 +94,7 @@ offset_bottom = 222.0
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="ResultBox" type="Panel" parent="Root/Panel"]
+[node name="ResultBox" type="Panel" parent="Root/Panel" unique_id=1243238351]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 230.0
@@ -104,22 +103,22 @@ offset_bottom = 370.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_result")
 
-[node name="ResultRow" type="HBoxContainer" parent="Root/Panel/ResultBox"]
+[node name="ResultRow" type="HBoxContainer" parent="Root/Panel/ResultBox" unique_id=652013227]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
 offset_right = 722.0
 offset_bottom = 126.0
-theme_override_constants/separation = 14
 mouse_filter = 2
+theme_override_constants/separation = 14
 
-[node name="PreviewIconFrame" type="Control" parent="Root/Panel/ResultBox/ResultRow"]
+[node name="PreviewIconFrame" type="Control" parent="Root/Panel/ResultBox/ResultRow" unique_id=88059896]
 custom_minimum_size = Vector2(76, 92)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="PreviewIcon" type="TextureRect" parent="Root/Panel/ResultBox/ResultRow/PreviewIconFrame"]
+[node name="PreviewIcon" type="TextureRect" parent="Root/Panel/ResultBox/ResultRow/PreviewIconFrame" unique_id=1289353825]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -131,7 +130,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PreviewFallback" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewIconFrame"]
+[node name="PreviewFallback" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewIconFrame" unique_id=416506426]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -139,40 +138,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PreviewText" type="VBoxContainer" parent="Root/Panel/ResultBox/ResultRow"]
+[node name="PreviewText" type="VBoxContainer" parent="Root/Panel/ResultBox/ResultRow" unique_id=1964642497]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 2
 mouse_filter = 2
+theme_override_constants/separation = 2
 alignment = 1
 
-[node name="PreviewName" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText"]
+[node name="PreviewName" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText" unique_id=1114139848]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 24
 
-[node name="PreviewCategory" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText"]
+[node name="PreviewCategory" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText" unique_id=239174958]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 16
 
-[node name="PreviewIngredients" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText"]
+[node name="PreviewIngredients" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText" unique_id=802507990]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 2
 
-[node name="StatusLabel" type="Label" parent="Root/Panel"]
+[node name="StatusLabel" type="Label" parent="Root/Panel" unique_id=479417442]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 374.0
@@ -183,7 +181,7 @@ theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 2
 
-[node name="MergeButton" type="Button" parent="Root/Panel"]
+[node name="MergeButton" type="Button" parent="Root/Panel" unique_id=469972652]
 layout_mode = 0
 offset_left = 189.0
 offset_top = 402.0
@@ -194,7 +192,7 @@ theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 22
 text = "GABUNGKAN"
 
-[node name="CloseButton" type="Button" parent="Root/Panel"]
+[node name="CloseButton" type="Button" parent="Root/Panel" unique_id=1606491365]
 layout_mode = 0
 offset_left = 441.0
 offset_top = 402.0
@@ -205,7 +203,7 @@ theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 22
 text = "TUTUP"
 
-[node name="FxLayer" type="Control" parent="Root/Panel"]
+[node name="FxLayer" type="Control" parent="Root/Panel" unique_id=1063295124]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -215,7 +213,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="FxIngredientA" type="TextureRect" parent="Root/Panel/FxLayer"]
+[node name="FxIngredientA" type="TextureRect" parent="Root/Panel/FxLayer" unique_id=403808857]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 150.0
@@ -225,7 +223,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FxIngredientB" type="TextureRect" parent="Root/Panel/FxLayer"]
+[node name="FxIngredientB" type="TextureRect" parent="Root/Panel/FxLayer" unique_id=1767643584]
 layout_mode = 0
 offset_left = 524.0
 offset_top = 150.0
@@ -235,15 +233,15 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FxResultFrame" type="Control" parent="Root/Panel/FxLayer"]
-layout_mode = 0
+[node name="FxResultFrame" type="Control" parent="Root/Panel/FxLayer" unique_id=1269140396]
+anchors_preset = 0
 offset_left = 310.0
 offset_top = 110.0
 offset_right = 470.0
 offset_bottom = 323.0
 mouse_filter = 2
 
-[node name="FxResult" type="TextureRect" parent="Root/Panel/FxLayer/FxResultFrame"]
+[node name="FxResult" type="TextureRect" parent="Root/Panel/FxLayer/FxResultFrame" unique_id=324442233]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -254,7 +252,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FxResultFallback" type="Label" parent="Root/Panel/FxLayer/FxResultFrame"]
+[node name="FxResultFallback" type="Label" parent="Root/Panel/FxLayer/FxResultFrame" unique_id=1834963151]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -262,26 +260,24 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FxResultName" type="Label" parent="Root/Panel/FxLayer"]
+[node name="FxResultName" type="Label" parent="Root/Panel/FxLayer" unique_id=98739950]
 layout_mode = 0
 offset_left = 140.0
 offset_top = 342.0
 offset_right = 640.0
 offset_bottom = 382.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
-[node name="FxFlash" type="ColorRect" parent="Root/Panel/FxLayer"]
+[node name="FxFlash" type="ColorRect" parent="Root/Panel/FxLayer" unique_id=1445545839]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -291,14 +287,14 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
-[node name="MixSfx" type="AudioStreamPlayer" parent="."]
+[node name="MixSfx" type="AudioStreamPlayer" parent="." unique_id=1660258908]
 stream = ExtResource("3_mix")
 volume_db = -4.0
 
-[node name="UnlockSfx" type="AudioStreamPlayer" parent="."]
+[node name="UnlockSfx" type="AudioStreamPlayer" parent="." unique_id=58871016]
 stream = ExtResource("4_unlock")
 volume_db = -4.0
 
-[node name="ClickSfx" type="AudioStreamPlayer" parent="."]
+[node name="ClickSfx" type="AudioStreamPlayer" parent="." unique_id=1812390473]
 stream = ExtResource("5_click")
 volume_db = -6.0
