@@ -25,7 +25,7 @@ radius = 1263.4275
 
 [node name="EnemyTaser" type="Area2D" unique_id=678624461 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
 script = ExtResource("1_yyk53")
-_movement_module = NodePath("EnemyMovementModule")
+_movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
 _hit_sfx = NodePath("HitSfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039521127]
@@ -58,10 +58,6 @@ _hazard_type = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TaserArea" unique_id=282258457]
 shape = SubResource("CircleShape2D_t6glp")
 
-[node name="EnemyMovementModule" parent="." unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("4_k37ng")]
-position = Vector2(99, 0)
-_follow_player_area = NodePath("../FollowPlayerArea")
-
 [node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=955062295]
 stream = SubResource("AudioStreamRandomizer_wxtqs")
 volume_db = -14.971
@@ -70,3 +66,7 @@ volume_db = -14.971
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=1930083605]
 shape = SubResource("CircleShape2D_fxnqr")
+
+[node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("4_k37ng")]
+position = Vector2(99, 0)
+_follow_player_area = NodePath("..")

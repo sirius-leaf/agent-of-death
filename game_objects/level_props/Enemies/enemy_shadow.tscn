@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dhpmoyoww7jcq"]
+
+[ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_nawig"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_besna"]
+[ext_resource type="Script" uid="uid://b46bepessisg2" path="res://scripts/hazard/ground_hazard.gd" id="3_besna"]
+[ext_resource type="PackedScene" uid="uid://d3dyd1suq6k5g" path="res://game_objects/level_props/Enemies/Module/enemy_movement_module.tscn" id="4_ebnwt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ebnwt"]
+radius = 135.05925
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cpxkr"]
+radius = 704.05756
+
+[node name="EnemyShadow" type="Area2D" unique_id=230053222 node_paths=PackedStringArray("_movement_module") groups=["enemy"]]
+script = ExtResource("1_nawig")
+_movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144545449]
+shape = SubResource("RectangleShape2D_eowl5")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=2041682752]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="InfoLabel" type="Label" parent="." unique_id=1630219290]
+offset_left = -150.0
+offset_top = -135.0
+offset_right = 150.0
+offset_bottom = -67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_besna")
+theme_override_font_sizes/font_size = 28
+text = "[ENEMY]"
+horizontal_alignment = 1
+
+[node name="PierceArea" type="Area2D" parent="." unique_id=1457539600]
+script = ExtResource("3_besna")
+_hazard_type = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PierceArea" unique_id=1845220608]
+shape = SubResource("CircleShape2D_ebnwt")
+
+[node name="FollowPlayerArea" type="Area2D" parent="." unique_id=1588118887]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=624691615]
+shape = SubResource("CircleShape2D_cpxkr")
+
+[node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("4_ebnwt")]
+position = Vector2(99, 0)
+move_speed = 600.0
+_follow_player_area = NodePath("..")

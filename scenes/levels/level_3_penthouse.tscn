@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://cln5hiqska63" path="res://game_objects/level_props/Levels/kill_zone.tscn" id="7_bbag4"]
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="8_jaskc"]
 [ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/Enemies/placeholder_enemy.tscn" id="9_6ywxd"]
+[ext_resource type="PackedScene" uid="uid://dhpmoyoww7jcq" path="res://game_objects/level_props/Enemies/enemy_shadow.tscn" id="9_wml68"]
 [ext_resource type="PackedScene" uid="uid://bxkml0v8oequm" path="res://game_objects/level_props/Area/safehouse_station.tscn" id="10_wml68"]
 [ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/Environments/destructible_cover.tscn" id="11_avah2"]
+[ext_resource type="PackedScene" uid="uid://b3wpmy4caa5xt" path="res://game_objects/level_props/Enemies/enemy_taser.tscn" id="11_wml68"]
 [ext_resource type="PackedScene" uid="uid://chj5rcmwbhmia" path="res://game_objects/level_props/Environments/security_door.tscn" id="12_nhp73"]
 [ext_resource type="PackedScene" uid="uid://ctih4yl2h1gno" path="res://game_objects/level_props/Environments/lever.tscn" id="13_junxr"]
 [ext_resource type="PackedScene" uid="uid://bc6478ynl6f7e" path="res://game_objects/level_props/Enemies/boss_arena_gate.tscn" id="14_0dcup"]
@@ -121,48 +123,28 @@ scale = Vector2(5, 1)
 [node name="BasicEnemy3B" parent="Enemies" unique_id=357707152 instance=ExtResource("8_jaskc")]
 position = Vector2(5248, -64)
 
-[node name="Bayangan1" parent="Enemies" unique_id=132803742 instance=ExtResource("9_6ywxd")]
+[node name="Bayangan1" parent="Enemies" unique_id=230053222 instance=ExtResource("9_wml68")]
 position = Vector2(3584, -64)
-enemy_name = "BAYANGAN"
-hazard_tag = "TEBASAN"
-tint_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
 
-[node name="Bayangan2" parent="Enemies" unique_id=1228431011 instance=ExtResource("9_6ywxd")]
+[node name="Bayangan2" parent="Enemies" unique_id=1314720874 instance=ExtResource("9_wml68")]
 position = Vector2(4864, -64)
-enemy_name = "BAYANGAN"
-hazard_tag = "TEBASAN"
-tint_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
 
-[node name="BayanganAtas" parent="Enemies" unique_id=830611998 instance=ExtResource("9_6ywxd")]
-position = Vector2(7680, -448)
-enemy_name = "BAYANGAN"
-hazard_tag = "TEBASAN"
-tint_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
+[node name="BayanganAtas" parent="Enemies" unique_id=1756238846 instance=ExtResource("9_wml68")]
+position = Vector2(7681, -448)
 
 [node name="PembomBawah" parent="Enemies" unique_id=1599008271 instance=ExtResource("9_6ywxd")]
-position = Vector2(6912, -64)
-enemy_name = "PEMBOM"
-tint_color = Color(0.2, 0.101960786, 0.101960786, 1)
+position = Vector2(6694, -26)
 
 [node name="PembomAtas" parent="Enemies" unique_id=489309564 instance=ExtResource("9_6ywxd")]
 position = Vector2(7168, -448)
-enemy_name = "PEMBOM"
-tint_color = Color(0.2, 0.101960786, 0.101960786, 1)
 
-[node name="Taser3B" parent="Enemies" unique_id=1368240955 instance=ExtResource("9_6ywxd")]
-position = Vector2(7936, -64)
-enemy_name = "SATPAM TASER"
-hazard_tag = "LISTRIK"
-tint_color = Color(0.14901961, 0.14901961, 0.21960784, 1)
+[node name="Taser3B" parent="Enemies" unique_id=678624461 instance=ExtResource("11_wml68")]
+position = Vector2(7936, -65)
 
 [node name="BossTheDirector" parent="Enemies" unique_id=1340960888 instance=ExtResource("9_6ywxd")]
 position = Vector2(12800, -760)
 scale = Vector2(1.8, 1.8)
 health = 30
-enemy_name = "THE DIRECTOR"
-hazard_tag = "SEMUA FASE"
-tint_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
-is_boss = true
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=74056266]
 

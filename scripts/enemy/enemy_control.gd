@@ -4,7 +4,6 @@ extends Area2D
 @export var health: int = 12
 @export var _movement_module: EnemyMovementModule
 @export var _hit_sfx: AudioStreamPlayer2D
-@export var _separation_radius: float = 64.0
 
 
 func _ready() -> void:
