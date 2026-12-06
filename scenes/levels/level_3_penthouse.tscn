@@ -39,18 +39,25 @@
 [ext_resource type="PackedScene" uid="uid://bmijxgpe4xqtm" path="res://game_objects/level_props/Environments/bg_alley_house.tscn" id="37_theac"]
 [ext_resource type="PackedScene" uid="uid://c1xnqsga74vke" path="res://game_objects/level_props/Environments/bg_alley_house2.tscn" id="38_nv4mr"]
 [ext_resource type="PackedScene" uid="uid://bhskt2n27tgm0" path="res://game_objects/level_props/Environments/bg_alley_house3.tscn" id="39_excur"]
+[ext_resource type="PackedScene" uid="uid://cbokbpdawkp2i" path="res://game_objects/level_props/Environments/bg_storefront.tscn" id="40_5ko2c"]
+[ext_resource type="PackedScene" uid="uid://b2aitpde3fwhv" path="res://game_objects/level_props/Environments/bg_city_building1.tscn" id="41_si2n6"]
+[ext_resource type="PackedScene" uid="uid://dbe2hhguxeao0" path="res://game_objects/level_props/Environments/bg_city_building2.tscn" id="42_0fqbo"]
+[ext_resource type="PackedScene" uid="uid://di0jsfou4i54w" path="res://game_objects/level_props/Environments/bg_city_building3.tscn" id="43_rblqu"]
+[ext_resource type="PackedScene" uid="uid://cgu7vfgjmopbw" path="res://game_objects/level_props/Environments/bg_city_building4.tscn" id="44_hhx58"]
+[ext_resource type="PackedScene" uid="uid://1ma7bnqjdxl4" path="res://game_objects/level_props/Environments/bg_city_building5.tscn" id="45_rpype"]
 
 [node name="Level3Penthouse" type="Node2D" unique_id=849131955]
 script = ExtResource("1_grrev")
 background_texture = ExtResource("2_c1er5")
-background_tint = Color(0.9098039, 0.92941177, 0.9607843, 0.3764706)
-background_scale = 1.6
-background_offset_y = -32.0
-background_parallax = Vector2(0.16, 0)
+background_tint = Color(0.45, 0.5, 0.58, 0.14)
+background_scale = 2.35
+background_offset_y = -24.0
+background_parallax = Vector2(0.03, 0)
+background_mist_strength = 0.74
 level_title = "LEVEL 3: DEADLINE AT THE TOP"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_ln5ex")]
-position = Vector2(256, -64)
+position = Vector2(256, -112)
 scale = Vector2(1.04, 1.04)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=274852887]
@@ -160,7 +167,7 @@ position = Vector2(7167, -448)
 position = Vector2(7936, -65)
 
 [node name="BossTheDirector" parent="Enemies" unique_id=1068803540 instance=ExtResource("14_s1ysk")]
-position = Vector2(12800, -736)
+position = Vector2(12800, -735)
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=74056266]
 
@@ -168,31 +175,39 @@ position = Vector2(12800, -736)
 position = Vector2(896, -64)
 
 [node name="DummyUji1" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_avah2")]
-position = Vector2(1506, -96)
+position = Vector2(1506, -69)
+scale = Vector2(0.72, 0.72)
 health = 10
-cover_label = "DUMMY UJI"
+cover_label = "TARGET UJI"
+show_label = true
 
 [node name="DummyUji2" parent="Puzzles" unique_id=1789480957 instance=ExtResource("11_avah2")]
-position = Vector2(1842, -96)
+position = Vector2(1842, -69)
+scale = Vector2(0.72, 0.72)
 health = 10
-cover_label = "DUMMY UJI"
+cover_label = "TARGET UJI"
+show_label = true
 
 [node name="Pilar1" parent="Puzzles" unique_id=32558403 instance=ExtResource("11_avah2")]
-position = Vector2(4480, -96)
+position = Vector2(4480, -69)
+scale = Vector2(0.72, 0.72)
 health = 4
 cover_label = "PILAR"
 
 [node name="Pilar2" parent="Puzzles" unique_id=2012279080 instance=ExtResource("11_avah2")]
-position = Vector2(5056, -96)
+position = Vector2(5056, -69)
+scale = Vector2(0.72, 0.72)
 health = 4
 cover_label = "PILAR"
 
 [node name="BossCoverLeft" parent="Puzzles" unique_id=1432241368 instance=ExtResource("11_avah2")]
-position = Vector2(11648, -736)
+position = Vector2(11648, -709)
+scale = Vector2(0.72, 0.72)
 health = 4
 
 [node name="BossCoverRight" parent="Puzzles" unique_id=997447489 instance=ExtResource("11_avah2")]
-position = Vector2(13312, -736)
+position = Vector2(13312, -709)
+scale = Vector2(0.72, 0.72)
 health = 4
 
 [node name="DoorRoof" parent="Puzzles" unique_id=534518154 instance=ExtResource("12_nhp73")]
@@ -236,40 +251,53 @@ position = Vector2(10048, -768)
 [node name="Narrative" type="Node2D" parent="." unique_id=435605432]
 
 [node name="SignSafehouse" parent="Narrative" unique_id=2069248579 instance=ExtResource("16_28d02")]
-position = Vector2(896, -490)
-sign_text = "SAFEHOUSE — Tekan [E] di Meja untuk Gabungkan 2 Death Trait
-Uji tembakanmu di target kanan!"
-font_size = 52
+position = Vector2(896, -310)
+sign_text = "SAFEHOUSE — Tekan [E] di Meja Kombinasi
+Gabungkan 2 Death Trait & Uji di Kanan!"
+font_size = 26
 
 [node name="SignBayangan" parent="Narrative" unique_id=2135068020 instance=ExtResource("16_28d02")]
-position = Vector2(3072, -320)
-sign_text = "PENTHOUSE — Waspada Bayangan (Tebasan)"
-font_size = 52
+position = Vector2(3072, -240)
+sign_text = "AULA PENTHOUSE — Waspada Tebasan Bayangan!"
+font_size = 28
 
 [node name="SignDualPath" parent="Narrative" unique_id=1328248341 instance=ExtResource("16_28d02")]
-position = Vector2(6912, -620)
+position = Vector2(6180, -240)
 sign_text = "LOUNGE PEMBOM — Pilih Jalur Atas atau Bawah"
-font_size = 52
+font_size = 28
 
 [node name="SignBossArena" parent="Narrative" unique_id=735381901 instance=ExtResource("16_28d02")]
-position = Vector2(12480, -1500)
-sign_text = "ROOFTOP HELIPAD — BOSS: THE DIRECTOR"
-font_size = 52
+position = Vector2(10320, -860)
+sign_text = "ATAP HELIPAD — BOSS: THE DIRECTOR ->"
+font_size = 28
 
 [node name="SignWin" parent="Narrative" unique_id=1899325666 instance=ExtResource("16_28d02")]
-position = Vector2(14000, -1240)
-sign_text = "VICTORY -> MENU"
-font_size = 52
+position = Vector2(13780, -840)
+sign_text = "EKSTRAKSI HELIPAD ->"
+font_size = 28
 
 [node name="DialogueBoss" parent="Narrative" unique_id=1238901981 instance=ExtResource("17_cxbdi")]
 position = Vector2(10368, -768)
 speaker_name = "The Director"
 dialogue_lines = PackedStringArray("Kau terlambat, Jim. Jatah liburanmu resmi dibatalkan.", "Hadapi semua yang kau adaptasi — di atap inilah akhirnya!")
+focus_target = NodePath("../../Enemies/BossTheDirector")
+focus_offset = Vector2(-60, -70)
+focus_zoom = 0.8
+focus_pan_duration = 0.85
 
 [node name="DialogueSafehouse" parent="Narrative" unique_id=552856793 instance=ExtResource("17_cxbdi")]
 position = Vector2(480, -128)
-speaker_name = "Jim the Reaper"
 dialogue_lines = PackedStringArray("Akhirnya sampai di Safehouse lantai atas.", "Aku bisa menekan [E] di Meja Kombinasi untuk menggabungkan 2 Death Trait sebelum naik ke atap The Director!")
+focus_target = NodePath("../../Puzzles/SafehouseStation")
+focus_offset = Vector2(180, -80)
+focus_zoom = 0.85
+focus_pan_duration = 0.6
+
+[node name="DialogueBayangan" parent="Narrative" unique_id=1437317654 instance=ExtResource("17_cxbdi")]
+position = Vector2(2720, -128)
+dialogue_lines = PackedStringArray("Awas, agen bayangan berpisau di depan! Tebasannya sangat cepat.", "Jaga jarak dan tembak dulu — atau adaptasi dengan mati 2x agar kebal tebasan!")
+focus_target = NodePath("../../Enemies/Bayangan1")
+focus_offset = Vector2(0, -30)
 
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("18_s1ysk")]
 position = Vector2(14048, -960)
@@ -356,13 +384,37 @@ position = Vector2(10280, -640)
 z_index = -3
 
 [node name="BgHouseSafe" parent="Backdrop" unique_id=1112629502 instance=ExtResource("37_theac")]
-modulate = Color(1, 1, 1, 0.33333334)
-position = Vector2(960, 0)
+position = Vector2(901, 5)
 
 [node name="BgHouse2_3B" parent="Backdrop" unique_id=3468760 instance=ExtResource("38_nv4mr")]
-modulate = Color(1, 1, 1, 0.3137255)
 position = Vector2(4100, 0)
 
 [node name="BgHouse3_3B" parent="Backdrop" unique_id=282066332 instance=ExtResource("39_excur")]
-modulate = Color(1, 1, 1, 0.3137255)
 position = Vector2(7200, 0)
+
+[node name="BgStoreRange" parent="Backdrop" unique_id=980207355 instance=ExtResource("40_5ko2c")]
+position = Vector2(1840, 0)
+
+[node name="BgCity1_3B" parent="Backdrop" unique_id=573514393 instance=ExtResource("41_si2n6")]
+position = Vector2(2920, 0)
+
+[node name="BgSkylineArena1" parent="Backdrop" unique_id=61778869 instance=ExtResource("41_si2n6")]
+position = Vector2(11420, -490)
+
+[node name="BgCity2_3B" parent="Backdrop" unique_id=1132680768 instance=ExtResource("42_0fqbo")]
+position = Vector2(5220, 0)
+
+[node name="BgSkylineArena3" parent="Backdrop" unique_id=2058335721 instance=ExtResource("42_0fqbo")]
+position = Vector2(13460, -490)
+
+[node name="BgSkylineTerrace" parent="Backdrop" unique_id=1612846627 instance=ExtResource("43_rblqu")]
+position = Vector2(10220, -560)
+
+[node name="BgSkylineArena2" parent="Backdrop" unique_id=1352363834 instance=ExtResource("43_rblqu")]
+position = Vector2(12480, -520)
+
+[node name="BgCity4_3B" parent="Backdrop" unique_id=1354828171 instance=ExtResource("44_hhx58")]
+position = Vector2(6360, 0)
+
+[node name="BgCity5_3B" parent="Backdrop" unique_id=1702886411 instance=ExtResource("45_rpype")]
+position = Vector2(8560, 0)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtssq0m3rcki5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_luqgy"]
-[ext_resource type="Texture2D" uid="uid://bh7d22qjetcs" path="res://Assets/Sprites/Environment/Background_Store.png" id="2_eipd7"]
+[ext_resource type="Texture2D" uid="uid://c7nih4g60vhxd" path="res://Assets/Sprites/Environment/Background_Parallax.png" id="2_tatiw"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_wu5pg"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_gus1c"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_qpq2s"]
@@ -35,18 +35,25 @@
 [ext_resource type="PackedScene" uid="uid://c5qd33j2g10hj" path="res://game_objects/level_props/Environments/prop_exit_gate.tscn" id="33_iygfp"]
 [ext_resource type="PackedScene" uid="uid://cnyxvepk2dt" path="res://game_objects/level_props/Environments/bg_alley_wall.tscn" id="34_kbrkp"]
 [ext_resource type="PackedScene" uid="uid://c1xnqsga74vke" path="res://game_objects/level_props/Environments/bg_alley_house2.tscn" id="35_2gpgj"]
+[ext_resource type="PackedScene" uid="uid://b2aitpde3fwhv" path="res://game_objects/level_props/Environments/bg_city_building1.tscn" id="36_8ngqh"]
+[ext_resource type="PackedScene" uid="uid://dbe2hhguxeao0" path="res://game_objects/level_props/Environments/bg_city_building2.tscn" id="37_nd80j"]
+[ext_resource type="PackedScene" uid="uid://di0jsfou4i54w" path="res://game_objects/level_props/Environments/bg_city_building3.tscn" id="38_kbj1o"]
+[ext_resource type="PackedScene" uid="uid://cgu7vfgjmopbw" path="res://game_objects/level_props/Environments/bg_city_building4.tscn" id="39_2wfwm"]
+[ext_resource type="PackedScene" uid="uid://1ma7bnqjdxl4" path="res://game_objects/level_props/Environments/bg_city_building5.tscn" id="40_px7uh"]
+[ext_resource type="PackedScene" uid="uid://cbokbpdawkp2i" path="res://game_objects/level_props/Environments/bg_storefront.tscn" id="41_x33c8"]
 
 [node name="Level2Office" type="Node2D" unique_id=1018156118]
 script = ExtResource("1_luqgy")
-background_texture = ExtResource("2_eipd7")
-background_tint = Color(1, 1, 1, 0.25882354)
-background_scale = 0.92
-background_offset_y = -20.0
-background_parallax = Vector2(0.16, 0)
+background_texture = ExtResource("2_tatiw")
+background_tint = Color(0.5, 0.54, 0.6, 0.13)
+background_scale = 2.2
+background_offset_y = -76.0
+background_parallax = Vector2(0.035, 0)
+background_mist_strength = 0.82
 level_title = "LEVEL 2: CORPORATE MORTALITY"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_wu5pg")]
-position = Vector2(256, -64)
+position = Vector2(256, -112)
 scale = Vector2(1.04, 1.04)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=819293383]
@@ -292,27 +299,33 @@ position = Vector2(14464, -1088)
 [node name="Puzzles" type="Node2D" parent="." unique_id=1583813419]
 
 [node name="Kubikel2A_1" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_yx2te")]
-position = Vector2(1152, -96)
+position = Vector2(1152, -69)
+scale = Vector2(0.72, 0.72)
 cover_label = "KUBIKEL"
 
 [node name="Kubikel2A_2" parent="Puzzles" unique_id=1919976065 instance=ExtResource("11_yx2te")]
-position = Vector2(1920, -96)
+position = Vector2(1920, -69)
+scale = Vector2(0.72, 0.72)
 cover_label = "KUBIKEL"
 
 [node name="Kubikel2A_3" parent="Puzzles" unique_id=404792157 instance=ExtResource("11_yx2te")]
-position = Vector2(2688, -96)
+position = Vector2(2688, -69)
+scale = Vector2(0.72, 0.72)
 cover_label = "KUBIKEL"
 
 [node name="Kubikel2D_1" parent="Puzzles" unique_id=1225784936 instance=ExtResource("11_yx2te")]
-position = Vector2(11776, -1120)
+position = Vector2(11776, -1093)
+scale = Vector2(0.72, 0.72)
 cover_label = "KUBIKEL"
 
 [node name="Kubikel2D_2" parent="Puzzles" unique_id=1596479257 instance=ExtResource("11_yx2te")]
-position = Vector2(12800, -1120)
+position = Vector2(12800, -1093)
+scale = Vector2(0.72, 0.72)
 cover_label = "KUBIKEL"
 
 [node name="Kubikel2D_3" parent="Puzzles" unique_id=1836753897 instance=ExtResource("11_yx2te")]
-position = Vector2(13824, -1120)
+position = Vector2(13824, -1093)
+scale = Vector2(0.72, 0.72)
 cover_label = "KUBIKEL"
 
 [node name="DoorA" parent="Puzzles" unique_id=534518154 instance=ExtResource("12_eipd7")]
@@ -351,49 +364,57 @@ position = Vector2(11136, -1152)
 [node name="Narrative" type="Node2D" parent="." unique_id=1757787218]
 
 [node name="SignLevel2" parent="Narrative" unique_id=2069248579 instance=ExtResource("15_jghs0")]
-position = Vector2(448, -320)
-sign_text = "LEVEL 2: GEDUNG PERKANTORAN
-Pilih strategi & adaptasi di ruang kantor"
-font_size = 52
+position = Vector2(520, -240)
+sign_text = "DISTRIK PERKANTORAN
+Waspada Satpam Taser & Ventilasi Gas"
+font_size = 28
 
 [node name="SignListrik" parent="Narrative" unique_id=920056661 instance=ExtResource("15_jghs0")]
-position = Vector2(4800, -560)
-sign_text = "PANEL LISTRIK (8U)
-Jalur atas (Skill) vs Bawah (Adaptasi Listrik)"
-font_size = 52
+position = Vector2(4160, -235)
+sign_text = "LANTAI LISTRIK!
+Lompat Platform Atas / Mati 2x = Kebal Listrik"
+font_size = 26
 
 [node name="SignShaft" parent="Narrative" unique_id=1147379225 instance=ExtResource("15_jghs0")]
-position = Vector2(6656, -400)
-sign_text = "SHAFT LIFT NAIK ->"
-font_size = 52
+position = Vector2(6656, -310)
+sign_text = "SHAFT LIFT NAIK ^"
+font_size = 28
 
 [node name="SignGas" parent="Narrative" unique_id=1499605088 instance=ExtResource("15_jghs0")]
-position = Vector2(9280, -1600)
+position = Vector2(9145, -1258)
 sign_text = "KORIDOR GAS (16U)
 Mati 2x oleh Gas -> ADAPTED: GAS!"
-font_size = 52
+font_size = 28
 
 [node name="SignLift" parent="Narrative" unique_id=380183458 instance=ExtResource("15_jghs0")]
-position = Vector2(15616, -1480)
-sign_text = "LIFT MENUJU PENTHOUSE ->"
-font_size = 52
+position = Vector2(15520, -1240)
+sign_text = "Menuju Penthouse ->"
+font_size = 28
 
 [node name="DialogueLevel2" parent="Narrative" unique_id=1238901981 instance=ExtResource("16_vw1xl")]
 position = Vector2(512, -128)
 dialogue_lines = PackedStringArray("Gedung kantor ini dijaga Satpam Taser dan Petugas Ventilasi.", "Kabel listrik dan gas beracun sudah aktif — mati 2x untuk beradaptasi dan kebal!", "Naik lewat shaft lift ke Lantai 2 menuju Ruang Eksekutif.")
+focus_target = NodePath("../../Enemies/BasicEnemy2A")
+focus_offset = Vector2(120, -40)
+focus_pan_duration = 0.7
 
 [node name="DialogueElectric2B" parent="Narrative" unique_id=1809575988 instance=ExtResource("16_vw1xl")]
 position = Vector2(3840, -128)
-speaker_name = "Jim the Reaper"
 dialogue_lines = PackedStringArray("Lantai di depan penuh arus listrik! Bisa lewat platform atas... atau sengaja kesetrum 2x biar kebal listrik.")
+focus_target = NodePath("../../Hazards/Electric2B_3")
+focus_offset = Vector2(0, -90)
+focus_zoom = 0.8
 
 [node name="DialogueGas2C" parent="Narrative" unique_id=2045713566 instance=ExtResource("16_vw1xl")]
 position = Vector2(7560, -1152)
-speaker_name = "Jim the Reaper"
 dialogue_lines = PackedStringArray("Koridor ventilasi ini bocor gas beracun 16 meter penuh. Saatnya pakai taktik andalan: mati 2x lalu jalan santai!")
+focus_target = NodePath("../../Hazards/Gas2C_4")
+focus_offset = Vector2(-100, -70)
+focus_zoom = 0.8
+focus_pan_duration = 0.7
 
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("17_hsefi")]
-position = Vector2(16000, -1408)
+position = Vector2(16000, -1280)
 _next_level = ExtResource("18_wu5pg")
 
 [node name="TempDialogueHud" parent="." unique_id=1412372501 instance=ExtResource("19_itoqd")]
@@ -479,9 +500,49 @@ position = Vector2(7540, -1024)
 z_index = -3
 
 [node name="BgWall2A" parent="Backdrop" unique_id=998436891 instance=ExtResource("34_kbrkp")]
-modulate = Color(1, 1, 1, 0.25882354)
-position = Vector2(750, 0)
+position = Vector2(9020, -1024)
 
 [node name="BgHouse2_2D" parent="Backdrop" unique_id=3468760 instance=ExtResource("35_2gpgj")]
-modulate = Color(1, 1, 1, 0.22745098)
-position = Vector2(15100, -1024)
+position = Vector2(15520, -1024)
+
+[node name="BgCity1_2A" parent="Backdrop" unique_id=573514393 instance=ExtResource("36_8ngqh")]
+position = Vector2(894, -3)
+
+[node name="BgShaftLow" parent="Backdrop" unique_id=1212064572 instance=ExtResource("36_8ngqh")]
+position = Vector2(6820, -180)
+
+[node name="BgCity1_2D" parent="Backdrop" unique_id=1724560318 instance=ExtResource("36_8ngqh")]
+position = Vector2(12480, -1024)
+
+[node name="BgCity2_2A" parent="Backdrop" unique_id=1132680768 instance=ExtResource("37_nd80j")]
+position = Vector2(2534, 0)
+
+[node name="BgCity2_2C" parent="Backdrop" unique_id=132019322 instance=ExtResource("37_nd80j")]
+position = Vector2(7760, -1024)
+
+[node name="BgCity2_2D" parent="Backdrop" unique_id=1277050267 instance=ExtResource("37_nd80j")]
+position = Vector2(14620, -1024)
+
+[node name="BgCity3_2B" parent="Backdrop" unique_id=1612846627 instance=ExtResource("38_kbj1o")]
+position = Vector2(4800, 0)
+
+[node name="BgCity3_2D" parent="Backdrop" unique_id=184876679 instance=ExtResource("38_kbj1o")]
+position = Vector2(11400, -1024)
+
+[node name="BgCity4_2A" parent="Backdrop" unique_id=1354828171 instance=ExtResource("39_2wfwm")]
+position = Vector2(3540, 0)
+
+[node name="BgShaftHigh" parent="Backdrop" unique_id=728105756 instance=ExtResource("39_2wfwm")]
+position = Vector2(6820, -780)
+
+[node name="BgCity4_2D" parent="Backdrop" unique_id=1679291405 instance=ExtResource("39_2wfwm")]
+position = Vector2(13560, -1024)
+
+[node name="BgCity5_2B" parent="Backdrop" unique_id=1702886411 instance=ExtResource("40_px7uh")]
+position = Vector2(5860, 0)
+
+[node name="BgCity5_2C" parent="Backdrop" unique_id=788717138 instance=ExtResource("40_px7uh")]
+position = Vector2(10180, -1024)
+
+[node name="BgStore2A" parent="Backdrop" unique_id=980207355 instance=ExtResource("41_x33c8")]
+position = Vector2(1560, 0)

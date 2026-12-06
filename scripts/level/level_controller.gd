@@ -27,13 +27,15 @@ static var _last_titled_scene: String = ""
 static var _announced_traits: Dictionary = {}
 
 @export var background_color: Color = Color(1.0, 1.0, 1.0, 1.0)
-@export var enable_parallax: bool = false
+@export var enable_parallax: bool = true
 @export var background_texture: Texture2D
-@export var background_tint: Color = Color(1.0, 1.0, 1.0, 0.30)
-@export var background_scale: float = 2.6
-@export var background_offset_y: float = -180.0
-@export var background_parallax: Vector2 = Vector2(0.25, 0.05)
+@export var background_tint: Color = Color(0.54, 0.57, 0.62, 0.14)
+@export var background_scale: float = 2.1
+@export var background_offset_y: float = -64.0
+@export var background_parallax: Vector2 = Vector2(0.04, 0.0)
 @export var background_ignore_camera_zoom: bool = true
+@export_range(0.0, 1.0, 0.05) var background_mist_strength: float = 0.78
+@export var background_sky_haze: bool = true
 @export var level_title: String = ""
 @export var dress_platforms: bool = true
 @export var show_adaptation_hud: bool = true
@@ -158,6 +160,27 @@ func _build_platform_trim() -> void:
 	drawer.queue_redraw()
 
 
+class SkyCloudsDrawer extends Node2D:
+	func _draw() -> void:
+		var fill_col := Color(0.86, 0.89, 0.93, 0.32)
+		var stroke_col := Color(0.32, 0.35, 0.40, 0.16)
+		var clouds: Array[Array] = [
+			[Vector2(180.0, 68.0), 115.0, 22.0],
+			[Vector2(590.0, 106.0), 145.0, 26.0],
+			[Vector2(1020.0, 58.0), 105.0, 20.0],
+			[Vector2(1410.0, 96.0), 130.0, 24.0],
+		]
+		for c in clouds:
+			var p: Vector2 = c[0] as Vector2
+			var w: float = float(c[1])
+			var h: float = float(c[2])
+			draw_circle(p + Vector2(-w * 0.28, h * 0.15), h * 0.85, fill_col)
+			draw_circle(p + Vector2(0.0, -h * 0.10), h * 1.15, fill_col)
+			draw_circle(p + Vector2(w * 0.28, h * 0.15), h * 0.80, fill_col)
+			draw_line(p + Vector2(-w * 0.55, h * 0.65), p + Vector2(w * 0.55, h * 0.65), stroke_col, 2.5)
+			draw_arc(p + Vector2(0.0, -h * 0.10), h * 1.15, PI * 1.10, PI * 1.90, 14, stroke_col, 2.0, true)
+
+
 func _setup_background() -> void:
 	var bg_layer := CanvasLayer.new()
 	bg_layer.layer = -10
@@ -167,6 +190,30 @@ func _setup_background() -> void:
 	bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_layer.add_child(bg_rect)
+
+	if enable_parallax and background_sky_haze:
+		var sky_grad := Gradient.new()
+		sky_grad.colors = PackedColorArray([
+			Color(0.91, 0.93, 0.96, 1.0),
+			Color(0.97, 0.98, 0.99, 1.0),
+			background_color,
+		])
+		sky_grad.offsets = PackedFloat32Array([0.0, 0.42, 0.85])
+		var sky_tex := GradientTexture2D.new()
+		sky_tex.gradient = sky_grad
+		sky_tex.fill_from = Vector2(0.5, 0.0)
+		sky_tex.fill_to = Vector2(0.5, 1.0)
+		sky_tex.width = 4
+		sky_tex.height = 128
+		var sky_rect := TextureRect.new()
+		sky_rect.name = "SkyGradient"
+		sky_rect.texture = sky_tex
+		sky_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sky_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sky_rect.stretch_mode = TextureRect.STRETCH_SCALE
+		sky_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg_layer.add_child(sky_rect)
+
 	add_child(bg_layer)
 
 	if not enable_parallax or background_texture == null:
@@ -177,13 +224,24 @@ func _setup_background() -> void:
 	parallax_bg.name = "LevelParallaxBackground"
 	parallax_bg.scroll_ignore_camera_zoom = background_ignore_camera_zoom
 
+	if background_sky_haze:
+		var clouds_layer := ParallaxLayer.new()
+		clouds_layer.name = "FarCloudsLayer"
+		clouds_layer.motion_scale = Vector2(0.015, 0.0)
+		clouds_layer.motion_mirroring = Vector2(1600.0, 0.0)
+		var clouds_drawer := SkyCloudsDrawer.new()
+		clouds_drawer.name = "SkyCloudsDrawer"
+		clouds_layer.add_child(clouds_drawer)
+		parallax_bg.add_child(clouds_layer)
+
 	var tile_w: float = float(background_texture.get_width()) * background_scale
-	var min_span: float = 1280.0 if background_ignore_camera_zoom else 2560.0
+	var min_span: float = 2200.0 if background_ignore_camera_zoom else 3600.0
 	var tile_count: int = maxi(2, int(ceil(min_span / maxf(tile_w, 1.0))))
 
 	var parallax_layer := ParallaxLayer.new()
 	parallax_layer.name = "CityLayer"
-	parallax_layer.motion_scale = background_parallax
+	# Lock vertical motion to 0 so jumping never causes dizzying background bounce.
+	parallax_layer.motion_scale = Vector2(clampf(background_parallax.x, 0.0, 0.08), 0.0)
 	parallax_layer.motion_mirroring = Vector2(tile_w * float(tile_count), 0.0)
 
 	for i in range(tile_count):
@@ -198,6 +256,34 @@ func _setup_background() -> void:
 
 	parallax_bg.add_child(parallax_layer)
 	add_child(parallax_bg)
+
+	if background_mist_strength > 0.01:
+		var mist_layer := CanvasLayer.new()
+		mist_layer.layer = -8
+		mist_layer.name = "LevelAtmosphereVeil"
+		var mist_grad := Gradient.new()
+		mist_grad.colors = PackedColorArray([
+			Color(background_color.r, background_color.g, background_color.b, 0.0),
+			Color(background_color.r, background_color.g, background_color.b, 0.18 * background_mist_strength),
+			Color(background_color.r, background_color.g, background_color.b, 0.78 * background_mist_strength),
+			Color(background_color.r, background_color.g, background_color.b, 0.94 * background_mist_strength),
+		])
+		mist_grad.offsets = PackedFloat32Array([0.0, 0.36, 0.66, 1.0])
+		var mist_tex := GradientTexture2D.new()
+		mist_tex.gradient = mist_grad
+		mist_tex.fill_from = Vector2(0.5, 0.0)
+		mist_tex.fill_to = Vector2(0.5, 1.0)
+		mist_tex.width = 4
+		mist_tex.height = 128
+		var mist_rect := TextureRect.new()
+		mist_rect.name = "HorizonMist"
+		mist_rect.texture = mist_tex
+		mist_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mist_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mist_rect.stretch_mode = TextureRect.STRETCH_SCALE
+		mist_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		mist_layer.add_child(mist_rect)
+		add_child(mist_layer)
 
 
 func _restore_checkpoint() -> void:

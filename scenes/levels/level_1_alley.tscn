@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxsrmrg2kb0b5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_6xikn"]
+[ext_resource type="Texture2D" uid="uid://c7nih4g60vhxd" path="res://Assets/Sprites/Environment/Background_Parallax.png" id="2_k4g6h"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_lhps5"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_aa05g"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_6f43n"]
@@ -37,10 +38,17 @@
 [ext_resource type="PackedScene" uid="uid://cnyxvepk2dt" path="res://game_objects/level_props/Environments/bg_alley_wall.tscn" id="37_k4g6h"]
 [ext_resource type="PackedScene" uid="uid://jdwcvvw36yjh" path="res://game_objects/level_props/Environments/bg_alley_garage.tscn" id="38_hlwmh"]
 [ext_resource type="PackedScene" uid="uid://bhskt2n27tgm0" path="res://game_objects/level_props/Environments/bg_alley_house3.tscn" id="39_c832b"]
+[ext_resource type="PackedScene" uid="uid://cbokbpdawkp2i" path="res://game_objects/level_props/Environments/bg_storefront.tscn" id="40_hlwmh"]
 [ext_resource type="PackedScene" uid="uid://c1xnqsga74vke" path="res://game_objects/level_props/Environments/bg_alley_house2.tscn" id="40_rjvcp"]
+[ext_resource type="PackedScene" uid="uid://b2aitpde3fwhv" path="res://game_objects/level_props/Environments/bg_city_building1.tscn" id="41_c832b"]
+[ext_resource type="PackedScene" uid="uid://1ma7bnqjdxl4" path="res://game_objects/level_props/Environments/bg_city_building5.tscn" id="42_rjvcp"]
 
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
+background_texture = ExtResource("2_k4g6h")
+background_scale = 2.05
+background_offset_y = -60.0
+background_parallax = Vector2(0.045, 0)
 level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
@@ -259,16 +267,19 @@ scale = Vector2(0.64, 0.64)
 cover_label = "PETI ATAS"
 
 [node name="Cover1B_1" parent="Puzzles" unique_id=1356127745 instance=ExtResource("11_4bxfy")]
-position = Vector2(4352, -88)
+position = Vector2(4352, -69)
+scale = Vector2(0.72, 0.72)
 health = 4
 cover_label = "PETI"
 
 [node name="Cover1B_2" parent="Puzzles" unique_id=1314109851 instance=ExtResource("11_4bxfy")]
-position = Vector2(5760, -96)
+position = Vector2(5760, -69)
+scale = Vector2(0.72, 0.72)
 cover_label = "PETI"
 
 [node name="Cover1D_Balcony" parent="Puzzles" unique_id=80205908 instance=ExtResource("11_4bxfy")]
-position = Vector2(11904, -416)
+position = Vector2(11904, -389)
+scale = Vector2(0.72, 0.72)
 cover_label = "PETI"
 
 [node name="Door1C" parent="Puzzles" unique_id=534518154 instance=ExtResource("12_aa05g")]
@@ -332,15 +343,15 @@ sign_text = "Awas Api!"
 font_size = 32
 
 [node name="SignFire" parent="Narrative" unique_id=451676415 instance=ExtResource("15_8gb8o")]
-position = Vector2(7424, -640)
+position = Vector2(7405, -229)
 sign_text = "LORONG API (15U)
 Mati 2x oleh Api -> ADAPTED: API!"
-font_size = 52
+font_size = 28
 
 [node name="SignExit" parent="Narrative" unique_id=639049959 instance=ExtResource("15_8gb8o")]
-position = Vector2(12650, -520)
-sign_text = "EXIT -> LEVEL 2"
-font_size = 52
+position = Vector2(12420, -210)
+sign_text = "Menuju Gedung Kantor ->"
+font_size = 28
 
 [node name="DialogueIntro" parent="Narrative" unique_id=1238901981 instance=ExtResource("16_okiru")]
 position = Vector2(256, -128)
@@ -349,18 +360,33 @@ dialogue_lines = PackedStringArray("Harusnya hari ini jatah liburanku... malah d
 [node name="DialogueLoseToWin" parent="Narrative" unique_id=1259608932 instance=ExtResource("16_okiru")]
 position = Vector2(6656, -128)
 dialogue_lines = PackedStringArray("Lorong api ini terlalu lebar untuk dilompati. Jangan buang tenaga.", "Ingat aturan mainnya: mati 2x oleh serangan yang sama membuka kekebalan (Death Trait).", "Kadang kita memang harus kalah dulu supaya bisa menang. Coba masuk ke apinya.")
+focus_target = NodePath("../../Hazards/Fire1C_5")
+focus_offset = Vector2(0, -80)
+focus_zoom = 0.8
+focus_pan_duration = 0.7
 
 [node name="DialogueShoot" parent="Narrative" unique_id=1654680901 instance=ExtResource("16_okiru")]
 position = Vector2(3008, -256)
 dialogue_lines = PackedStringArray("Peti-peti ini menghalangi jalan masuk koridor.", "Tekan [SPACE] untuk menembak peti sampai hancur.")
+focus_target = NodePath("../../Puzzles/Cover1A_Bottom")
+focus_offset = Vector2(0, -60)
+focus_zoom = 0.86
+focus_pan_duration = 0.55
 
 [node name="DialogueEnemy" parent="Narrative" unique_id=134025177 instance=ExtResource("16_okiru")]
 position = Vector2(3648, -128)
 dialogue_lines = PackedStringArray("Ada penembak di depan. Berlindung di balik peti atau tembak balik!", "Kalau tertembak mati 2x, kamu akan beradaptasi dan jadi kebal peluru.")
+focus_target = NodePath("../../Enemies/BasicEnemy1B_1")
+focus_offset = Vector2(0, -30)
+focus_pan_duration = 0.7
 
 [node name="DialogueExit" parent="Narrative" unique_id=2141841719 instance=ExtResource("16_okiru")]
 position = Vector2(9920, -128)
 dialogue_lines = PackedStringArray("Mantap, gerbang terbuka! Sekarang bereskan halaman belakang dan lanjut ke Gedung Perkantoran.")
+focus_target = NodePath("../../Enemies/BasicEnemy1D_Floor")
+focus_offset = Vector2(80, -80)
+focus_zoom = 0.82
+focus_pan_duration = 0.7
 
 [node name="WinArea" parent="." unique_id=2093258936 instance=ExtResource("17_g6yi2")]
 position = Vector2(12800, -384)
@@ -471,13 +497,13 @@ position = Vector2(2207.9998, 0.99999213)
 rotation = 0.04346826
 
 [node name="BgGarage1B" parent="Backdrop" unique_id=1778841306 instance=ExtResource("38_hlwmh")]
-position = Vector2(4480, 0)
+position = Vector2(5035, 21)
 
 [node name="BgGarage1C" parent="Backdrop" unique_id=352535523 instance=ExtResource("38_hlwmh")]
 position = Vector2(8650, 0)
 
 [node name="BgHouse3_1B" parent="Backdrop" unique_id=282066332 instance=ExtResource("39_c832b")]
-position = Vector2(5750, 0)
+position = Vector2(6077, 8)
 
 [node name="BgHouse2_1C" parent="Backdrop" unique_id=3468760 instance=ExtResource("40_rjvcp")]
 position = Vector2(7550, 0)
@@ -486,5 +512,18 @@ position = Vector2(7550, 0)
 position = Vector2(12150, 0)
 
 [node name="BgHouse3_1A" parent="Backdrop" unique_id=270049767 instance=ExtResource("39_c832b")]
-position = Vector2(3386, 23)
+position = Vector2(3993, 20)
 scale = Vector2(1.2000098, 1.2000098)
+
+[node name="BgStorefront1A" parent="Backdrop" unique_id=980207355 instance=ExtResource("40_hlwmh")]
+position = Vector2(1345, -205)
+scale = Vector2(0.8, 0.8)
+
+[node name="BgStorefront1C" parent="Backdrop" unique_id=1880735793 instance=ExtResource("40_hlwmh")]
+position = Vector2(9720, 0)
+
+[node name="BgCity1_1B" parent="Backdrop" unique_id=573514393 instance=ExtResource("41_c832b")]
+position = Vector2(6520, 0)
+
+[node name="BgCity5_1D" parent="Backdrop" unique_id=1702886411 instance=ExtResource("42_rjvcp")]
+position = Vector2(11480, 0)
