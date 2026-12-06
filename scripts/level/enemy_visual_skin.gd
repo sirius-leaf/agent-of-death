@@ -20,7 +20,7 @@ var _player_ref: Node2D = null
 
 var _variant: String = "shoot"
 var _action_tex: Texture2D = TEX_SHOOT
-var _action_scale: float = 0.205
+var _action_scale: float = 0.21
 var _is_melee: bool = false
 
 var _max_hp: int = 12
@@ -45,7 +45,7 @@ func _ready() -> void:
 	_sprite.name = "SkinSprite"
 	_sprite.position = Vector2(0.0, -12.0)
 	_sprite.texture = TEX_STAND
-	_sprite.scale = Vector2(0.24, 0.24)
+	_sprite.scale = Vector2(0.21, 0.21)
 	add_child(_sprite)
 
 	if "health" in _enemy:
@@ -69,32 +69,32 @@ func _detect_variant() -> void:
 	if key.contains("molotov"):
 		_variant = "molotov"
 		_action_tex = TEX_MOLOTOV
-		_action_scale = 0.24
+		_action_scale = 0.21
 		_is_melee = false
 	elif key.contains("taser"):
 		_variant = "taser"
 		_action_tex = TEX_TASER
-		_action_scale = 0.24
+		_action_scale = 0.21
 		_is_melee = true
 	elif key.contains("gas"):
 		_variant = "gas"
 		_action_tex = TEX_GAS
-		_action_scale = 0.24
+		_action_scale = 0.21
 		_is_melee = false
 	elif key.contains("shadow") or key.contains("bayangan") or key.contains("knife"):
 		_variant = "knife"
 		_action_tex = TEX_KNIFE
-		_action_scale = 0.205
+		_action_scale = 0.21
 		_is_melee = true
 	elif key.contains("bomb") or key.contains("pembom"):
 		_variant = "bomb"
 		_action_tex = TEX_BOMB
-		_action_scale = 0.24
+		_action_scale = 0.21
 		_is_melee = false
 	else:
 		_variant = "shoot"
 		_action_tex = TEX_SHOOT
-		_action_scale = 0.205
+		_action_scale = 0.21
 		_is_melee = false
 
 
@@ -152,14 +152,14 @@ func _process(delta: float) -> void:
 			_attack_pose_timer = 0.25
 
 	var tex: Texture2D = TEX_STAND
-	var base_scale: float = 0.24
+	var base_scale: float = 0.21
 	if _attack_pose_timer > 0.0:
 		tex = _action_tex
 		base_scale = _action_scale
 	elif absf(dx) > 0.35:
 		_run_time += delta * 7.5
 		tex = TEX_RUN1 if int(floorf(_run_time)) % 2 == 0 else TEX_RUN2
-		base_scale = 0.24
+		base_scale = 0.21
 
 	_sprite.texture = tex
 	var punch: float = 1.0 + _hit_flash * 0.08

@@ -45,10 +45,10 @@ level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
 position = Vector2(256, -112)
-scale = Vector2(1.6000012, 1.6000012)
+scale = Vector2(1.04, 1.04)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=875568265]
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(0.9, 0.9)
 script = ExtResource("3_aa05g")
 
 [node name="BgmPlayer" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=765164678]
@@ -85,7 +85,7 @@ position = Vector2(4800, 64)
 scale = Vector2(25, 1)
 
 [node name="Ceiling1B" parent="Environment" unique_id=270121678 instance=ExtResource("6_hv42m")]
-position = Vector2(4864, -512)
+position = Vector2(4864, -571)
 scale = Vector2(24, 1)
 
 [node name="Floor1C" parent="Environment" unique_id=370314402 instance=ExtResource("6_hv42m")]
@@ -263,15 +263,17 @@ health = 8
 [node name="Puzzles" type="Node2D" parent="." unique_id=2127238794]
 
 [node name="Cover1A_Bottom" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_4bxfy")]
-position = Vector2(3328, -96)
+position = Vector2(3344, -56.000004)
+scale = Vector2(0.67999023, 0.67999023)
 cover_label = "PETI KAYU"
 
 [node name="Cover1A_Top" parent="Puzzles" unique_id=1146602764 instance=ExtResource("11_4bxfy")]
-position = Vector2(3328, -288)
+position = Vector2(3344, -168)
+scale = Vector2(0.64, 0.64)
 cover_label = "PETI ATAS"
 
 [node name="Cover1B_1" parent="Puzzles" unique_id=1356127745 instance=ExtResource("11_4bxfy")]
-position = Vector2(4352, -96)
+position = Vector2(4352, -88)
 health = 4
 cover_label = "PETI"
 
@@ -383,6 +385,7 @@ scale = Vector2(0.71897876, 0.71897876)
 
 [node name="Trashbin1B" parent="Decorations" unique_id=1148780444 instance=ExtResource("21_4bxfy")]
 position = Vector2(3900, 0)
+scale = Vector2(0.64, 0.64)
 
 [node name="Trashbin1D" parent="Decorations" unique_id=1916171760 instance=ExtResource("21_4bxfy")]
 position = Vector2(11120, 0)
@@ -391,7 +394,8 @@ position = Vector2(11120, 0)
 position = Vector2(200, 0)
 
 [node name="Trashbag1B" parent="Decorations" unique_id=314022349 instance=ExtResource("22_aa05g")]
-position = Vector2(4010, 0)
+position = Vector2(4008, 11.000001)
+scale = Vector2(0.72, 0.72)
 
 [node name="Trashbag1D" parent="Decorations" unique_id=1517353776 instance=ExtResource("22_aa05g")]
 position = Vector2(11220, 0)
@@ -407,7 +411,8 @@ position = Vector2(10180, 0)
 position = Vector2(1551, -202)
 
 [node name="BeaconRight1C" parent="Decorations" unique_id=1120426157 instance=ExtResource("24_jvp1l")]
-position = Vector2(9660, 0)
+position = Vector2(9656, 13.000002)
+rotation = 0.047890503
 
 [node name="BeaconRightExit" parent="Decorations" unique_id=641710069 instance=ExtResource("24_jvp1l")]
 position = Vector2(12550, 0)
@@ -422,7 +427,8 @@ position = Vector2(2600, 0)
 position = Vector2(4800, 0)
 
 [node name="Hydrant1A" parent="Decorations" unique_id=1848615757 instance=ExtResource("26_okiru")]
-position = Vector2(3160, 0)
+position = Vector2(3160.0002, 8.999999)
+scale = Vector2(0.68, 0.68)
 
 [node name="Hydrant1C" parent="Decorations" unique_id=1109489319 instance=ExtResource("26_okiru")]
 position = Vector2(6900, 0)
@@ -431,10 +437,10 @@ position = Vector2(6900, 0)
 position = Vector2(6780, 0)
 
 [node name="CrateDeco1A" parent="Decorations" unique_id=882589028 instance=ExtResource("30_8gb8o")]
-position = Vector2(760, 0)
+position = Vector2(1152, -158)
 
 [node name="CrateDeco1D" parent="Decorations" unique_id=1331437613 instance=ExtResource("30_8gb8o")]
-position = Vector2(10040, 0)
+position = Vector2(10040, 48)
 
 [node name="Awning1B" parent="Decorations" unique_id=1198319544 instance=ExtResource("32_it0ve")]
 position = Vector2(4480, -340)
@@ -443,10 +449,12 @@ position = Vector2(4480, -340)
 position = Vector2(11776, -600)
 
 [node name="Plant1B" parent="Decorations" unique_id=725742923 instance=ExtResource("33_ek2th")]
-position = Vector2(3520, 0)
+position = Vector2(3511.9998, 12.999999)
+scale = Vector2(0.84000003, 0.84000003)
 
 [node name="Plant1D" parent="Decorations" unique_id=1742603924 instance=ExtResource("33_ek2th")]
-position = Vector2(9780, 0)
+position = Vector2(9776.001, 11)
+scale = Vector2(0.83996093, 0.83996093)
 
 [node name="BeaconLeftDoor1C" parent="Decorations" unique_id=687615030 instance=ExtResource("34_y2l8i")]
 position = Vector2(9220, 0)
@@ -486,4 +494,5 @@ position = Vector2(7550, 0)
 position = Vector2(12150, 0)
 
 [node name="BgHouse3_1A" parent="Backdrop" unique_id=270049767 instance=ExtResource("39_c832b")]
-position = Vector2(3320, 0)
+position = Vector2(3386, 23)
+scale = Vector2(1.2000098, 1.2000098)
