@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bbtpfkshox8fh"
+path="res://.godot/imported/Confused and Angry Robots.mp3-9fedfb4be3dfc17157998f7aeec39f6d.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Music/Confused and Angry Robots.mp3"
+dest_files=["res://.godot/imported/Confused and Angry Robots.mp3-9fedfb4be3dfc17157998f7aeec39f6d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
