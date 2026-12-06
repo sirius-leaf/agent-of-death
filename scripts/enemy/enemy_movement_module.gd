@@ -13,7 +13,7 @@ var _player_position: Vector2
 var _start_pos_x: float
 var _is_colliding_with_wall := false
 
-var _player_node: Node2D = null
+var player_node: Node2D = null
 
 
 func _ready() -> void:
@@ -29,16 +29,16 @@ func _ready() -> void:
 		_follow_player_area.body_entered.connect(_on_follow_area_body_entered)
 		_follow_player_area.body_exited.connect(_on_follow_area_body_exited)
 	else:
-		_player_node = get_tree().get_first_node_in_group("player")
+		player_node = get_tree().get_first_node_in_group("player")
 		
 
 
 func _process(delta: float) -> void:
-	if !_player_node:
+	if !player_node:
 		move_direction_x = 0.0
 		return
 	
-	_player_position = _player_node.global_position
+	_player_position = player_node.global_position
 	move_direction_x = sign(_player_position.x - global_position.x) * (1.0 if !_is_colliding_with_wall and _ground_ray.is_colliding() else 0.0)
 	position.x = _start_pos_x * sign(_player_position.x - global_position.x)
 
@@ -55,9 +55,9 @@ func _on_object_exited(object: Node2D) -> void:
 
 func _on_follow_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		_player_node = body
+		player_node = body
 
 
 func _on_follow_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		_player_node = null
+		player_node = null

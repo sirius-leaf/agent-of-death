@@ -34,7 +34,7 @@ script = ExtResource("1_grrev")
 level_title = "LEVEL 3: DEADLINE AT THE TOP"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_ln5ex")]
-position = Vector2(256, -64)
+position = Vector2(2537, -65)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=274852887]
 zoom = Vector2(0.5, 0.5)

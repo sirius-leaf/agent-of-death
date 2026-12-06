@@ -23,10 +23,11 @@ stream_2/stream = ExtResource("7_y6v7e")
 [sub_resource type="CircleShape2D" id="CircleShape2D_fxnqr"]
 radius = 1263.4275
 
-[node name="EnemyTaser" type="Area2D" unique_id=678624461 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
+[node name="EnemyTaser" type="Area2D" unique_id=678624461 node_paths=PackedStringArray("_movement_module", "_hit_sfx", "_jump_ray") groups=["enemy"]]
 script = ExtResource("1_yyk53")
 _movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
 _hit_sfx = NodePath("HitSfx")
+_jump_ray = NodePath("JumpRay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039521127]
 shape = SubResource("RectangleShape2D_eowl5")
@@ -70,3 +71,6 @@ shape = SubResource("CircleShape2D_fxnqr")
 [node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("4_k37ng")]
 position = Vector2(99, 0)
 _follow_player_area = NodePath("..")
+
+[node name="JumpRay" type="RayCast2D" parent="." unique_id=1470985680]
+target_position = Vector2(0, -688)

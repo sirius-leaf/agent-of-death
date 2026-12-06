@@ -14,9 +14,10 @@ radius = 135.05925
 [sub_resource type="CircleShape2D" id="CircleShape2D_cpxkr"]
 radius = 704.05756
 
-[node name="EnemyShadow" type="Area2D" unique_id=230053222 node_paths=PackedStringArray("_movement_module") groups=["enemy"]]
+[node name="EnemyShadow" type="Area2D" unique_id=230053222 node_paths=PackedStringArray("_movement_module", "_jump_ray") groups=["enemy"]]
 script = ExtResource("1_nawig")
 _movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
+_jump_ray = NodePath("JumpRay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144545449]
 shape = SubResource("RectangleShape2D_eowl5")
@@ -54,6 +55,9 @@ shape = SubResource("CircleShape2D_ebnwt")
 shape = SubResource("CircleShape2D_cpxkr")
 
 [node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("4_ebnwt")]
-position = Vector2(99, 0)
+position = Vector2(98, 0)
 move_speed = 600.0
 _follow_player_area = NodePath("..")
+
+[node name="JumpRay" type="RayCast2D" parent="." unique_id=2064503509]
+target_position = Vector2(0, -688)
