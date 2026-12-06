@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://djg8v5ep4kb2a"]
+
+[ext_resource type="Script" uid="uid://dvnhsip7uq2bp" path="res://scripts/hazard/molotov_explosion.gd" id="1_hiqy5"]
+[ext_resource type="Texture2D" uid="uid://db08x7qbteit0" path="res://sprites/fire.jpg" id="2_mk3nx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
+radius = 521.024
+
+[sub_resource type="Curve" id="Curve_tnqn2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_v0r0g"]
+curve = SubResource("Curve_tnqn2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t6glp"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 439.8
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -100.0
+linear_accel_max = 99.99999
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_v0r0g")
+color = Color(0.79616326, 0.42252126, 0, 1)
+
+[node name="BombExplosion" type="Area2D" unique_id=1823697308]
+script = ExtResource("1_hiqy5")
+_hazard_type = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=498212005]
+shape = SubResource("CircleShape2D_t6glp")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1669831932]
+position = Vector2(-1, 0)
+emitting = false
+amount = 48
+texture = ExtResource("2_mk3nx")
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_t6glp")

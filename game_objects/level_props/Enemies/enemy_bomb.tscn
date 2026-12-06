@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c0kffdib3k114"]
+
+[ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_h8u28"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_ruqju"]
+[ext_resource type="PackedScene" uid="uid://d3dyd1suq6k5g" path="res://game_objects/level_props/Enemies/Module/enemy_movement_module.tscn" id="3_ruqju"]
+[ext_resource type="PackedScene" uid="uid://dwleg4m1s5qeu" path="res://game_objects/level_props/Enemies/Module/enemy_shoot_module.tscn" id="4_o3anr"]
+[ext_resource type="PackedScene" uid="uid://banqt6lkcqwrv" path="res://game_objects/hazards/bomb_projectile.tscn" id="5_4boj3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ai12o"]
+radius = 1263.4275
+
+[node name="EnemyBomb" type="Area2D" unique_id=670113746 node_paths=PackedStringArray("_movement_module") groups=["enemy"]]
+script = ExtResource("1_h8u28")
+_movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1084412175]
+shape = SubResource("RectangleShape2D_eowl5")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1596494793]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="InfoLabel" type="Label" parent="." unique_id=103992415]
+offset_left = -150.0
+offset_top = -135.0
+offset_right = 150.0
+offset_bottom = -67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_ruqju")
+theme_override_font_sizes/font_size = 28
+text = "[BOMBER]"
+horizontal_alignment = 1
+
+[node name="FollowPlayerArea" type="Area2D" parent="." unique_id=1844045347]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=1728770876]
+shape = SubResource("CircleShape2D_ai12o")
+
+[node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("3_ruqju")]
+position = Vector2(98, 0)
+move_speed = 70.0
+_follow_player_area = NodePath("..")
+
+[node name="EnemyShootModule" parent="." unique_id=1020801737 instance=ExtResource("4_o3anr")]
+_projectile_scene = ExtResource("5_4boj3")
+_shoot_interval = 4.0

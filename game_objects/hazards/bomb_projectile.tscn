@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://banqt6lkcqwrv"]
+
+[ext_resource type="Script" uid="uid://b2f4ivxm8uhks" path="res://scripts/hazard/molotov_projectile.gd" id="1_3dkt3"]
+[ext_resource type="PackedScene" uid="uid://djg8v5ep4kb2a" path="res://game_objects/hazards/bomb_explosion.tscn" id="2_3dkt3"]
+[ext_resource type="Texture2D" uid="uid://cte5b2mqga25a" path="res://sprites/molotov.png" id="3_0arcl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
+radius = 27.018513
+
+[node name="MolotovProjectile" type="Area2D" unique_id=902181175]
+script = ExtResource("1_3dkt3")
+_explosion_scene = ExtResource("2_3dkt3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=570077040]
+texture = ExtResource("3_0arcl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856125009]
+shape = SubResource("CircleShape2D_t6glp")

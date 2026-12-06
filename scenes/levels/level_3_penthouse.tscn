@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ce6wlv8ihqadf" path="res://game_objects/level_props/Enemies/basic_enemy.tscn" id="8_jaskc"]
 [ext_resource type="PackedScene" uid="uid://bxn7cfr40w0n3" path="res://game_objects/level_props/Enemies/placeholder_enemy.tscn" id="9_6ywxd"]
 [ext_resource type="PackedScene" uid="uid://dhpmoyoww7jcq" path="res://game_objects/level_props/Enemies/enemy_shadow.tscn" id="9_wml68"]
+[ext_resource type="PackedScene" uid="uid://c0kffdib3k114" path="res://game_objects/level_props/Enemies/enemy_bomb.tscn" id="10_avah2"]
 [ext_resource type="PackedScene" uid="uid://bxkml0v8oequm" path="res://game_objects/level_props/Area/safehouse_station.tscn" id="10_wml68"]
 [ext_resource type="PackedScene" uid="uid://c3rflnpetcyc3" path="res://game_objects/level_props/Environments/destructible_cover.tscn" id="11_avah2"]
 [ext_resource type="PackedScene" uid="uid://b3wpmy4caa5xt" path="res://game_objects/level_props/Enemies/enemy_taser.tscn" id="11_wml68"]
@@ -132,11 +133,11 @@ position = Vector2(4864, -64)
 [node name="BayanganAtas" parent="Enemies" unique_id=1756238846 instance=ExtResource("9_wml68")]
 position = Vector2(7681, -448)
 
-[node name="PembomBawah" parent="Enemies" unique_id=1599008271 instance=ExtResource("9_6ywxd")]
-position = Vector2(6694, -26)
+[node name="PembomBawah" parent="Enemies" unique_id=670113746 instance=ExtResource("10_avah2")]
+position = Vector2(6694, -64)
 
-[node name="PembomAtas" parent="Enemies" unique_id=489309564 instance=ExtResource("9_6ywxd")]
-position = Vector2(7168, -448)
+[node name="PembomAtas" parent="Enemies" unique_id=434599027 instance=ExtResource("10_avah2")]
+position = Vector2(7167, -448)
 
 [node name="Taser3B" parent="Enemies" unique_id=678624461 instance=ExtResource("11_wml68")]
 position = Vector2(7936, -65)
