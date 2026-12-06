@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bc78sqwsniulh" path="res://Assets/Sprites/Environment/Background_AlleyHouse3.png" id="1_et0ll"]
 
 [node name="BgAlleyHouse3" type="Node2D" unique_id=282066332]
-modulate = Color(1, 1, 1, 0.56078434)
 z_index = -3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=476865267]

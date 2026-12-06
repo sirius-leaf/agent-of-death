@@ -51,7 +51,8 @@ background_parallax = Vector2(0.2, 0)
 level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
-position = Vector2(256, -64)
+position = Vector2(256, -150)
+scale = Vector2(1.7200004, 1.7200004)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=875568265]
 zoom = Vector2(0.5, 0.5)
