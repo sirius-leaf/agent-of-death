@@ -455,7 +455,6 @@ func _on_level_child_entered(node: Node) -> void:
 			bullet.tree_exiting.connect(_on_explosive_bullet_exiting.bind(bullet))
 			_apply_shot_recoil(bullet.move_direction)
 		"plasma":
-			# Sinar pendek yang menembus: tebal, jarak pendek, damage ekstra, charge lama.
 			bullet.pierce = true
 			bullet.scale = Vector2(2.1, 1.5)
 			bullet._lifetime = 0.12
