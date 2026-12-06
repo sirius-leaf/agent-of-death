@@ -9,6 +9,18 @@ const MOLOTOV_SCENE: PackedScene = preload("res://game_objects/hazards/molotov_p
 const SMOKE_SCENE: PackedScene = preload("res://game_objects/hazards/smoke_projectile.tscn")
 const BOMB_SCENE: PackedScene = preload("res://game_objects/hazards/bomb_projectile.tscn")
 const EXPLOSION_TEX: Texture2D = preload("res://Assets/Sprites/Effects/Explosion.png")
+const TEX_BOSS_STAND: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Stand.png")
+const TEX_BOSS_RUN1: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Run1.png")
+const TEX_BOSS_RUN2: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Run2.png")
+const TEX_BOSS_SHOOT: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Shoot.png")
+const TEX_BOSS_MOLOTOV: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Molotov.png")
+const TEX_BOSS_TASER: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Taser.png")
+const TEX_BOSS_GAS: Texture2D = preload("res://Assets/Sprites/Boss/Boss_ToxicSmoke.png")
+const TEX_BOSS_KNIFE: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Knife.png")
+const TEX_BOSS_BOMB: Texture2D = preload("res://Assets/Sprites/Boss/Boss_Grenade.png")
+
+const STAND_SCALE: float = 0.29
+const FRAME_SCALE: float = 0.34
 const FONT_MAIN: FontFile = preload("res://Assets/Fonts/FreckleFace-Regular.ttf")
 const HIT_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-2.wav")
 const ZAP_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/lightning-zap-1.wav")
@@ -20,11 +32,19 @@ const BOOM_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/Molot
 @export var arena_right_x: float = 13650.0
 @export var floor_y: float = -640.0
 
+@onready var _boss_sprite: Sprite2D = get_node_or_null("BossSprite")
+
 var health: int = 45
 var _active: bool = false
 var _dead: bool = false
 var _hit_flash: float = 0.0
 var _anim_time: float = 0.0
+var _prev_x: float = 0.0
+var _facing_left: bool = true
+var _run_time: float = 0.0
+var _action_tex: Texture2D = null
+var _action_scale: float = FRAME_SCALE
+var _action_timer: float = 0.0
 
 var _velocity_y: float = 0.0
 var _is_grounded: bool = true
@@ -55,7 +75,15 @@ var _warning_label: Label = null
 
 func _ready() -> void:
 	health = max_health
+	_prev_x = global_position.x
 	add_to_group("enemy")
+	if _boss_sprite == null:
+		_boss_sprite = Sprite2D.new()
+		_boss_sprite.name = "BossSprite"
+		_boss_sprite.texture = TEX_BOSS_STAND
+		_boss_sprite.position = Vector2(0.0, -12.0)
+		_boss_sprite.scale = Vector2(STAND_SCALE, STAND_SCALE)
+		add_child(_boss_sprite)
 	_sfx_player = AudioStreamPlayer2D.new()
 	_sfx_player.name = "BossSfx"
 	_sfx_player.volume_db = -6.0
@@ -83,6 +111,8 @@ func _physics_process(delta: float) -> void:
 	_anim_time += delta
 	if _hit_flash > 0.0:
 		_hit_flash = maxf(0.0, _hit_flash - delta * 6.0)
+	if _action_timer > 0.0:
+		_action_timer = maxf(0.0, _action_timer - delta)
 
 	if _player_ref == null or not is_instance_valid(_player_ref):
 		_player_ref = get_tree().get_first_node_in_group("player") as Node2D
@@ -91,6 +121,7 @@ func _physics_process(delta: float) -> void:
 		if _player_ref and _player_ref.global_position.x > 10880.0 and absf(_player_ref.global_position.x - global_position.x) < 1600.0:
 			activate_boss()
 		else:
+			_update_boss_sprite(delta)
 			queue_redraw()
 			return
 
@@ -98,6 +129,7 @@ func _physics_process(delta: float) -> void:
 	_update_attacks(delta)
 	_update_surge(delta)
 	_update_dash(delta)
+	_update_boss_sprite(delta)
 	queue_redraw()
 
 
@@ -160,10 +192,17 @@ func _update_attacks(delta: float) -> void:
 		_fire_lob_projectile(SMOKE_SCENE)
 
 
+func _trigger_pose(tex: Texture2D, scale_val: float, duration: float) -> void:
+	_action_tex = tex
+	_action_scale = scale_val
+	_action_timer = duration
+
+
 func _fire_arrow_spread() -> void:
 	var scene_root: Node = get_tree().current_scene
 	if scene_root == null or _player_ref == null:
 		return
+	_trigger_pose(TEX_BOSS_SHOOT, FRAME_SCALE, 0.50)
 	var base_dir: Vector2 = (_player_ref.global_position - global_position).normalized()
 	for angle_deg in [-14.0, 0.0, 14.0]:
 		var arrow: Area2D = ARROW_SCENE.instantiate() as Area2D
@@ -179,6 +218,12 @@ func _fire_lob_projectile(proj_scene: PackedScene) -> void:
 	var scene_root: Node = get_tree().current_scene
 	if scene_root == null or proj_scene == null or _player_ref == null:
 		return
+	if proj_scene == MOLOTOV_SCENE:
+		_trigger_pose(TEX_BOSS_MOLOTOV, FRAME_SCALE, 0.50)
+	elif proj_scene == SMOKE_SCENE:
+		_trigger_pose(TEX_BOSS_GAS, FRAME_SCALE, 0.50)
+	elif proj_scene == BOMB_SCENE:
+		_trigger_pose(TEX_BOSS_BOMB, FRAME_SCALE, 0.50)
 	var proj: Area2D = proj_scene.instantiate() as Area2D
 	if proj == null:
 		return
@@ -315,72 +360,51 @@ func _spawn_victory_bursts() -> void:
 		tween.chain().tween_callback(boom.queue_free)
 
 
+func _update_boss_sprite(delta: float) -> void:
+	if _boss_sprite == null:
+		return
+	var dx: float = global_position.x - _prev_x
+	_prev_x = global_position.x
+	if _dash_state == "dashing":
+		_facing_left = _dash_dir < 0.0
+	elif _player_ref != null and is_instance_valid(_player_ref):
+		_facing_left = _player_ref.global_position.x < global_position.x
+	elif absf(dx) > 0.25:
+		_facing_left = dx < 0.0
+	_boss_sprite.flip_h = _facing_left
+
+	var tex: Texture2D = TEX_BOSS_STAND
+	var base_scale: float = STAND_SCALE
+	if _dash_state == "telegraph" or _dash_state == "dashing":
+		tex = TEX_BOSS_KNIFE
+		base_scale = FRAME_SCALE
+	elif _surge_state == "telegraph" or _surge_state == "active":
+		tex = TEX_BOSS_TASER
+		base_scale = FRAME_SCALE
+	elif _action_timer > 0.0 and _action_tex != null:
+		tex = _action_tex
+		base_scale = _action_scale
+	elif absf(dx) > 0.35 or not _is_grounded:
+		_run_time += delta * 7.0
+		tex = TEX_BOSS_RUN1 if int(floorf(_run_time)) % 2 == 0 else TEX_BOSS_RUN2
+		base_scale = FRAME_SCALE
+
+	_boss_sprite.texture = tex
+	var punch: float = 1.0 + _hit_flash * 0.08
+	_boss_sprite.scale = Vector2(base_scale * punch, base_scale * punch)
+	if _hit_flash > 0.0:
+		var boost: float = 1.0 + _hit_flash * 1.4
+		_boss_sprite.modulate = Color(boost, boost, boost, 1.0)
+	else:
+		_boss_sprite.modulate = Color.WHITE
+
+
 func _draw() -> void:
-	var flash: bool = _hit_flash > 0.25
-	var coat_col: Color = Color.WHITE if flash else Color(0.06, 0.06, 0.06, 1.0)
-	var trim_col: Color = Color.BLACK if flash else Color.WHITE
-	var hover_bob: float = sin(_anim_time * 4.0) * 4.0
-
-	var coat_pts: PackedVector2Array = PackedVector2Array([
-		Vector2(-54.0, 96.0),
-		Vector2(-42.0, -34.0 + hover_bob),
-		Vector2(-24.0, -50.0 + hover_bob),
-		Vector2(24.0, -50.0 + hover_bob),
-		Vector2(42.0, -34.0 + hover_bob),
-		Vector2(54.0, 96.0),
-	])
-	draw_colored_polygon(coat_pts, coat_col)
-	draw_polyline(coat_pts, trim_col, 4.0, true)
-
-	# Hand-drawn diagonal coat hatching lines matching SH25's agent silhouette
-	var hatch_col: Color = Color(0.1, 0.1, 0.1, 0.35) if flash else Color(1.0, 1.0, 1.0, 0.24)
-	for hy in range(-28, 86, 16):
-		var fy: float = float(hy) + hover_bob * 0.4
-		var hw: float = lerpf(36.0, 48.0, clampf((fy + 30.0) / 116.0, 0.0, 1.0))
-		draw_line(Vector2(-hw + 8.0, fy + 10.0), Vector2(hw - 8.0, fy - 6.0), hatch_col, 2.5)
-
-	draw_rect(Rect2(-14.0, -48.0 + hover_bob, 28.0, 20.0), trim_col, true)
-	var tie_pts: PackedVector2Array = PackedVector2Array([
-		Vector2(0.0, -32.0 + hover_bob),
-		Vector2(9.0, 12.0 + hover_bob),
-		Vector2(0.0, 32.0 + hover_bob),
-		Vector2(-9.0, 12.0 + hover_bob),
-	])
-	draw_colored_polygon(tie_pts, trim_col)
-
-	var head_center: Vector2 = Vector2(0.0, -72.0 + hover_bob)
-	var face_col: Color = coat_col if flash else Color(0.96, 0.96, 0.96, 1.0)
-	var face_outline: Color = trim_col if flash else Color(0.06, 0.06, 0.06, 1.0)
-	draw_circle(head_center, 26.0, face_col)
-	draw_arc(head_center, 26.0, 0.0, TAU, 24, face_outline, 4.0, true)
-
-	# Agent sunglasses + bridge + white lens glint matching EnemyAll_Standing
-	var glass_col: Color = trim_col if flash else Color(0.06, 0.06, 0.06, 1.0)
-	var glint_col: Color = coat_col if flash else Color.WHITE
-	draw_rect(Rect2(head_center.x - 20.0, head_center.y - 7.0, 16.0, 11.0), glass_col, true)
-	draw_rect(Rect2(head_center.x + 4.0, head_center.y - 7.0, 16.0, 11.0), glass_col, true)
-	draw_line(head_center + Vector2(-5.0, -3.0), head_center + Vector2(5.0, -3.0), glass_col, 3.0)
-	draw_line(head_center + Vector2(-24.0, -4.0), head_center + Vector2(24.0, -4.0), glass_col, 2.5)
-	draw_line(head_center + Vector2(8.0, -4.0), head_center + Vector2(14.0, -1.0), glint_col, 2.0)
-
-	var halo_y: float = -108.0 + hover_bob
-	var crown_pts: PackedVector2Array = PackedVector2Array([
-		Vector2(-32.0, halo_y),
-		Vector2(-26.0, halo_y),
-		Vector2(-18.0, halo_y - 16.0),
-		Vector2(0.0, halo_y - 4.0),
-		Vector2(18.0, halo_y - 16.0),
-		Vector2(26.0, halo_y),
-		Vector2(32.0, halo_y),
-	])
-	draw_polyline(crown_pts, Color(0.06, 0.06, 0.06, 0.95), 7.5, true)
-	draw_polyline(crown_pts, trim_col, 3.5, true)
-
 	var phase: int = _get_phase()
 	if phase >= 2:
-		draw_arc(Vector2(0.0, -10.0), 76.0, 0.0, TAU, 28, Color(0.95, 0.95, 0.95, 0.45), 2.5, true)
+		draw_arc(Vector2(0.0, -10.0), 86.0, 0.0, TAU, 28, Color(0.95, 0.95, 0.95, 0.45), 2.5, true)
 	if phase >= 3:
-		draw_arc(Vector2(0.0, -10.0), 88.0, 0.0, TAU, 28, Color(0.1, 0.1, 0.1, 0.65), 3.0, true)
+		draw_arc(Vector2(0.0, -10.0), 98.0, 0.0, TAU, 28, Color(0.1, 0.1, 0.1, 0.65), 3.0, true)
 
 	if _surge_state == "telegraph" or _surge_state == "active":
 		var left_local: Vector2 = to_local(Vector2(arena_left_x, floor_y))

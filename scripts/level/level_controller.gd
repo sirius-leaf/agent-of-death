@@ -193,7 +193,10 @@ func _restore_checkpoint() -> void:
 		if player == null:
 			player = get_tree().get_first_node_in_group("player") as Node2D
 		if player != null:
-			player.global_position = CheckpointScript.get_checkpoint_pos()
+			var respawn_pos: Vector2 = CheckpointScript.get_checkpoint_pos()
+			var sy: float = absf(player.scale.y)
+			respawn_pos.y -= maxf(0.0, (sy - 1.0) * 64.0)
+			player.global_position = respawn_pos
 	else:
 		CheckpointScript.clear()
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bo28si77vju54"]
 
 [ext_resource type="Script" uid="uid://ctvk4o2cdlqo5" path="res://scripts/level/rooftop_boss_director.gd" id="1_6rboq"]
+[ext_resource type="Texture2D" uid="uid://cg74y3aibmvis" path="res://Assets/Sprites/Boss/Boss_Stand.png" id="2_0bcm3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0bcm3"]
 size = Vector2(128, 192)
@@ -10,3 +11,8 @@ script = ExtResource("1_6rboq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481015995]
 shape = SubResource("RectangleShape2D_0bcm3")
+
+[node name="BossSprite" type="Sprite2D" parent="." unique_id=322681791]
+position = Vector2(0, -12)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("2_0bcm3")
