@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://bkmad6xmww401" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-4.wav" id="5_lvguu"]
 [ext_resource type="PackedScene" uid="uid://dwleg4m1s5qeu" path="res://game_objects/level_props/Enemies/Module/enemy_shoot_module.tscn" id="6_lkb3v"]
 [ext_resource type="PackedScene" uid="uid://nke10eqhj45c" path="res://game_objects/hazards/molotov_projectile.tscn" id="7_l5q7a"]
+[ext_resource type="PackedScene" uid="uid://d3dyd1suq6k5g" path="res://game_objects/level_props/Enemies/Module/enemy_movement_module.tscn" id="8_xu6v3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
 size = Vector2(128, 128)
@@ -17,8 +18,13 @@ stream_0/stream = ExtResource("3_qpg21")
 stream_1/stream = ExtResource("4_3hdru")
 stream_2/stream = ExtResource("5_lvguu")
 
-[node name="EnemyMolotov" type="Area2D" unique_id=384579046 groups=["enemy"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_xu6v3"]
+radius = 1263.4275
+
+[node name="EnemyMolotov" type="Area2D" unique_id=384579046 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
 script = ExtResource("1_tda08")
+_movement_module = NodePath("EnemyMovementModule")
+_hit_sfx = NodePath("HitSfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202080205]
 shape = SubResource("RectangleShape2D_eowl5")
@@ -50,3 +56,13 @@ volume_db = -14.971
 [node name="EnemyShootModule" parent="." unique_id=1020801737 instance=ExtResource("6_lkb3v")]
 _projectile_scene = ExtResource("7_l5q7a")
 _shoot_interval = 2.0
+
+[node name="EnemyMovementModule" parent="." unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("8_xu6v3")]
+position = Vector2(98, 0)
+move_speed = 70.0
+_follow_player_area = NodePath("../FollowPlayerArea")
+
+[node name="FollowPlayerArea" type="Area2D" parent="." unique_id=1008805114]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=301642136]
+shape = SubResource("CircleShape2D_xu6v3")

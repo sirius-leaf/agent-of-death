@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_luqgy"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_wu5pg"]
+[ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_gus1c"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_itoqd"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_qpq2s"]
 [ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_6tw0y"]
@@ -35,7 +36,7 @@ position = Vector2(256, -64)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=819293383]
 zoom = Vector2(0.5, 0.5)
-position_smoothing_enabled = true
+script = ExtResource("3_gus1c")
 
 [node name="BgmPlayer" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=2097187878]
 stream = ExtResource("3_itoqd")

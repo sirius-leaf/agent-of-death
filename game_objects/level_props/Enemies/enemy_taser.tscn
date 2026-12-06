@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_yyk53"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_qy0qo"]
 [ext_resource type="Script" uid="uid://b46bepessisg2" path="res://scripts/hazard/ground_hazard.gd" id="3_qy0qo"]
+[ext_resource type="PackedScene" uid="uid://d3dyd1suq6k5g" path="res://game_objects/level_props/Enemies/Module/enemy_movement_module.tscn" id="4_k37ng"]
+[ext_resource type="AudioStream" uid="uid://bui84gx1d40u3" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-2.wav" id="5_yapey"]
+[ext_resource type="AudioStream" uid="uid://cbh1h1fi3raxa" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-3.wav" id="6_qlu4x"]
+[ext_resource type="AudioStream" uid="uid://bkmad6xmww401" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-4.wav" id="7_y6v7e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
 size = Vector2(128, 128)
@@ -10,8 +14,19 @@ size = Vector2(128, 128)
 [sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
 radius = 135.05925
 
-[node name="EnemyTaser" type="Area2D" unique_id=678624461 groups=["enemy"]]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wxtqs"]
+streams_count = 3
+stream_0/stream = ExtResource("5_yapey")
+stream_1/stream = ExtResource("6_qlu4x")
+stream_2/stream = ExtResource("7_y6v7e")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fxnqr"]
+radius = 1263.4275
+
+[node name="EnemyTaser" type="Area2D" unique_id=678624461 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
 script = ExtResource("1_yyk53")
+_movement_module = NodePath("EnemyMovementModule")
+_hit_sfx = NodePath("HitSfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039521127]
 shape = SubResource("RectangleShape2D_eowl5")
@@ -42,3 +57,16 @@ _hazard_type = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TaserArea" unique_id=282258457]
 shape = SubResource("CircleShape2D_t6glp")
+
+[node name="EnemyMovementModule" parent="." unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("4_k37ng")]
+position = Vector2(99, 0)
+_follow_player_area = NodePath("../FollowPlayerArea")
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=955062295]
+stream = SubResource("AudioStreamRandomizer_wxtqs")
+volume_db = -14.971
+
+[node name="FollowPlayerArea" type="Area2D" parent="." unique_id=218348469]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=1930083605]
+shape = SubResource("CircleShape2D_fxnqr")

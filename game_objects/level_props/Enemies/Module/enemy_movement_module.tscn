@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3dyd1suq6k5g"]
+
+[ext_resource type="Script" uid="uid://cmnrxg4c8tpbs" path="res://scripts/enemy/enemy_movement_module.gd" id="1_2hvgo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uocra"]
+
+[node name="EnemyMovementModule" type="Node2D" unique_id=701684184]
+script = ExtResource("1_2hvgo")
+
+[node name="GroundRay" type="RayCast2D" parent="." unique_id=1185209530]
+target_position = Vector2(0, 121)
+
+[node name="WallDetector" type="Area2D" parent="." unique_id=1873831031]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallDetector" unique_id=805234141]
+shape = SubResource("CircleShape2D_uocra")

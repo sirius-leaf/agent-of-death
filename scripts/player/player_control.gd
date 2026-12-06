@@ -77,6 +77,9 @@ func _move_control(delta: float) -> void:
 
 
 func take_damage(hazard_type: PlayerAdapt.HazardTypes) -> void:
+	if _is_dead:
+		return
+	
 	health -= 1
 	
 	if health <= 0:
