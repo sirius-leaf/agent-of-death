@@ -310,12 +310,12 @@ position = Vector2(9920, -128)
 [node name="Narrative" type="Node2D" parent="." unique_id=1838560284]
 
 [node name="SignMove" parent="Narrative" unique_id=2069248579 instance=ExtResource("15_8gb8o")]
-position = Vector2(560, -424)
+position = Vector2(560, -243)
 sign_text = "Tekan [A / D] 
 Untuk Bergerak"
 
 [node name="SignJump" parent="Narrative" unique_id=1303125092 instance=ExtResource("15_8gb8o")]
-position = Vector2(1240, -368)
+position = Vector2(1120, -312)
 sign_text = "[W] Untuk Lompat"
 
 [node name="SignDash" parent="Narrative" unique_id=1604793146 instance=ExtResource("15_8gb8o")]
