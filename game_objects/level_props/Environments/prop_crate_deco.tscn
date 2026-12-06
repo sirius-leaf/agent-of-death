@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://hh7bxven1tqt"]
+
+[ext_resource type="Texture2D" uid="uid://c5gp6l4vi0xij" path="res://Assets/Sprites/Environment/Box2.png" id="1_7mr05"]
+
+[node name="PropCrateDeco" type="Node2D" unique_id=882589028]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1983988437]
+position = Vector2(0, -108)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("1_7mr05")

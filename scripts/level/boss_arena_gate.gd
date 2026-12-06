@@ -7,14 +7,23 @@ extends Area2D
 @export var exit_door: NodePath
 
 var _triggered: bool = false
+var _boss_defeated_handled: bool = false
+var _boss_ref: Node = null
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	if not boss_node.is_empty():
-		var boss := get_node_or_null(boss_node)
-		if boss and boss.has_signal("defeated"):
-			boss.defeated.connect(_on_boss_defeated)
+		_boss_ref = get_node_or_null(boss_node)
+		if _boss_ref and _boss_ref.has_signal("defeated"):
+			_boss_ref.defeated.connect(_on_boss_defeated)
+
+
+func _process(_delta: float) -> void:
+	if _boss_defeated_handled or _boss_ref == null:
+		return
+	if not is_instance_valid(_boss_ref):
+		_on_boss_defeated()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -28,6 +37,9 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_boss_defeated() -> void:
+	if _boss_defeated_handled:
+		return
+	_boss_defeated_handled = true
 	if not exit_door.is_empty():
 		var door_out := get_node_or_null(exit_door)
 		if door_out and door_out.has_method("open_door"):

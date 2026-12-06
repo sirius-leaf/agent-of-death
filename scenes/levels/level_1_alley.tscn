@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxsrmrg2kb0b5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_6xikn"]
+[ext_resource type="Texture2D" uid="uid://b64lluy37od5w" path="res://Assets/Sprites/Environment/Background_Alley.png" id="2_jvp1l"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_lhps5"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_aa05g"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_xurej"]
@@ -28,9 +29,13 @@
 [ext_resource type="PackedScene" uid="uid://barwrkppewi7c" path="res://game_objects/level_props/Environments/prop_traffic_cone.tscn" id="25_8gb8o"]
 [ext_resource type="PackedScene" uid="uid://bi2cagd127plr" path="res://game_objects/level_props/Environments/prop_hydrant.tscn" id="26_okiru"]
 [ext_resource type="PackedScene" uid="uid://dx4vwsm2ctup0" path="res://game_objects/level_props/Environments/prop_signpost.tscn" id="27_g6yi2"]
+[ext_resource type="PackedScene" uid="uid://hh7bxven1tqt" path="res://game_objects/level_props/Environments/prop_crate_deco.tscn" id="30_8gb8o"]
 
 [node name="Level1Alley" type="Node2D" unique_id=1837451450]
 script = ExtResource("1_6xikn")
+background_texture = ExtResource("2_jvp1l")
+background_tint = Color(1, 1, 1, 0.3019608)
+background_offset_y = -200.0
 level_title = "LEVEL 1: ALLEY OF THE REAPER (TUTORIAL)"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_lhps5")]
@@ -177,21 +182,27 @@ scale = Vector2(4, 1)
 
 [node name="BasicEnemy1B_1" parent="Enemies" unique_id=357707152 instance=ExtResource("9_q1ugn")]
 position = Vector2(5248, -64)
+health = 6
 
 [node name="BasicEnemy1B_2" parent="Enemies" unique_id=910157013 instance=ExtResource("9_q1ugn")]
 position = Vector2(6016, -64)
+health = 6
 
 [node name="BasicEnemy1D_Floor" parent="Enemies" unique_id=453250439 instance=ExtResource("9_q1ugn")]
 position = Vector2(11392, -64)
+health = 6
 
 [node name="BasicEnemy1D_Balcony" parent="Enemies" unique_id=921923976 instance=ExtResource("9_q1ugn")]
 position = Vector2(12224, -384)
+health = 6
 
 [node name="EnemyMolotov" parent="Enemies" unique_id=384579046 instance=ExtResource("10_6f43n")]
 position = Vector2(8064, -512)
+health = 8
 
 [node name="EnemyMolotov2" parent="Enemies" unique_id=1559224754 instance=ExtResource("10_6f43n")]
 position = Vector2(11520, -384)
+health = 8
 
 [node name="Puzzles" type="Node2D" parent="." unique_id=2127238794]
 
@@ -352,3 +363,9 @@ position = Vector2(6900, 0)
 
 [node name="SignDanger1C" parent="Decorations" unique_id=1543510634 instance=ExtResource("27_g6yi2")]
 position = Vector2(6780, 0)
+
+[node name="CrateDeco1A" parent="Decorations" unique_id=882589028 instance=ExtResource("30_8gb8o")]
+position = Vector2(760, 0)
+
+[node name="CrateDeco1D" parent="Decorations" unique_id=1331437613 instance=ExtResource("30_8gb8o")]
+position = Vector2(10040, 0)

@@ -2,11 +2,15 @@ class_name LevelLever
 extends Area2D
 
 
+const LEVER_OFF_TEX: Texture2D = preload("res://Assets/Sprites/Environment/LeverOff.png")
+const LEVER_ON_TEX: Texture2D = preload("res://Assets/Sprites/Environment/LeverOn.png")
+
 @export var target_door: NodePath
 @export var prompt_text: String = "[E] Tarik Tuas"
 @export var one_shot: bool = true
 
 @onready var _visual: ColorRect = get_node_or_null("Visual")
+@onready var _lever_sprite: Sprite2D = get_node_or_null("LeverSprite")
 @onready var _prompt_label: Label = get_node_or_null("PromptLabel")
 
 var _player_in_range: bool = false
@@ -16,6 +20,8 @@ var _activated: bool = false
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	if _lever_sprite:
+		_lever_sprite.texture = LEVER_OFF_TEX
 	if _prompt_label:
 		_prompt_label.text = prompt_text
 		_prompt_label.visible = false
@@ -54,6 +60,8 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _activate() -> void:
 	_activated = true
+	if _lever_sprite:
+		_lever_sprite.texture = LEVER_ON_TEX
 	if _visual:
 		_visual.color = Color.WHITE
 	if _prompt_label:

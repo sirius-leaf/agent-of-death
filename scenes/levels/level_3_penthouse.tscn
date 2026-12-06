@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bvlymib2psiic"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_grrev"]
+[ext_resource type="Texture2D" uid="uid://b64lluy37od5w" path="res://Assets/Sprites/Environment/Background_Alley.png" id="2_0dcup"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_ln5ex"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_wv3nc"]
+[ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="4_3glof"]
 [ext_resource type="PackedScene" uid="uid://x580lc6rqtc2" path="res://game_objects/ui/level_ui_2.tscn" id="4_h3mxb"]
 [ext_resource type="PackedScene" uid="uid://s3wxdx33sphy" path="res://scenes/main_menu.tscn" id="5_kh68d"]
 [ext_resource type="PackedScene" uid="uid://cba3nx7w6ky2q" path="res://game_objects/level_props/Levels/basic_platform.tscn" id="6_jyldd"]
@@ -28,17 +30,21 @@
 [ext_resource type="PackedScene" uid="uid://euwdufdc006u" path="res://game_objects/level_props/Environments/prop_trashbin_deco.tscn" id="23_avah2"]
 [ext_resource type="PackedScene" uid="uid://bi2cagd127plr" path="res://game_objects/level_props/Environments/prop_hydrant.tscn" id="24_nhp73"]
 [ext_resource type="PackedScene" uid="uid://dx4vwsm2ctup0" path="res://game_objects/level_props/Environments/prop_signpost.tscn" id="25_junxr"]
+[ext_resource type="PackedScene" uid="uid://dbrntxtirr5f0" path="res://game_objects/level_props/Environments/prop_plant.tscn" id="31_28d02"]
 
 [node name="Level3Penthouse" type="Node2D" unique_id=849131955]
 script = ExtResource("1_grrev")
+background_texture = ExtResource("2_0dcup")
+background_tint = Color(0.84705883, 0.8627451, 0.9019608, 0.3019608)
+background_offset_y = -260.0
 level_title = "LEVEL 3: DEADLINE AT THE TOP"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_ln5ex")]
-position = Vector2(2537, -65)
+position = Vector2(256, -64)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=274852887]
 zoom = Vector2(0.5, 0.5)
-position_smoothing_enabled = true
+script = ExtResource("4_3glof")
 
 [node name="BgmPlayer" type="AudioStreamPlayer2D" parent="Player/Camera2D" unique_id=684244467]
 stream = ExtResource("3_wv3nc")
@@ -284,3 +290,18 @@ position = Vector2(10580, -640)
 
 [node name="SignBoss" parent="Decorations" unique_id=1543510634 instance=ExtResource("25_junxr")]
 position = Vector2(10480, -640)
+
+[node name="PlantSafe1" parent="Decorations" unique_id=725742923 instance=ExtResource("31_28d02")]
+position = Vector2(540, 0)
+
+[node name="PlantSafe2" parent="Decorations" unique_id=1782952024 instance=ExtResource("31_28d02")]
+position = Vector2(1180, 0)
+
+[node name="PlantPent1" parent="Decorations" unique_id=1178849617 instance=ExtResource("31_28d02")]
+position = Vector2(2720, 0)
+
+[node name="PlantPent2" parent="Decorations" unique_id=1744434256 instance=ExtResource("31_28d02")]
+position = Vector2(5520, 0)
+
+[node name="PlantTerrace" parent="Decorations" unique_id=1052420103 instance=ExtResource("31_28d02")]
+position = Vector2(9940, -640)

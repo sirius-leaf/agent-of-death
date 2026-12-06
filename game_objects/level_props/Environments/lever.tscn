@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4wpxdcjcmwc5" path="res://scripts/level/lever.gd" id="1_kg2bq"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_4q6rs"]
+[ext_resource type="Texture2D" uid="uid://c6crog0e21ng2" path="res://Assets/Sprites/Environment/LeverOff.png" id="3_wytf1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sxkne"]
 size = Vector2(192, 160)
@@ -13,6 +14,7 @@ script = ExtResource("1_kg2bq")
 shape = SubResource("RectangleShape2D_sxkne")
 
 [node name="Base" type="ColorRect" parent="." unique_id=1683990731]
+visible = false
 offset_left = -32.0
 offset_top = 32.0
 offset_right = 32.0
@@ -20,6 +22,7 @@ offset_bottom = 64.0
 color = Color(0, 0, 0, 1)
 
 [node name="Visual" type="ColorRect" parent="." unique_id=1609143447]
+visible = false
 offset_left = -12.0
 offset_top = -48.0
 offset_right = 12.0
@@ -39,3 +42,8 @@ theme_override_fonts/font = ExtResource("2_4q6rs")
 theme_override_font_sizes/font_size = 36
 text = "[E] Tarik Tuas"
 horizontal_alignment = 1
+
+[node name="LeverSprite" type="Sprite2D" parent="." unique_id=126265677]
+position = Vector2(0, 8)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("3_wytf1")

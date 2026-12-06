@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dtssq0m3rcki5"]
 
 [ext_resource type="Script" uid="uid://clua1evfllh7c" path="res://scripts/level/level_controller.gd" id="1_luqgy"]
+[ext_resource type="Texture2D" uid="uid://bh7d22qjetcs" path="res://Assets/Sprites/Environment/Background_Store.png" id="2_eipd7"]
 [ext_resource type="PackedScene" uid="uid://bbbf60hquyw8q" path="res://game_objects/player/player.tscn" id="2_wu5pg"]
 [ext_resource type="Script" uid="uid://btltpu5jwnap2" path="res://scripts/camera_2d.gd" id="3_gus1c"]
 [ext_resource type="AudioStream" uid="uid://bsjxfoss00idr" path="res://Assets/Sounds/Gameplay/Player/BackSoundLoop.wav" id="3_itoqd"]
@@ -26,9 +27,14 @@
 [ext_resource type="PackedScene" uid="uid://dx4vwsm2ctup0" path="res://game_objects/level_props/Environments/prop_signpost.tscn" id="22_gus1c"]
 [ext_resource type="PackedScene" uid="uid://barwrkppewi7c" path="res://game_objects/level_props/Environments/prop_traffic_cone.tscn" id="23_yx2te"]
 [ext_resource type="PackedScene" uid="uid://bi2cagd127plr" path="res://game_objects/level_props/Environments/prop_hydrant.tscn" id="24_eipd7"]
+[ext_resource type="PackedScene" uid="uid://dbrntxtirr5f0" path="res://game_objects/level_props/Environments/prop_plant.tscn" id="28_ocwao"]
 
 [node name="Level2Office" type="Node2D" unique_id=1018156118]
 script = ExtResource("1_luqgy")
+background_texture = ExtResource("2_eipd7")
+background_tint = Color(1, 1, 1, 0.2509804)
+background_scale = 1.55
+background_offset_y = -220.0
 level_title = "LEVEL 2: CORPORATE MORTALITY"
 
 [node name="Player" parent="." unique_id=1153999061 instance=ExtResource("2_wu5pg")]
@@ -400,3 +406,15 @@ position = Vector2(5860, 0)
 
 [node name="HydrantGas2C" parent="Decorations" unique_id=1274006894 instance=ExtResource("24_eipd7")]
 position = Vector2(8220, -1024)
+
+[node name="Plant2A_1" parent="Decorations" unique_id=725742923 instance=ExtResource("28_ocwao")]
+position = Vector2(420, 0)
+
+[node name="Plant2A_2" parent="Decorations" unique_id=1537656824 instance=ExtResource("28_ocwao")]
+position = Vector2(2320, 0)
+
+[node name="Plant2D_1" parent="Decorations" unique_id=746303040 instance=ExtResource("28_ocwao")]
+position = Vector2(11300, -1024)
+
+[node name="Plant2D_2" parent="Decorations" unique_id=2045221719 instance=ExtResource("28_ocwao")]
+position = Vector2(15120, -1024)

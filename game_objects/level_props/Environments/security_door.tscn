@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epavh"]
 size = Vector2(96, 640)
 
-[node name="SecurityDoor" type="StaticBody2D" unique_id=534518154]
+[node name="SecurityDoor" type="StaticBody2D" unique_id=534518154 groups=["cover"]]
 script = ExtResource("1_641ol")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1897707624]

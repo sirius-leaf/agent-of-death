@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://clhamecmd8jho" path="res://scripts/level/destructible_cover.gd" id="1_exikl"]
 [ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_jo0dq"]
-[ext_resource type="Texture2D" uid="uid://cq4chtul61t73" path="res://Assets/Sprites/UI/BoxPlaceHolder.png" id="3_rk620"]
+[ext_resource type="Texture2D" uid="uid://ba7b3hqsea84m" path="res://Assets/Sprites/Environment/Box1.png" id="3_rk620"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rnrvn"]
 size = Vector2(128, 192)
@@ -22,6 +22,7 @@ shape = SubResource("RectangleShape2D_rnrvn")
 shape = SubResource("RectangleShape2D_rfkyu")
 
 [node name="Visual" type="ColorRect" parent="." unique_id=1137139370]
+visible = false
 offset_left = -64.0
 offset_top = -96.0
 offset_right = 64.0
@@ -42,5 +43,6 @@ text = "COVER"
 horizontal_alignment = 1
 
 [node name="FrameSprite" type="Sprite2D" parent="." unique_id=298695439]
-scale = Vector2(0.22, 0.32)
+position = Vector2(0, -44)
+scale = Vector2(0.68, 0.65)
 texture = ExtResource("3_rk620")

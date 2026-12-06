@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dbrntxtirr5f0"]
+
+[ext_resource type="Texture2D" uid="uid://cgwwb8v0o8nkx" path="res://Assets/Sprites/Environment/Plant.png" id="1_0ihwm"]
+
+[node name="PropPlant" type="Node2D" unique_id=725742923]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=834202749]
+position = Vector2(0, -76)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("1_0ihwm")
