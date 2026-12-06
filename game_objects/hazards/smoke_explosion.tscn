@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://rmtfaigf3lbf"]
+
+[ext_resource type="Script" uid="uid://dvnhsip7uq2bp" path="res://scripts/hazard/molotov_explosion.gd" id="1_iokuc"]
+[ext_resource type="Texture2D" uid="uid://cqapmpnrggene" path="res://sprites/smoke.png" id="2_iokuc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
+radius = 299.1354
+
+[sub_resource type="Curve" id="Curve_tnqn2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.83757985, 0.9841267), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.034773, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_v0r0g"]
+curve = SubResource("Curve_tnqn2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t6glp"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 231.7
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -6.900002
+linear_accel_max = 11.699998
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_v0r0g")
+
+[node name="SmokeExplosion" type="Area2D" unique_id=1823697308]
+script = ExtResource("1_iokuc")
+_hazard_type = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=498212005]
+shape = SubResource("CircleShape2D_t6glp")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1669831932]
+position = Vector2(-1, 0)
+emitting = false
+amount = 24
+texture = ExtResource("2_iokuc")
+lifetime = 6.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_t6glp")

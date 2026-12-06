@@ -23,7 +23,7 @@ radius = 1263.4275
 
 [node name="EnemyMolotov" type="Area2D" unique_id=384579046 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
 script = ExtResource("1_tda08")
-_movement_module = NodePath("EnemyMovementModule")
+_movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
 _hit_sfx = NodePath("HitSfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202080205]
@@ -57,12 +57,12 @@ volume_db = -14.971
 _projectile_scene = ExtResource("7_l5q7a")
 _shoot_interval = 2.0
 
-[node name="EnemyMovementModule" parent="." unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("8_xu6v3")]
-position = Vector2(98, 0)
-move_speed = 70.0
-_follow_player_area = NodePath("../FollowPlayerArea")
-
 [node name="FollowPlayerArea" type="Area2D" parent="." unique_id=1008805114]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=301642136]
 shape = SubResource("CircleShape2D_xu6v3")
+
+[node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("8_xu6v3")]
+position = Vector2(98, 0)
+move_speed = 70.0
+_follow_player_area = NodePath("..")

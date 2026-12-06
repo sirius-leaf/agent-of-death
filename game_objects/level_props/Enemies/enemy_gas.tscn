@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cy4uolfonfcr7"]
+
+[ext_resource type="Script" uid="uid://bx74lfaw0r3r0" path="res://scripts/enemy/enemy_control.gd" id="1_b4mvx"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_hgpwc"]
+[ext_resource type="PackedScene" uid="uid://d3dyd1suq6k5g" path="res://game_objects/level_props/Enemies/Module/enemy_movement_module.tscn" id="3_hgpwc"]
+[ext_resource type="PackedScene" uid="uid://dwleg4m1s5qeu" path="res://game_objects/level_props/Enemies/Module/enemy_shoot_module.tscn" id="4_eyuve"]
+[ext_resource type="PackedScene" uid="uid://boij58wial2wo" path="res://game_objects/hazards/smoke_projectile.tscn" id="5_5b0x7"]
+[ext_resource type="AudioStream" uid="uid://bui84gx1d40u3" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-2.wav" id="6_6xmlr"]
+[ext_resource type="AudioStream" uid="uid://cbh1h1fi3raxa" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-3.wav" id="7_iy01j"]
+[ext_resource type="AudioStream" uid="uid://bkmad6xmww401" path="res://Assets/Sounds/Gameplay/Weapon/EnemyHit/punch-light-4.wav" id="8_gtk6h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eowl5"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e18js"]
+radius = 1263.4275
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vschg"]
+streams_count = 3
+stream_0/stream = ExtResource("6_6xmlr")
+stream_1/stream = ExtResource("7_iy01j")
+stream_2/stream = ExtResource("8_gtk6h")
+
+[node name="EnemyGas" type="Area2D" unique_id=2113521444 node_paths=PackedStringArray("_movement_module", "_hit_sfx") groups=["enemy"]]
+script = ExtResource("1_b4mvx")
+_movement_module = NodePath("FollowPlayerArea/EnemyMovementModule")
+_hit_sfx = NodePath("HitSfx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309486353]
+shape = SubResource("RectangleShape2D_eowl5")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=229431376]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="InfoLabel" type="Label" parent="." unique_id=2027310996]
+offset_left = -150.0
+offset_top = -135.0
+offset_right = 150.0
+offset_bottom = -67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_hgpwc")
+theme_override_font_sizes/font_size = 28
+text = "[GAS]"
+horizontal_alignment = 1
+
+[node name="FollowPlayerArea" type="Area2D" parent="." unique_id=632174388]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowPlayerArea" unique_id=1657265755]
+shape = SubResource("CircleShape2D_e18js")
+
+[node name="EnemyMovementModule" parent="FollowPlayerArea" unique_id=701684184 node_paths=PackedStringArray("_follow_player_area") instance=ExtResource("3_hgpwc")]
+position = Vector2(98, 0)
+move_speed = 70.0
+_follow_player_area = NodePath("..")
+
+[node name="EnemyShootModule" parent="." unique_id=1020801737 instance=ExtResource("4_eyuve")]
+_projectile_scene = ExtResource("5_5b0x7")
+_shoot_interval = 5.0
+
+[node name="HitSfx" type="AudioStreamPlayer2D" parent="." unique_id=988279263]
+stream = SubResource("AudioStreamRandomizer_vschg")
+volume_db = -14.971
