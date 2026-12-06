@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rmtfaigf3lbf"]
 
 [ext_resource type="Script" uid="uid://dvnhsip7uq2bp" path="res://scripts/hazard/molotov_explosion.gd" id="1_iokuc"]
-[ext_resource type="Texture2D" uid="uid://cqapmpnrggene" path="res://sprites/smoke.png" id="2_iokuc"]
+[ext_resource type="Texture2D" uid="uid://cq4chtul61t73" path="res://Assets/Sprites/UI/BoxPlaceHolder.png" id="2_iokuc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
 radius = 299.1354
@@ -23,8 +23,9 @@ angle_max = 360.00003
 gravity = Vector3(0, 0, 0)
 linear_accel_min = -6.900002
 linear_accel_max = 11.699998
-scale_max = 2.0
+scale_min = 0.5
 scale_curve = SubResource("CurveTexture_v0r0g")
+color = Color(0.27, 0.27, 0.27, 0.5372549)
 
 [node name="SmokeExplosion" type="Area2D" unique_id=1823697308]
 script = ExtResource("1_iokuc")

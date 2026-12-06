@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://nke10eqhj45c"]
 
-[ext_resource type="Texture2D" uid="uid://cte5b2mqga25a" path="res://sprites/molotov.png" id="1_2ctmb"]
 [ext_resource type="Script" uid="uid://b2f4ivxm8uhks" path="res://scripts/hazard/molotov_projectile.gd" id="1_ubvxt"]
 [ext_resource type="PackedScene" uid="uid://3ujoh6evvb4u" path="res://game_objects/hazards/molotov_explosion.tscn" id="2_n2yvo"]
+[ext_resource type="Texture2D" uid="uid://dchto5o240au2" path="res://Assets/Sprites/Items/Grenade.png" id="3_n2yvo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t6glp"]
 radius = 27.018513
@@ -12,7 +12,10 @@ script = ExtResource("1_ubvxt")
 _explosion_scene = ExtResource("2_n2yvo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=570077040]
-texture = ExtResource("1_2ctmb")
+scale = Vector2(0.17861976, 0.14343707)
+texture = ExtResource("3_n2yvo")
+region_enabled = true
+region_rect = Rect2(0, 0, 652.5, 739)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856125009]
 shape = SubResource("CircleShape2D_t6glp")

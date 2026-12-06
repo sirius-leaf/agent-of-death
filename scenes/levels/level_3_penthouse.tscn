@@ -168,12 +168,12 @@ position = Vector2(12800, -736)
 position = Vector2(896, -64)
 
 [node name="DummyUji1" parent="Puzzles" unique_id=603396793 instance=ExtResource("11_avah2")]
-position = Vector2(1536, -96)
+position = Vector2(1506, -96)
 health = 10
 cover_label = "DUMMY UJI"
 
 [node name="DummyUji2" parent="Puzzles" unique_id=1789480957 instance=ExtResource("11_avah2")]
-position = Vector2(1792, -96)
+position = Vector2(1842, -96)
 health = 10
 cover_label = "DUMMY UJI"
 
