@@ -337,16 +337,6 @@ func _rebuild_trait_strip(pm: Node) -> void:
 		mix_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_trait_strip.add_child(mix_rect)
 
-		var mix_lbl := Label.new()
-		mix_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		mix_lbl.text = str(mix_info["name"])
-		mix_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		mix_lbl.add_theme_font_override("font", FONT_MAIN)
-		mix_lbl.add_theme_font_size_override("font_size", 20)
-		mix_lbl.add_theme_color_override("font_color", Color.BLACK)
-		mix_lbl.add_theme_color_override("font_outline_color", Color.WHITE)
-		mix_lbl.add_theme_constant_override("outline_size", 6)
-		_trait_strip.add_child(mix_lbl)
 
 
 func _on_level_child_entered(node: Node) -> void:

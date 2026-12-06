@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://crwe303wvprv"]
+
+[ext_resource type="Script" uid="uid://dbm5yi6gieqd3" path="res://scripts/ui/ability_merge.gd" id="1_n1xlr"]
+[ext_resource type="FontFile" uid="uid://c1g2ra7ppykp1" path="res://Assets/Fonts/FreckleFace-Regular.ttf" id="2_font"]
+[ext_resource type="AudioStream" uid="uid://7kc8md2r84tb" path="res://Assets/Sounds/UI/AbilityMixed.wav" id="3_mix"]
+[ext_resource type="AudioStream" uid="uid://bbpunlk5k77mn" path="res://Assets/Sounds/UI/AbilityUnlocked.wav" id="4_unlock"]
+[ext_resource type="AudioStream" uid="uid://dhn8qeuwg8066" path="res://Assets/Sounds/UI/ButtonPressed.wav" id="5_click"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.96, 0.96, 0.96, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[node name="AbilityMerge" type="CanvasLayer" unique_id=1082524754]
+layer = 30
+process_mode = 3
+script = ExtResource("1_n1xlr")
+
+[node name="Root" type="Control" parent="." unique_id=1201845098]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Panel" type="Panel" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -250.0
+offset_right = 390.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Title" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 758.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+text = "MEJA KOMBINASI DEATH TRAIT"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 60.0
+offset_right = 758.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0.18, 0.18, 0.18, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "Pilih kombinasi ability yang tersedia"
+horizontal_alignment = 1
+
+[node name="RecipeList" type="HBoxContainer" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 94.0
+offset_right = 740.0
+offset_bottom = 222.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ResultBox" type="Panel" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 230.0
+offset_right = 758.0
+offset_bottom = 370.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result")
+
+[node name="ResultRow" type="HBoxContainer" parent="Root/Panel/ResultBox"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 722.0
+offset_bottom = 126.0
+theme_override_constants/separation = 14
+mouse_filter = 2
+
+[node name="PreviewIconFrame" type="Control" parent="Root/Panel/ResultBox/ResultRow"]
+custom_minimum_size = Vector2(76, 92)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="PreviewIcon" type="TextureRect" parent="Root/Panel/ResultBox/ResultRow/PreviewIconFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PreviewFallback" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewIconFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PreviewText" type="VBoxContainer" parent="Root/Panel/ResultBox/ResultRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="PreviewName" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="PreviewCategory" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+
+[node name="PreviewIngredients" type="Label" parent="Root/Panel/ResultBox/ResultRow/PreviewText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 374.0
+offset_right = 758.0
+offset_bottom = 398.0
+theme_override_colors/font_color = Color(0.18, 0.18, 0.18, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+
+[node name="MergeButton" type="Button" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 402.0
+offset_right = 429.0
+offset_bottom = 450.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "GABUNGKAN"
+
+[node name="CloseButton" type="Button" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 402.0
+offset_right = 591.0
+offset_bottom = 450.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "TUTUP"
+
+[node name="FxLayer" type="Control" parent="Root/Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FxIngredientA" type="TextureRect" parent="Root/Panel/FxLayer"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 150.0
+offset_right = 256.0
+offset_bottom = 278.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FxIngredientB" type="TextureRect" parent="Root/Panel/FxLayer"]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 150.0
+offset_right = 620.0
+offset_bottom = 278.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FxResultFrame" type="Control" parent="Root/Panel/FxLayer"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 110.0
+offset_right = 470.0
+offset_bottom = 323.0
+mouse_filter = 2
+
+[node name="FxResult" type="TextureRect" parent="Root/Panel/FxLayer/FxResultFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FxResultFallback" type="Label" parent="Root/Panel/FxLayer/FxResultFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FxResultName" type="Label" parent="Root/Panel/FxLayer"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 342.0
+offset_right = 640.0
+offset_bottom = 382.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="FxFlash" type="ColorRect" parent="Root/Panel/FxLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="MixSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_mix")
+volume_db = -4.0
+
+[node name="UnlockSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_unlock")
+volume_db = -4.0
+
+[node name="ClickSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_click")
+volume_db = -6.0
