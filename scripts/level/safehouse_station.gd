@@ -11,7 +11,7 @@ const MIX_EXPLOSIVE_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Abili
 const MIX_PLASMA_TEX: Texture2D = preload("res://Assets/Sprites/Ability/AbilityMix_TembakanPlasma.png")
 const MIX_STATIC_TEX: Texture2D = preload("res://Assets/Sprites/Ability/AbilityMix_AsapStatis.png")
 const MIX_BOOMERANG_TEX: Texture2D = preload("res://Assets/Sprites/Ability/AbilityMix_PeluruBoomerang.png")
-const MIX_CREMATION_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Ability_KebalApi.png")
+const MIX_CREMATION_TEX: Texture2D = preload("res://Assets/Sprites/Ability/AbilityMix_DindingApi.png")
 
 # Combat effect slot read by level_controller; the merge overlay writes it.
 static var active_mix_id: String = ""

@@ -87,19 +87,19 @@ horizontal_alignment = 1
 
 [node name="RecipeList" type="HBoxContainer" parent="Root/Panel" unique_id=2066226798]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 94.0
-offset_right = 740.0
-offset_bottom = 222.0
-theme_override_constants/separation = 10
+offset_left = 22.0
+offset_top = 92.0
+offset_right = 758.0
+offset_bottom = 236.0
+theme_override_constants/separation = 4
 alignment = 1
 
 [node name="ResultBox" type="Panel" parent="Root/Panel" unique_id=1243238351]
 layout_mode = 0
 offset_left = 22.0
-offset_top = 230.0
+offset_top = 242.0
 offset_right = 758.0
-offset_bottom = 370.0
+offset_bottom = 382.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_result")
 
@@ -113,7 +113,7 @@ mouse_filter = 2
 theme_override_constants/separation = 14
 
 [node name="PreviewIconFrame" type="Control" parent="Root/Panel/ResultBox/ResultRow" unique_id=88059896]
-custom_minimum_size = Vector2(76, 92)
+custom_minimum_size = Vector2(100, 112)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -140,7 +140,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -173,9 +173,9 @@ autowrap_mode = 2
 [node name="StatusLabel" type="Label" parent="Root/Panel" unique_id=479417442]
 layout_mode = 0
 offset_left = 22.0
-offset_top = 374.0
+offset_top = 386.0
 offset_right = 758.0
-offset_bottom = 398.0
+offset_bottom = 406.0
 theme_override_colors/font_color = Color(0.18, 0.18, 0.18, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 16
@@ -184,9 +184,9 @@ autowrap_mode = 2
 [node name="MergeButton" type="Button" parent="Root/Panel" unique_id=469972652]
 layout_mode = 0
 offset_left = 189.0
-offset_top = 402.0
+offset_top = 412.0
 offset_right = 429.0
-offset_bottom = 450.0
+offset_bottom = 460.0
 focus_mode = 0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 22
@@ -195,9 +195,9 @@ text = "GABUNGKAN"
 [node name="CloseButton" type="Button" parent="Root/Panel" unique_id=1606491365]
 layout_mode = 0
 offset_left = 441.0
-offset_top = 402.0
+offset_top = 412.0
 offset_right = 591.0
-offset_bottom = 450.0
+offset_bottom = 460.0
 focus_mode = 0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 22

@@ -14,6 +14,7 @@ const ICONS := {
 	PlayerAdapt.HazardTypes.PLASMA: preload("res://Assets/Sprites/Ability/AbilityMix_TembakanPlasma.png"),
 	PlayerAdapt.HazardTypes.CRESCENT: preload("res://Assets/Sprites/Ability/AbilityMix_PeluruBoomerang.png"),
 	PlayerAdapt.HazardTypes.ION: preload("res://Assets/Sprites/Ability/AbilityMix_AsapStatis.png"),
+	PlayerAdapt.HazardTypes.CREMATION: preload("res://Assets/Sprites/Ability/AbilityMix_DindingApi.png"),
 }
 
 const ABILITY_NAMES := {
@@ -62,6 +63,7 @@ const ERROR_COLOR := Color(0.75, 0.16, 0.16)
 const DIM_ICON_MODULATE := Color(1, 1, 1, 0.35)
 
 var _selected_result: int = -1
+var _trimmed_icons: Dictionary = {}
 var _preview_description: Label
 var _is_animating := false
 var _pause_owned := false
@@ -78,6 +80,7 @@ var _card_highlight: StyleBoxFlat
 @onready var _result_box: Panel = $Root/Panel/ResultBox
 @onready var _preview_icon: TextureRect = $Root/Panel/ResultBox/ResultRow/PreviewIconFrame/PreviewIcon
 @onready var _preview_fallback: Label = $Root/Panel/ResultBox/ResultRow/PreviewIconFrame/PreviewFallback
+@onready var _preview_icon_frame: Control = $Root/Panel/ResultBox/ResultRow/PreviewIconFrame
 @onready var _preview_text: VBoxContainer = $Root/Panel/ResultBox/ResultRow/PreviewText
 @onready var _preview_name: Label = $Root/Panel/ResultBox/ResultRow/PreviewText/PreviewName
 @onready var _preview_category: Label = $Root/Panel/ResultBox/ResultRow/PreviewText/PreviewCategory
@@ -102,7 +105,7 @@ func _ready() -> void:
 	_mono_normal = _make_mono_style(Color.WHITE, Color.BLACK, 3)
 	_mono_highlight = _make_mono_style(Color(0.76, 0.76, 0.76, 1.0), Color.BLACK, 5)
 	_mono_disabled = _make_mono_style(Color.WHITE, Color.BLACK, 2)
-	_card_normal = _make_mono_style(Color.WHITE, Color.BLACK, 4, 12)
+	_card_normal = _make_mono_style(Color(0.05, 0.05, 0.05, 1.0), Color.BLACK, 4, 12)
 	_card_highlight = _make_mono_style(Color(0.76, 0.76, 0.76, 1.0), Color.BLACK, 4, 12)
 	_apply_mono_button(_merge_button)
 	_apply_mono_button(_close_button)
@@ -120,6 +123,7 @@ func _ready() -> void:
 	_preview_description.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_preview_description.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview_text.add_child(_preview_description)
+	_preview_text.resized.connect(_fit_preview_icon_to_text)
 	get_viewport().size_changed.connect(_apply_layout)
 	_apply_layout()
 
@@ -244,40 +248,24 @@ func _apply_mono_button(button: Button) -> void:
 
 func _build_recipe_row(result: int) -> Button:
 	var row := Button.new()
-	row.custom_minimum_size = Vector2(132, 128)
+	row.custom_minimum_size = Vector2(144, 144)
 	row.toggle_mode = true
 	row.focus_mode = Control.FOCUS_NONE
 	_apply_card_style(row)
 
 	var pair: Array = PlayerAdapt.MERGE_RECIPES[result]
-	var icon_a := _make_icon_control(pair[0], Vector2(52, 52))
-	icon_a.position = Vector2(10, 8)
-	icon_a.size = Vector2(52, 52)
+	var icon_a := _make_icon_control(pair[0], Vector2(96, 96))
+	icon_a.position = Vector2(4, 4)
+	icon_a.size = Vector2(96, 96)
 	row.add_child(icon_a)
-	var icon_b := _make_icon_control(pair[1], Vector2(52, 52))
-	icon_b.position = Vector2(70, 68)
-	icon_b.size = Vector2(52, 52)
+	var icon_b := _make_icon_control(pair[1], Vector2(96, 96))
+	icon_b.position = Vector2(44, 44)
+	icon_b.size = Vector2(96, 96)
+	icon_b.z_index = 1
 	row.add_child(icon_b)
-
-	var plus := _make_text_label("+", 20, Color.BLACK)
-	plus.position = Vector2(56, 52)
-	plus.size = Vector2(20, 24)
-	plus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	row.add_child(plus)
 
 	row.pressed.connect(_on_recipe_pressed.bind(result, row))
 	return row
-
-
-func _make_text_label(text: String, font_size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_override("font", UI_FONT)
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return label
 
 
 func _make_icon_control(type: int, icon_size: Vector2) -> Control:
@@ -332,7 +320,9 @@ func _reset_preview() -> void:
 	_preview_icon.texture = null
 	_preview_icon.hide()
 	_preview_fallback.hide()
+	_preview_icon_frame.hide()
 	_preview_name.text = "PILIH KOMBINASI"
+	_preview_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_preview_name.add_theme_color_override("font_color", PREVIEW_SUBTLE_COLOR)
 	_preview_category.text = ""
 	_preview_ingredients.text = ""
@@ -344,7 +334,9 @@ func _update_preview() -> void:
 		_reset_preview()
 		return
 	var result := _selected_result
-	var texture := _icon_for(result)
+	var texture := _trimmed_icon(_icon_for(result))
+	_preview_icon_frame.show()
+	_preview_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_preview_icon.texture = texture
 	_preview_icon.visible = texture != null
 	_preview_fallback.visible = texture == null
@@ -358,11 +350,50 @@ func _update_preview() -> void:
 	else:
 		_preview_ingredients.text = "Butuh: %s + %s" % [_ability_name(pair[0]), _ability_name(pair[1])]
 	_preview_description.text = _description(result)
+	call_deferred("_fit_preview_icon_to_text")
 
 
 func _set_merge_enabled(enabled: bool) -> void:
 	_merge_button.disabled = not enabled
 	_merge_button.modulate = Color(1, 1, 1, 1) if enabled else Color(1, 1, 1, 0.45)
+
+
+func _trimmed_icon(texture: Texture2D) -> Texture2D:
+	if texture == null:
+		return null
+	if _trimmed_icons.has(texture):
+		return _trimmed_icons[texture]
+	var image := texture.get_image()
+	var result: Texture2D = texture
+	if image != null:
+		var used := image.get_used_rect()
+		if used.size.x > 0 and used.size.y > 0 and used.size != image.get_size():
+			var atlas := AtlasTexture.new()
+			atlas.atlas = texture
+			atlas.region = Rect2(used)
+			result = atlas
+	_trimmed_icons[texture] = result
+	return result
+
+
+func _fit_preview_icon_to_text() -> void:
+	if not _preview_icon_frame.visible:
+		return
+	var top := INF
+	var bottom := -INF
+	for child in _preview_text.get_children():
+		var control := child as Control
+		if control == null or not control.visible:
+			continue
+		var rect := control.get_global_rect()
+		if rect.size.y <= 0.0:
+			continue
+		top = minf(top, rect.position.y)
+		bottom = maxf(bottom, rect.end.y)
+	if bottom <= top:
+		return
+	var height := bottom - top
+	_preview_icon_frame.custom_minimum_size = Vector2(roundf(height * 0.75), height)
 
 
 func _on_merge_pressed() -> void:
