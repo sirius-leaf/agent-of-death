@@ -239,22 +239,27 @@ position = Vector2(10048, -768)
 position = Vector2(896, -490)
 sign_text = "SAFEHOUSE — Tekan [E] di Meja untuk Gabungkan 2 Death Trait
 Uji tembakanmu di target kanan!"
+font_size = 52
 
 [node name="SignBayangan" parent="Narrative" unique_id=2135068020 instance=ExtResource("16_28d02")]
 position = Vector2(3072, -320)
 sign_text = "PENTHOUSE — Waspada Bayangan (Tebasan)"
+font_size = 52
 
 [node name="SignDualPath" parent="Narrative" unique_id=1328248341 instance=ExtResource("16_28d02")]
 position = Vector2(6912, -620)
 sign_text = "LOUNGE PEMBOM — Pilih Jalur Atas atau Bawah"
+font_size = 52
 
 [node name="SignBossArena" parent="Narrative" unique_id=735381901 instance=ExtResource("16_28d02")]
 position = Vector2(12480, -1500)
 sign_text = "ROOFTOP HELIPAD — BOSS: THE DIRECTOR"
+font_size = 52
 
 [node name="SignWin" parent="Narrative" unique_id=1899325666 instance=ExtResource("16_28d02")]
 position = Vector2(14000, -1240)
 sign_text = "VICTORY -> MENU"
+font_size = 52
 
 [node name="DialogueBoss" parent="Narrative" unique_id=1238901981 instance=ExtResource("17_cxbdi")]
 position = Vector2(10368, -768)

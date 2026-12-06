@@ -135,32 +135,26 @@ visual_color = Color(1, 1, 1, 0.4509804)
 [node name="Electric2B_1" parent="Hazards" unique_id=281224464 instance=ExtResource("7_sufxi")]
 position = Vector2(4480, -64)
 visual_color = Color(1, 1, 1, 0.4509804)
-show_label = false
 
 [node name="Electric2B_2" parent="Hazards" unique_id=534396594 instance=ExtResource("7_sufxi")]
 position = Vector2(4608, -64)
 visual_color = Color(1, 1, 1, 0.4509804)
-show_label = false
 
 [node name="Electric2B_3" parent="Hazards" unique_id=951280564 instance=ExtResource("7_sufxi")]
 position = Vector2(4736, -64)
 visual_color = Color(1, 1, 1, 0.4509804)
-show_label = false
 
 [node name="Electric2B_4" parent="Hazards" unique_id=1229699771 instance=ExtResource("7_sufxi")]
 position = Vector2(4864, -64)
 visual_color = Color(1, 1, 1, 0.4509804)
-show_label = false
 
 [node name="Electric2B_5" parent="Hazards" unique_id=555562179 instance=ExtResource("7_sufxi")]
 position = Vector2(4992, -64)
 visual_color = Color(1, 1, 1, 0.4509804)
-show_label = false
 
 [node name="Electric2B_6" parent="Hazards" unique_id=1334376531 instance=ExtResource("7_sufxi")]
 position = Vector2(5120, -64)
 visual_color = Color(1, 1, 1, 0.4509804)
-show_label = false
 
 [node name="Electric2B_7" parent="Hazards" unique_id=887616165 instance=ExtResource("7_sufxi")]
 position = Vector2(5248, -64)
@@ -177,49 +171,42 @@ position = Vector2(8448, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_2" parent="Hazards" unique_id=36536894 instance=ExtResource("7_sufxi")]
 position = Vector2(8576, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_3" parent="Hazards" unique_id=83381126 instance=ExtResource("7_sufxi")]
 position = Vector2(8704, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_4" parent="Hazards" unique_id=338538177 instance=ExtResource("7_sufxi")]
 position = Vector2(8832, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_5" parent="Hazards" unique_id=1324895358 instance=ExtResource("7_sufxi")]
 position = Vector2(8960, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_6" parent="Hazards" unique_id=148019545 instance=ExtResource("7_sufxi")]
 position = Vector2(9088, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_7" parent="Hazards" unique_id=330679696 instance=ExtResource("7_sufxi")]
 position = Vector2(9216, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_8" parent="Hazards" unique_id=1546550936 instance=ExtResource("7_sufxi")]
 position = Vector2(9344, -1088)
@@ -232,42 +219,36 @@ position = Vector2(9472, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_10" parent="Hazards" unique_id=1515575034 instance=ExtResource("7_sufxi")]
 position = Vector2(9600, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_11" parent="Hazards" unique_id=2008329543 instance=ExtResource("7_sufxi")]
 position = Vector2(9728, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_12" parent="Hazards" unique_id=598667308 instance=ExtResource("7_sufxi")]
 position = Vector2(9856, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_13" parent="Hazards" unique_id=897137920 instance=ExtResource("7_sufxi")]
 position = Vector2(9984, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_14" parent="Hazards" unique_id=1175398844 instance=ExtResource("7_sufxi")]
 position = Vector2(10112, -1088)
 hazard_type = 3
 hazard_label = "GAS"
 visual_color = Color(0.4, 0.4, 0.4, 0.46666667)
-show_label = false
 
 [node name="Gas2C_15" parent="Hazards" unique_id=76127737 instance=ExtResource("7_sufxi")]
 position = Vector2(10240, -1088)
@@ -373,24 +354,29 @@ position = Vector2(11136, -1152)
 position = Vector2(448, -320)
 sign_text = "LEVEL 2: GEDUNG PERKANTORAN
 Pilih strategi & adaptasi di ruang kantor"
+font_size = 52
 
 [node name="SignListrik" parent="Narrative" unique_id=920056661 instance=ExtResource("15_jghs0")]
 position = Vector2(4800, -560)
 sign_text = "PANEL LISTRIK (8U)
 Jalur atas (Skill) vs Bawah (Adaptasi Listrik)"
+font_size = 52
 
 [node name="SignShaft" parent="Narrative" unique_id=1147379225 instance=ExtResource("15_jghs0")]
 position = Vector2(6656, -400)
 sign_text = "SHAFT LIFT NAIK ->"
+font_size = 52
 
 [node name="SignGas" parent="Narrative" unique_id=1499605088 instance=ExtResource("15_jghs0")]
 position = Vector2(9280, -1600)
 sign_text = "KORIDOR GAS (16U)
 Mati 2x oleh Gas -> ADAPTED: GAS!"
+font_size = 52
 
 [node name="SignLift" parent="Narrative" unique_id=380183458 instance=ExtResource("15_jghs0")]
 position = Vector2(15616, -1480)
 sign_text = "LIFT MENUJU PENTHOUSE ->"
+font_size = 52
 
 [node name="DialogueLevel2" parent="Narrative" unique_id=1238901981 instance=ExtResource("16_vw1xl")]
 position = Vector2(512, -128)

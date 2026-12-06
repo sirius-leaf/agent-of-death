@@ -13,6 +13,7 @@ script = ExtResource("1_5yqvi")
 shape = SubResource("RectangleShape2D_r4ch6")
 
 [node name="Visual" type="ColorRect" parent="." unique_id=162692546]
+visible = false
 offset_left = -64.0
 offset_top = -64.0
 offset_right = 64.0
@@ -20,6 +21,7 @@ offset_bottom = 64.0
 color = Color(0.8509804, 0.8509804, 0.8509804, 0.4509804)
 
 [node name="HazardLabel" type="Label" parent="." unique_id=1532291195]
+visible = false
 offset_left = -80.0
 offset_top = -30.0
 offset_right = 80.0
@@ -28,7 +30,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("2_h47aq")
-theme_override_font_sizes/font_size = 24
-text = "HAZARD"
+theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 vertical_alignment = 1

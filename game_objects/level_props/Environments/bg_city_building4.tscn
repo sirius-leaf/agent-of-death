@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cgu7vfgjmopbw"]
+
+[ext_resource type="Texture2D" uid="uid://dar3106wr0k8m" path="res://Assets/Sprites/Environment/Level2/CityBuilding4.png" id="1_cb4"]
+
+[node name="BgCityBuilding4" type="Node2D" unique_id=1354828171]
+z_index = -3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=913929686]
+position = Vector2(0, -306)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("1_cb4")

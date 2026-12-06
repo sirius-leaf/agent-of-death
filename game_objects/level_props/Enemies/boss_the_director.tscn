@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cg74y3aibmvis" path="res://Assets/Sprites/Boss/Boss_Stand.png" id="2_0bcm3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0bcm3"]
-size = Vector2(128, 192)
+size = Vector2(116, 188)
 
 [node name="BossTheDirector" type="Area2D" unique_id=1068803540 groups=["enemy"]]
 script = ExtResource("1_6rboq")
@@ -13,6 +13,6 @@ script = ExtResource("1_6rboq")
 shape = SubResource("RectangleShape2D_0bcm3")
 
 [node name="BossSprite" type="Sprite2D" parent="." unique_id=322681791]
-position = Vector2(0, -12)
-scale = Vector2(0.29, 0.29)
+position = Vector2(0, 0)
+scale = Vector2(0.255, 0.255)
 texture = ExtResource("2_0bcm3")

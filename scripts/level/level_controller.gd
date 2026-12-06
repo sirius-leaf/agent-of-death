@@ -14,6 +14,8 @@ const BOOM_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/Molot
 const ZAP_CHAIN_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/lightning-zap-2.wav")
 const FIRE_TEX: Texture2D = preload("res://Assets/Sprites/Effects/Fire2.png")
 const LASER_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Weapon/LaserBeam.wav")
+const RESPAWN_SFX: AudioStream = preload("res://Assets/Sounds/Gameplay/Player/PlayerRespawn.wav")
+const MIX_DINDING_API_TEX: Texture2D = preload("res://Assets/Sprites/Ability/AbilityMix_DindingApi.png")
 
 const TRAIT_BULLET_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Ability_KebalPeluru.png")
 const TRAIT_FIRE_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Ability_KebalApi.png")
@@ -24,7 +26,8 @@ const TRAIT_PIERCE_TEX: Texture2D = preload("res://Assets/Sprites/Ability/Abilit
 static var _last_titled_scene: String = ""
 static var _announced_traits: Dictionary = {}
 
-@export var background_color: Color = Color(0.95, 0.95, 0.95, 1.0)
+@export var background_color: Color = Color(1.0, 1.0, 1.0, 1.0)
+@export var enable_parallax: bool = false
 @export var background_texture: Texture2D
 @export var background_tint: Color = Color(1.0, 1.0, 1.0, 0.30)
 @export var background_scale: float = 2.6
@@ -49,8 +52,13 @@ var _toast_label: Label = null
 var _toast_tween: Tween = null
 var _title_label: Label = null
 var _hud_sfx: AudioStreamPlayer = null
+var _fade_rect: ColorRect = null
+var _impact_rect: ColorRect = null
 var _last_mix_id_shown: String = "__init__"
 var _static_aura_tick := 0.0
+var _camera_shake: float = 0.0
+var _last_player_hp: int = -1
+var _death_fx_played: bool = false
 
 
 class PlatformTrimDrawer extends Node2D:
@@ -94,6 +102,7 @@ func _process(delta: float) -> void:
 		_poll_adaptations(true)
 	_burn_enemy_shots()
 	_tick_static_aura(delta)
+	_poll_player_juice(delta)
 
 	if show_ammo_hud and _hud_layer != null:
 		_poll_ammo_hud()
@@ -160,7 +169,7 @@ func _setup_background() -> void:
 	bg_layer.add_child(bg_rect)
 	add_child(bg_layer)
 
-	if background_texture == null:
+	if not enable_parallax or background_texture == null:
 		return
 
 	var parallax_bg := ParallaxBackground.new()
@@ -217,6 +226,22 @@ func _setup_adaptation_hud() -> void:
 	_hud_sfx.stream = UNLOCK_SFX
 	_hud_sfx.volume_db = -8.0
 	_hud_layer.add_child(_hud_sfx)
+
+	_impact_rect = ColorRect.new()
+	_impact_rect.name = "ImpactFlash"
+	_impact_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_impact_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_impact_rect.color = Color(0.06, 0.06, 0.06, 0.0)
+	_hud_layer.add_child(_impact_rect)
+
+	_fade_rect = ColorRect.new()
+	_fade_rect.name = "SceneFade"
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade_rect.color = Color(0.04, 0.04, 0.04, 0.85)
+	_hud_layer.add_child(_fade_rect)
+	var fade_in := _fade_rect.create_tween()
+	fade_in.tween_property(_fade_rect, "color:a", 0.0, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 	_ammo_row = HBoxContainer.new()
 	_ammo_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -386,11 +411,71 @@ func _rebuild_trait_strip(pm: Node) -> void:
 	if not mix_info.is_empty():
 		var mix_rect := TextureRect.new()
 		mix_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		mix_rect.texture = mix_info["icon"] as Texture2D
+		var mix_tex: Texture2D = MIX_DINDING_API_TEX if _last_mix_id_shown == "cremation" else (mix_info["icon"] as Texture2D)
+		mix_rect.texture = mix_tex
 		mix_rect.custom_minimum_size = Vector2(42.0, 56.0)
 		mix_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		mix_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_trait_strip.add_child(mix_rect)
+
+
+func trigger_camera_shake(strength: float) -> void:
+	_camera_shake = maxf(_camera_shake, strength)
+
+
+func _poll_player_juice(delta: float) -> void:
+	var player: Node2D = _get_player()
+	var cam: Camera2D = player.get_node_or_null("Camera2D") as Camera2D if player != null and is_instance_valid(player) else null
+	if _camera_shake > 0.05:
+		_camera_shake = maxf(0.0, _camera_shake - delta * 34.0)
+		if cam != null:
+			cam.offset = Vector2(randf_range(-_camera_shake, _camera_shake), randf_range(-_camera_shake, _camera_shake))
+	elif cam != null and cam.offset != Vector2.ZERO:
+		cam.offset = Vector2.ZERO
+
+	if player == null or not is_instance_valid(player):
+		return
+
+	if "health" in player:
+		var cur_hp: int = int(player.get("health"))
+		if _last_player_hp >= 0 and cur_hp < _last_player_hp:
+			trigger_camera_shake(9.0 if cur_hp > 0 else 16.0)
+			if _impact_rect != null:
+				_impact_rect.color = Color(0.05, 0.05, 0.05, 0.28)
+				var tw := _impact_rect.create_tween()
+				tw.tween_property(_impact_rect, "color:a", 0.0, 0.22)
+		_last_player_hp = cur_hp
+
+	if not _death_fx_played and "_is_dead" in player and bool(player.get("_is_dead")):
+		_death_fx_played = true
+		_spawn_player_death_fx(player.global_position)
+
+
+func _spawn_player_death_fx(death_pos: Vector2) -> void:
+	_play_fx_sfx(RESPAWN_SFX, death_pos, -6.0)
+	var boom := Sprite2D.new()
+	boom.texture = EXPLOSION_TEX
+	boom.global_position = death_pos
+	boom.scale = Vector2(0.28, 0.28)
+	boom.z_index = 14
+	add_child(boom)
+	var b_tw := boom.create_tween()
+	b_tw.set_parallel(true)
+	b_tw.tween_property(boom, "scale", Vector2(0.68, 0.68), 0.35)
+	b_tw.tween_property(boom, "modulate:a", 0.0, 0.35)
+	b_tw.chain().tween_callback(boom.queue_free)
+
+	if _title_label != null and not _title_label.visible:
+		_title_label.text = "MEREKAM KEMATIAN..."
+		_title_label.modulate.a = 0.0
+		_title_label.visible = true
+		var t_tw := _title_label.create_tween()
+		t_tw.tween_property(_title_label, "modulate:a", 1.0, 0.16)
+
+	if _fade_rect != null:
+		var f_tw := _fade_rect.create_tween()
+		f_tw.tween_interval(0.55)
+		f_tw.tween_property(_fade_rect, "color:a", 0.92, 0.35)
 
 
 func _poll_ammo_hud() -> void:

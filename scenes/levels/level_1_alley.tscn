@@ -139,37 +139,31 @@ hazard_label = "API"
 position = Vector2(7168, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_2" parent="Hazards" unique_id=1572378094 instance=ExtResource("10_hqp5c")]
 position = Vector2(7296, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_3" parent="Hazards" unique_id=894411714 instance=ExtResource("10_hqp5c")]
 position = Vector2(7424, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_4" parent="Hazards" unique_id=1579880043 instance=ExtResource("10_hqp5c")]
 position = Vector2(7552, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_5" parent="Hazards" unique_id=374540832 instance=ExtResource("10_hqp5c")]
 position = Vector2(7680, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_6" parent="Hazards" unique_id=2002849996 instance=ExtResource("10_hqp5c")]
 position = Vector2(7808, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_7" parent="Hazards" unique_id=1571629923 instance=ExtResource("10_hqp5c")]
 position = Vector2(7936, -64)
@@ -180,37 +174,31 @@ hazard_label = "API"
 position = Vector2(8064, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_9" parent="Hazards" unique_id=1876801085 instance=ExtResource("10_hqp5c")]
 position = Vector2(8192, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_10" parent="Hazards" unique_id=988234700 instance=ExtResource("10_hqp5c")]
 position = Vector2(8320, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_11" parent="Hazards" unique_id=1400652916 instance=ExtResource("10_hqp5c")]
 position = Vector2(8448, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_12" parent="Hazards" unique_id=1856780681 instance=ExtResource("10_hqp5c")]
 position = Vector2(8576, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_13" parent="Hazards" unique_id=1847500590 instance=ExtResource("10_hqp5c")]
 position = Vector2(8704, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1C_14" parent="Hazards" unique_id=1778043115 instance=ExtResource("10_hqp5c")]
 position = Vector2(8832, -64)
@@ -221,7 +209,6 @@ hazard_label = "API"
 position = Vector2(10624, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Fire1D_1" parent="Hazards" unique_id=813238515 instance=ExtResource("10_hqp5c")]
 position = Vector2(10752, -64)
@@ -232,7 +219,6 @@ hazard_label = "API"
 position = Vector2(10880, -64)
 hazard_type = 1
 hazard_label = "API"
-show_label = false
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1687645607]
 
@@ -313,18 +299,22 @@ position = Vector2(9920, -128)
 position = Vector2(560, -243)
 sign_text = "Tekan [A / D] 
 Untuk Bergerak"
+font_size = 52
 
 [node name="SignJump" parent="Narrative" unique_id=1303125092 instance=ExtResource("15_8gb8o")]
 position = Vector2(1120, -312)
 sign_text = "[W] Untuk Lompat"
+font_size = 52
 
 [node name="SignDash" parent="Narrative" unique_id=1604793146 instance=ExtResource("15_8gb8o")]
 position = Vector2(2264, -174)
 sign_text = "[W + SHIFT] Air Dash di Udara"
+font_size = 52
 
 [node name="SignShoot" parent="Narrative" unique_id=1010052916 instance=ExtResource("15_8gb8o")]
 position = Vector2(2936, -304)
 sign_text = "[SPACE] Untuk Menembak"
+font_size = 52
 
 [node name="SignBullet" parent="Narrative" unique_id=824729183 instance=ExtResource("15_8gb8o")]
 position = Vector2(3912, -368)
@@ -345,10 +335,12 @@ font_size = 32
 position = Vector2(7424, -640)
 sign_text = "LORONG API (15U)
 Mati 2x oleh Api -> ADAPTED: API!"
+font_size = 52
 
 [node name="SignExit" parent="Narrative" unique_id=639049959 instance=ExtResource("15_8gb8o")]
 position = Vector2(12650, -520)
 sign_text = "EXIT -> LEVEL 2"
+font_size = 52
 
 [node name="DialogueIntro" parent="Narrative" unique_id=1238901981 instance=ExtResource("16_okiru")]
 position = Vector2(256, -128)

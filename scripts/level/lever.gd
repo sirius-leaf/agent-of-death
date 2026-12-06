@@ -88,8 +88,12 @@ func _activate() -> void:
 	if _interact_icon:
 		_interact_icon.visible = false
 	if _prompt_label:
-		_prompt_label.text = "TERBUKA"
+		_prompt_label.text = "GERBANG TERBUKA!"
 		_prompt_label.visible = true
+		var p_tw := create_tween()
+		p_tw.tween_interval(1.4)
+		p_tw.tween_property(_prompt_label, "modulate:a", 0.0, 0.35)
+		p_tw.tween_callback(func() -> void: _prompt_label.visible = false)
 	var sfx := AudioStreamPlayer.new()
 	sfx.stream = ACTIVATE_SFX
 	sfx.volume_db = -6.0

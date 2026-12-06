@@ -43,7 +43,7 @@ func _ready() -> void:
 
 	_sprite = Sprite2D.new()
 	_sprite.name = "SkinSprite"
-	_sprite.position = Vector2(0.0, -12.0)
+	_sprite.position = Vector2(0.0, -2.5)
 	_sprite.texture = TEX_STAND
 	_sprite.scale = Vector2(0.21, 0.21)
 	add_child(_sprite)
@@ -84,7 +84,7 @@ func _detect_variant() -> void:
 	elif key.contains("shadow") or key.contains("bayangan") or key.contains("knife"):
 		_variant = "knife"
 		_action_tex = TEX_KNIFE
-		_action_scale = 0.21
+		_action_scale = 0.179
 		_is_melee = true
 	elif key.contains("bomb") or key.contains("pembom"):
 		_variant = "bomb"
@@ -94,7 +94,7 @@ func _detect_variant() -> void:
 	else:
 		_variant = "shoot"
 		_action_tex = TEX_SHOOT
-		_action_scale = 0.21
+		_action_scale = 0.179
 		_is_melee = false
 
 
@@ -194,6 +194,8 @@ func _on_enemy_exiting() -> void:
 	var scene_root: Node = tree.current_scene
 	if scene_root == null or not is_instance_valid(scene_root) or not scene_root.is_inside_tree():
 		return
+	if scene_root.has_method("trigger_camera_shake"):
+		scene_root.call_deferred("trigger_camera_shake", 3.5)
 
 	var boom := Sprite2D.new()
 	boom.texture = EXPLOSION_TEX

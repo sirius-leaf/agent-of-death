@@ -8,7 +8,7 @@ extends Node2D
 		sign_text = value
 		_apply_sign()
 
-@export var font_size: int = 52:
+@export var font_size: int = 30:
 	set(value):
 		font_size = value
 		_apply_sign()
